@@ -274,12 +274,17 @@
           <input type="checkbox" id="shuffleOptionsCheck" checked />
           Acak urutan opsi A–E (TWK & TIU)
         </label>
+        <label style="display:flex;align-items:center;gap:0.4rem;margin:0;color:var(--text);">
+          <input type="checkbox" id="includeExternalJsonCheck" checked />
+          Muat arsip JSON dari folder <code>content/</code>
+        </label>
       </div>
 
       <div class="controls-inline">
         <button id="startBtn" class="primary">Mulai Sesi Baru</button>
         <span id="bankInfo" class="muted"></span>
       </div>
+      <div id="externalSourceStatus" class="muted" style="margin-top:0.4rem;" aria-live="polite"></div>
 
       <div id="historySection" class="card" style="margin-top:1rem;background:var(--surface-2);">
         <div class="flex-between">
@@ -298,6 +303,7 @@
               <span id="qCategory" class="badge">TWK</span>
               <span id="qTopic" class="badge">Topik</span>
               <span id="qGen" class="badge gen hidden">Otomatis</span>
+              <span id="qExt" class="badge hidden">Arsip JSON</span>
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
@@ -310,7 +316,7 @@
 
           <div id="qText" style="margin-bottom:0.75rem;"></div>
           <div id="qSvg" class="svg-box hidden"></div>
-          <div id="optionsContainer" class="options"></div>
+          <div id="optionsContainer" class="options" role="radiogroup" aria-label="Pilihan jawaban"></div>
 
           <div class="flex-between" style="margin-top:1rem;">
             <div class="controls-inline">
@@ -321,7 +327,7 @@
             <button id="finishBtn" class="primary">Selesai & Nilai</button>
           </div>
 
-          <div id="practiceExplanation" class="explanation-box hidden"></div>
+          <div id="practiceExplanation" class="explanation-box hidden" aria-live="polite"></div>
           <p class="muted" style="margin-top:0.75rem;">
             Keyboard: <code>←</code>/<code>→</code> pindah soal, <code>A–E</code> atau <code>1–5</code> pilih opsi.
           </p>
@@ -368,6 +374,11 @@
       "- Di Jakarta, tanggul laut pesisir utara diposisikan sebagai langkah jangka pendek, sementara penurunan muka tanah dipicu pengambilan air tanah berlebih.",
       "- Upaya jangka panjang yang ditekankan adalah penurunan emisi gas rumah kaca secara global."
     ].join("\n");
+
+    const EXTERNAL_JSON_SOURCES = [
+      { path: "./content/100_Soal_TWK_Pendamping_Desa_dan_Jawaban.json", defaultCategory: "TWK", label: "TWK Desa" },
+      { path: "./content/100_Soal_TKD_Pendamping_Desa_dan_Jawaban.json", defaultCategory: "TIU", label: "TKD Desa" }
+    ];
 
     const BASE_QUESTIONS = [
       {
@@ -491,7 +502,6 @@
         answer: "C",
         explanation: "Pengurangan emisi di sumbernya menjadi kunci pengendalian jangka panjang."
       },
-
       {
         id: "BASE-TIU-01", category: "TIU", topic: "Verbal — Silogisme", needsReview: false,
         question: "Semua peserta lulus administrasi mengikuti tes CAT. Sebagian peserta tes CAT membawa kartu identitas cadangan. Simpulan yang tepat adalah...",
@@ -563,7 +573,6 @@
         answer: "D",
         explanation: "Atas → Kanan → Bawah → Kiri."
       },
-
       {
         id: "BASE-TKP-01", category: "TKP", topic: "Pelayanan Publik", needsReview: false,
         question: "Saat loket padat, warga lansia kesulitan mengisi formulir daring. Sikap Anda...",
@@ -648,6 +657,9 @@
     const letters = ["A", "B", "C", "D", "E"];
     const $ = (id) => document.getElementById(id);
 
+    let externalQuestions = [];
+    let externalStatusText = "Arsip JSON eksternal belum dimuat.";
+
     let state = {
       sessionQuestions: [],
       answers: {},
@@ -671,6 +683,101 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function normalizeCategory(val, fallback) {
+      const v = String(val || fallback || "TWK").toUpperCase();
+      if (v.includes("TKP")) return "TKP";
+      if (v.includes("TIU") || v.includes("TKD")) return "TIU";
+      return "TWK";
+    }
+
+    function normalizeOptions(raw) {
+      if (!raw) return null;
+      const out = {};
+      if (Array.isArray(raw)) {
+        raw.slice(0, 5).forEach((item, idx) => {
+          const key = letters[idx];
+          if (typeof item === "string") out[key] = item;
+          else if (item && typeof item === "object") out[key] = String(item.text ?? item.label ?? item.value ?? "");
+        });
+      } else if (typeof raw === "object") {
+        letters.forEach((k) => {
+          const v = raw[k] ?? raw[k.toLowerCase()];
+          if (v !== undefined && v !== null) out[k] = String(v);
+        });
+      }
+      return Object.keys(out).length >= 2 ? out : null;
+    }
+
+    function normalizeExternalQuestion(raw, source, idx) {
+      if (!raw || typeof raw !== "object") return null;
+      const question = String(raw.question ?? raw.soal ?? raw.pertanyaan ?? raw.text ?? "").trim();
+      const options = normalizeOptions(raw.options ?? raw.opsi ?? raw.pilihan);
+      if (!question || !options) return null;
+
+      const category = normalizeCategory(raw.category ?? raw.kategori ?? raw.jenis, source.defaultCategory);
+      const rawAns = String(raw.answer ?? raw.jawaban ?? raw.kunci ?? "A").trim().toUpperCase();
+      const answer = letters.includes(rawAns[0]) ? rawAns[0] : "A";
+
+      let scores = null;
+      if (category === "TKP") {
+        if (raw.scores && typeof raw.scores === "object") {
+          scores = {};
+          letters.forEach((k) => { scores[k] = Number(raw.scores[k] ?? (k === answer ? 5 : 1)); });
+        } else {
+          scores = { A: 1, B: 1, C: 1, D: 1, E: 1 };
+          scores[answer] = 5;
+        }
+      }
+
+      return {
+        id: String(raw.id ?? `EXT-${source.label}-${idx + 1}`),
+        category,
+        topic: String(raw.topic ?? raw.topik ?? raw.submateri ?? source.label),
+        needsReview: raw.needsReview !== undefined ? Boolean(raw.needsReview) : true,
+        isExternal: true,
+        question,
+        options,
+        answer,
+        scores,
+        explanation: String(raw.explanation ?? raw.pembahasan ?? "Sumber arsip eksternal; verifikasi kisi-kisi sebelum ujian.")
+      };
+    }
+
+    async function loadExternalJsonQuestions() {
+      const loaded = [];
+      const report = [];
+
+      for (const src of EXTERNAL_JSON_SOURCES) {
+        try {
+          const res = await fetch(src.path, { cache: "no-store" });
+          if (!res.ok) {
+            report.push(`${src.label}: HTTP ${res.status}`);
+            continue;
+          }
+          const data = await res.json();
+          const list = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.questions) ? data.questions
+            : Array.isArray(data?.soal) ? data.soal
+            : Array.isArray(data?.items) ? data.items : [];
+
+          const parsed = list
+            .map((item, idx) => normalizeExternalQuestion(item, src, idx))
+            .filter(Boolean);
+
+          loaded.push(...parsed);
+          report.push(`${src.label}: ${parsed.length} soal`);
+        } catch (err) {
+          report.push(`${src.label}: gagal dibaca (${err.name || "error"})`);
+        }
+      }
+
+      externalQuestions = loaded;
+      externalStatusText = `Sumber content/: ${report.join(" · ")}`;
+      $("externalSourceStatus").textContent = externalStatusText;
+      renderBankInfo();
     }
 
     function makeNumericOptions(correctVal, stepPool = [2, 3, 4, 5, 6, 8, 10]) {
@@ -739,8 +846,10 @@
     }
 
     function getUniqueBank() {
+      const includeExt = $("includeExternalJsonCheck") ? $("includeExternalJsonCheck").checked : true;
+      const merged = includeExt ? [...BASE_QUESTIONS, ...externalQuestions] : [...BASE_QUESTIONS];
       const map = new Map();
-      for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+      for (const q of merged) if (q && q.id) map.set(q.id, q);
       return Array.from(map.values());
     }
 
@@ -755,7 +864,7 @@
       const twk = bank.filter((q) => q.category === "TWK").length;
       const tiu = bank.filter((q) => q.category === "TIU").length;
       const tkp = bank.filter((q) => q.category === "TKP").length;
-      $("bankInfo").textContent = `Bank statis: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
+      $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
     }
 
     function renderHistory() {
@@ -868,6 +977,7 @@
       $("qCategory").textContent = q.category;
       $("qTopic").textContent = q.topic;
       $("qGen").classList.toggle("hidden", !q.isGenerated);
+      $("qExt").classList.toggle("hidden", !q.isExternal);
       $("qReview").classList.toggle("hidden", !q.needsReview);
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
@@ -885,18 +995,24 @@
       container.innerHTML = "";
 
       Object.entries(q.options).forEach(([key, text]) => {
+        const isSelected = selectedKey === key;
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "option-btn";
-        if (selectedKey === key) btn.classList.add("selected");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", isSelected ? "true" : "false");
+        btn.setAttribute("aria-label", `Opsi ${key}: ${text}${isSelected ? ", terpilih" : ""}`);
+
+        if (isSelected) btn.classList.add("selected");
         if (isChecked) {
           if (q.category === "TKP") {
-            const pts = q.scores[key];
+            const pts = q.scores?.[key] ?? 0;
             btn.textContent = `${key}. ${text}  [Skor: ${pts}]`;
             if (pts === 5) btn.classList.add("correct");
           } else {
             btn.textContent = `${key}. ${text}`;
             if (key === q.answer) btn.classList.add("correct");
-            else if (selectedKey === key) btn.classList.add("wrong");
+            else if (isSelected) btn.classList.add("wrong");
           }
         } else {
           btn.textContent = `${key}. ${text}`;
@@ -919,10 +1035,14 @@
       let answeredCount = 0;
       state.sessionQuestions.forEach((q, idx) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "nav-num";
         btn.textContent = idx + 1;
-        if (state.answers[q.id]) { btn.classList.add("answered"); answeredCount += 1; }
-        if (idx === state.currentIndex) btn.classList.add("current");
+        const isAnswered = Boolean(state.answers[q.id]);
+        const isCurrent = idx === state.currentIndex;
+        btn.setAttribute("aria-label", `Soal ${idx + 1}, ${isAnswered ? "sudah terjawab" : "belum terjawab"}${isCurrent ? ", aktif" : ""}`);
+        if (isAnswered) { btn.classList.add("answered"); answeredCount += 1; }
+        if (isCurrent) btn.classList.add("current");
         btn.onclick = () => { state.currentIndex = idx; renderQuestion(); renderNav(); };
         grid.appendChild(btn);
       });
@@ -941,7 +1061,7 @@
         if (!userAns) emptyCount++;
         else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
         else if (q.category === "TIU") { gained = userAns === q.answer ? 5 : 0; tiu += gained; gained === 5 ? correctCount++ : wrongCount++; }
-        else { gained = q.scores[userAns] || 0; tkp += gained; }
+        else { gained = q.scores?.[userAns] || 0; tkp += gained; }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
 
@@ -990,6 +1110,7 @@
       renderHistory();
     }
 
+    $("includeExternalJsonCheck").onchange = renderBankInfo;
     $("startBtn").onclick = startSession;
     $("retryBtn").onclick = startSession;
     $("backHomeBtn").onclick = () => {
@@ -1025,6 +1146,7 @@
 
     renderBankInfo();
     renderHistory();
+    loadExternalJsonQuestions();
   </script>
 </body>
 </html>
