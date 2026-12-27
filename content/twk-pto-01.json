@@ -1,494 +1,157 @@
 {
-  "title": "TWK — Try Out Paket 1",
-  "category": "TWK",
-  "questions": [
+  "judul": "Pembahasan Try Out Paket 1",
+  "sumber": "twk-pto-01.pdf",
+  "keterangan": "Beberapa bagian pada PDF asli mengalami duplikasi halaman (halaman 6-7 terduplikasi di halaman 8-9) serta potongan teks OCR yang kurang sempurna (terutama pada nomor 14-18). Teks telah dirapikan sebatas perbaikan ejaan/pemenggalan kata tanpa mengubah substansi.",
+  "pembahasan": [
     {
-      "id": "twk-to-01-001",
-      "category": "TWK",
-      "topic": "Pancasila — nilai persatuan",
-      "needsReview": true,
-      "question": "Aksi separatisme yang dilakukan oleh Sabinus Waker dalam kasus di atas tidak mencerminkan Pancasila utamanya sila ke- ...",
-      "options": {
-        "A": "1",
-        "B": "2",
-        "C": "3",
-        "D": "4",
-        "E": "5"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi.",
-      "passage": "Kelompok Kriminal Bersenjata (KKB) pimpinan Sabinus Waker terlibat kontak senjata dengan tim gabungan TNI-Polri pada Senin (26/10), sekitar pukul 05.00 WIT. Peristiwa terjadi di Kampung Jalae, Distrik Sugapa, Kabupaten Intan Jaya, Papua. Peristiwa itu menewaskan satu anggota KKB, Rubinus Tigau, dan seorang lainnya bernama Hermanus Tipagau ditangkap. Kabid Humas Polda Papua menyatakan dua anggota KKB itu terlibat dalam penembakan tim TGPF. Polisi mencatat kelompok Sabinus Waker terlibat dalam sejumlah aksi kriminal."
+      "nomor": 1,
+      "pembahasan": "Aksi separatisme yang dilakukan oleh KKB pimpinan Sabinus Waker dalam kasus tersebut dapat mengancam kedaulatan Indonesia dan persatuan rakyat Indonesia. Dengan demikian, hal tersebut bertentangan dengan Pancasila sila ke-3, Persatuan Indonesia.",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-002",
-      "category": "TWK",
-      "topic": "Nasionalisme — pendidikan",
-      "needsReview": true,
-      "question": "Gencarnya pergerakan nasional di bidang-bidang pendidikan menjelang masa kemerdekaan Indonesia di berbagai daerah sehingga gerakan sekolah-sekolah partikelir didasarkan pada ...",
-      "options": {
-        "A": "Terbatasnya kaum pribumi yang mendapat kesempatan untuk belajar di sekolah formal",
-        "B": "Sedikitnya sekolah kolonial yang dapat menerima kaum pribumi sebagai siswanya",
-        "C": "Belum banyaknya kaum pribumi yang menyadari pentingnya pendidikan bagi masa depan",
-        "D": "Pendidikan masih didominasi oleh sistem kolonial",
-        "E": "Corak pendidikan nasional yang kebarat-baratan dan terbatas"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi."
+      "nomor": 2,
+      "pembahasan": "Gencarnya pergerakan nasional di bidang pendidikan menjelang masa kemerdekaan Indonesia di berbagai daerah sehingga melahirkan sekolah-sekolah partikelir dilakukan karena pendidikan pada masa pergerakan kemerdekaan RI masih didominasi oleh kolonial Belanda sehingga sangat terbatas dan bersifat kebarat-baratan. Sehingga, kesesuaian terhadap nilai dan norma luhur masyarakat Indonesia terbatas pada ilmu Barat.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-003",
-      "category": "TWK",
-      "topic": "Nasionalisme — nasionalisme budaya",
-      "needsReview": true,
-      "question": "Usia tidak menghalangi seseorang untuk beraktivitas. Contohnya, kelompok karawitan yang ada di Desa Dadapayu patut dicontoh generasi muda. Semangat nasionalisme sebagaimana ditunjukkan oleh para seniman karawitan Dadapayu dalam kasus di atas merupakan gabungan dari konsep ...",
-      "options": {
-        "A": "Nasionalisme budaya dan nasionalisme etnis",
-        "B": "Nasionalisme kewarganegaraan dan nasionalisme organis",
-        "C": "Nasionalisme politik dan nasionalisme etnis",
-        "D": "Nasionalisme budaya dan nasionalisme organis",
-        "E": "Nasionalisme politik dan nasionalisme budaya"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi.",
-      "passage": "Kelompok Karawitan Desa Dadapayu yang mayoritas berusia tidak muda lagi berlatih kembali secara rutin. Kesenian karawitan adalah aset berharga bangsa Indonesia yang harus dilestarikan. Mereka berharap semakin banyak pemuda bergabung dan bersinergi melestarikan karawitan di Desa Dadapayu."
+      "nomor": 3,
+      "pembahasan": "Nasionalisme Indonesia tidak hanya menjadikan negara sebagai unsur pemersatu, tapi juga mengandung semangat untuk mempertahankan warisan historis tradisi kekuasaan dan kebudayaan sebelumnya sebagai kemajemukan etnis, budaya, dan agama yang tercermin dari BPUPKI tentang batas-batas teritorial Negara Indonesia merdeka yang menyatakan sebagai keberlanjutan dari kekuasaan kerajaan Nusantara yang telah ada di masa lampau. Nasionalisme yang dimiliki Indonesia ini merupakan gabungan dari konsep Nasionalisme budaya dan Nasionalisme politik.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-004",
-      "category": "TWK",
-      "topic": "Nasionalisme — lambang negara",
-      "needsReview": true,
-      "question": "Semangat nasionalisme perlu ditanamkan pada diri setiap warga negara dengan menghargai lambang negara. Lambang negara Indonesia adalah burung Garuda yang menggambarkan ...",
-      "options": {
-        "A": "Keagungan dan kejayaan",
-        "B": "Perjuangan dan keagungan",
-        "C": "Kekuatan dan tenaga pembangunan",
-        "D": "Keagungan dan kesucian",
-        "E": "Kebesaran dan kekuatan"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi."
+      "nomor": 4,
+      "pembahasan": "Semangat nasionalisme perlu ditanamkan pada diri setiap warga negara dengan menghargai lambang negara. Lambang negara Indonesia adalah Garuda Pancasila, dilambangkan dengan burung Garuda yang sudah dikenal melalui mitologi kuno dalam sejarah bangsa Indonesia, yaitu kendaraan Wishnu yang menyerupai burung elang rajawali. Garuda digunakan sebagai Lambang Negara untuk menggambarkan bahwa Indonesia adalah bangsa yang besar dan negara yang kuat.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-005",
-      "category": "TWK",
-      "topic": "Nasionalisme — aktualisasi ASN",
-      "needsReview": true,
-      "question": "Nasionalisme sangat penting dimiliki oleh setiap pegawai ASN, bukan hanya sekadar wawasan saja tetapi utamanya harus mampu mengaktualisasikan nasionalisme dalam menjalankan fungsi dan tugasnya sehingga setiap pegawai ASN ...",
-      "options": {
-        "A": "Memiliki karakter yang kuat dengan wawasan kebangsaan dan semangat patriotisme",
-        "B": "Memiliki orientasi berpikir mementingkan kepentingan publik, bangsa, dan negara",
-        "C": "Memiliki rasa cinta tanah air yang tinggi dan mampu menjalankan fungsinya sebagai pelayan publik yang berintegritas dan profesional",
-        "D": "Berperan aktif dalam mewujudkan kemajuan bangsa dan negara",
-        "E": "Memiliki orientasi berpikir yang luas yang berlandaskan pada nilai-nilai Pancasila"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi."
+      "nomor": 5,
+      "pembahasan": "Nasionalisme sangat penting dimiliki oleh setiap pegawai ASN. Bahkan tidak sekadar wawasan saja tetapi kemampuan mengaktualisasikan nasionalisme dalam menjalankan fungsi dan tugasnya merupakan hal yang lebih penting. Diharapkan dengan nasionalisme yang kuat, maka setiap pegawai ASN memiliki orientasi berpikir mementingkan kepentingan publik, bangsa dan negara. Pegawai ASN akan berpikir tidak lagi sektoral dengan mental block-nya, tetapi akan senantiasa mementingkan kepentingan yang lebih besar yakni bangsa dan negara.",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-006",
-      "category": "TWK",
-      "topic": "Demokrasi Pancasila",
-      "needsReview": true,
-      "question": "Prinsip-prinsip demokrasi yang dikembangkan di Indonesia adalah sebagai berikut, kecuali ...",
-      "options": {
-        "A": "Pemerintahan berdasarkan konstitusi",
-        "B": "Keterlibatan warga negara dalam pembuatan public policy",
-        "C": "Peradilan yang bebas dan tidak memihak",
-        "D": "Kebebasan untuk berserikat dan memaksakan pendapat",
-        "E": "Pemilihan umum yang bebas, jujur, dan adil"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi."
+      "nomor": 6,
+      "pembahasan": "Prinsip-prinsip demokrasi yang dikembangkan di Indonesia adalah sebagai berikut: a. Pemerintahan berdasarkan konstitusi; b. Keterlibatan warga negara dalam pembuatan public policy; c. Peradilan yang bebas dan tidak memihak; d. Kebebasan untuk berserikat dan mengajukan pendapat; e. Pemilihan umum yang bebas, jujur, dan adil; f. Terjaminnya hak asasi manusia; g. Persamaan kedudukan di hadapan hukum; h. Kebebasan media massa/pers.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-007",
-      "category": "TWK",
-      "topic": "Integrasi nasional",
-      "needsReview": true,
-      "question": "Suatu upaya untuk mempersatukan atau menggabungkan berbagai perbedaan pada kelompok budaya atau kelompok sosial di dalam satu wilayah sehingga membentuk suatu kesatuan yang harmonis di dalam Negara Kesatuan Republik Indonesia (NKRI) dengan semboyan Bhinneka Tunggal Ika disebut dengan ...",
-      "options": {
-        "A": "Integritas nasional",
-        "B": "Pandangan hidup bangsa",
-        "C": "Geopolitik Indonesia",
-        "D": "Nasionalisme kebangsaan",
-        "E": "Nasionalisme sipil"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 7,
+      "pembahasan": "Suatu upaya untuk mempersatukan atau menggabungkan berbagai perbedaan pada kelompok budaya atau kelompok sosial di dalam satu wilayah sehingga membentuk suatu kesatuan yang harmonis di dalam Negara Kesatuan Republik Indonesia (NKRI) dengan semboyan Bhinneka Tunggal Ika disebut dengan Integrasi Nasional.",
+      "jawaban": "A"
     },
     {
-      "id": "twk-to-01-008",
-      "category": "TWK",
-      "topic": "Kode etik ASN",
-      "needsReview": true,
-      "question": "Dalam melaksanakan tugas-tugasnya, seorang pegawai ASN harus selalu berbasis pada nilai dasar dan berperilaku sesuai kode etik berikut ini, kecuali ...",
-      "options": {
-        "A": "Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan fleksibel",
-        "B": "Memberikan informasi secara benar dan akurat",
-        "C": "Melaksanakan tugas sesuai perintah atasan atau pejabat berwenang selama tidak bertentangan dengan peraturan perundang-undangan",
-        "D": "Melayani dengan sikap hormat, sopan, dan tanpa tekanan",
-        "E": "Menjaga nama baik dan integritas ASN kapanpun dan dimanapun"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 8,
+      "pembahasan": "Dalam melaksanakan tugas-tugasnya, seorang pegawai ASN harus selalu berbasis pada nilai dasar dan berperilaku sesuai kode etik berikut ini: 1) Selalu bersikap jujur, bertanggung jawab, dan berintegritas tinggi; 2) Selalu cermat dan disiplin; 3) Melayani dengan sikap hormat, sopan, dan tanpa tekanan; 4) Selalu berlaku sesuai dengan ketentuan peraturan perundang-undangan; 5) Melaksanakan tugasnya sesuai dengan perintah atasan atau Pejabat yang Berwenang sejauh tidak bertentangan dengan ketentuan peraturan perundang-undangan dan etika pemerintahan; 6) Menjaga kerahasiaan yang menyangkut kebijakan negara; 7) Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan efisien; 8) Menjaga agar tidak terjadi konflik kepentingan dalam melaksanakan tugasnya; 9) Memberikan informasi secara benar dan tidak menyesatkan kepada pihak lain yang memerlukan informasi terkait kepentingan kedinasan; 10) Tidak menyalahgunakan informasi intern negara, tugas, status, kekuasaan, dan jabatannya untuk mendapat atau mencari keuntungan atau manfaat bagi diri sendiri atau untuk orang lain; 11) Memegang teguh nilai dasar ASN dan selalu menjaga reputasi dan integritas ASN; dan 12) Melaksanakan ketentuan peraturan perundang-undangan mengenai disiplin Pegawai ASN.",
+      "jawaban": "A"
     },
     {
-      "id": "twk-to-01-009",
-      "category": "TWK",
-      "topic": "Etika moral — Pancasila",
-      "needsReview": true,
-      "question": "Amanat Pancasila dalam membangun integritas warga negara yang merujuk pada sila ke-4 menunjukkan etika moral dalam ...",
-      "options": {
-        "A": "Politik",
-        "B": "Sosial-budaya",
-        "C": "Hukum",
-        "D": "Sosial",
-        "E": "Hankam"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 9,
+      "pembahasan": "Integritas manusia Indonesia pada sila ke-4 adalah dalam bertingkah laku sosial dan memutuskan segala hal yang menyangkut hajat hidup orang banyak diambil melalui musyawarah mufakat, anti kekerasan, mengutamakan kepentingan publik, dan menghargai perbedaan pendapat merupakan etika moral dalam aspek politik.",
+      "jawaban": "A"
     },
     {
-      "id": "twk-to-01-010",
-      "category": "TWK",
-      "topic": "Kepemimpinan Pancasila",
-      "needsReview": true,
-      "question": "Pemimpin adalah seseorang yang mampu memprakarsai tingkah laku sosial dengan mengatur, mengarahkan, dan mengorganisir upaya orang lain melalui prestise, kekuasaan, dan posisi karakter yang mampu diteladani oleh orang lain. Dengan demikian, seorang pemimpin yang baik menurut Pancasila adalah seorang pemimpin yang mampu mentransformasikan ...",
-      "options": {
-        "A": "Nilai agama dan nilai kemanusiaan",
-        "B": "Nilai budaya dan nilai kemanusiaan",
-        "C": "Nilai luhur Pancasila dan nilai keadilan",
-        "D": "Nilai luhur Pancasila dan rasa nasionalisme tinggi",
-        "E": "Nilai agama dan nilai luhur Pancasila"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi."
+      "nomor": 10,
+      "pembahasan": "Seorang pemimpin yang beretika dan berintegritas menurut Pancasila harus mampu mentransformasikan nilai-nilai agama, mengimplementasikan nilai-nilai luhur Pancasila dan budaya bangsa dalam kehidupan sehari-hari, baik dalam kaitannya dengan kehidupan pribadi, berkeluarga, bermasyarakat, berbangsa, dan bernegara. Hal ini memberikan identitas dan martabat sebagai bangsa yang beradab serta kepribadian yang religius.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-011",
-      "category": "TWK",
-      "topic": "Nilai sosial dan norma",
-      "needsReview": true,
-      "question": "Segala sesuatu pandangan yang dianggap baik dan benar oleh masyarakat yang kemudian dipedomani sebagai contoh perilaku yang baik dan diharapkan oleh masyarakat merupakan arti dari ...",
-      "options": {
-        "A": "Etika moral",
-        "B": "Kesusilaan",
-        "C": "Norma sosial",
-        "D": "Nilai sosial",
-        "E": "Nilai moral"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda di sekitar opsi D dan E; kunci jawaban perlu diverifikasi."
+      "nomor": 11,
+      "pembahasan": "Segala sesuatu pandangan yang dianggap baik dan benar oleh masyarakat yang kemudian dipedomani sebagai contoh perilaku yang baik dan diharapkan oleh masyarakat merupakan arti dari Nilai Sosial.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-012",
-      "category": "TWK",
-      "topic": "Konstitusi — UUD 1945",
-      "needsReview": true,
-      "question": "Dalam rangka mencapai tujuan nasional yang baik dan menciptakan good governance maka diperlukan norma etika PNS yang landasan konstitusionalnya adalah ...",
-      "options": {
-        "A": "Pancasila",
-        "B": "Pembukaan UUD 1945",
-        "C": "UUD 1945",
-        "D": "RENSTRANAS",
-        "E": "RENJA"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi C, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 12,
+      "pembahasan": "Landasan konstitusional dari norma etika PNS/ASN yaitu UUD 1945 dan sumber tertib hukum lainnya (Tap MPRS No. XX/1966 jo. Tap MPR No. III/2000), sedang landasan operasionalnya adalah RENSTRANAS, RENSTRADA, dan RENJA. Ketiga landasan tersebut dijadikan norma etika PNS untuk mencapai tujuan nasional dengan baik, dan menciptakan good governance (kepemerintahan yang baik).",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-013",
-      "category": "TWK",
-      "topic": "Bela negara",
-      "needsReview": true,
-      "question": "Bela negara yang dilakukan dengan jalan pengabdian sesuai dengan profesinya masing-masing merupakan bentuk bela negara dari aspek ...",
-      "options": {
-        "A": "Normatif",
-        "B": "Informal",
-        "C": "Profesi",
-        "D": "Non-fisik",
-        "E": "Fungsional"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi D, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 13,
+      "pembahasan": "Bela negara dapat dibagi menjadi dua macam, yaitu secara fisik dan non fisik. Bela negara secara fisik adalah bagi warga negara yang langsung maju perang dengan memanggul senjata. Sedangkan bela negara non fisik adalah bela negara yang dilakukan oleh warga negara yang tidak langsung maju perang dengan angkat senjata, tetapi dilaksanakan melalui Pendidikan Kewarganegaraan dan pengabdian sesuai dengan profesinya masing-masing.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-014",
-      "category": "TWK",
-      "topic": "Geopolitik Indonesia",
-      "needsReview": true,
-      "question": "Teori Geopolitik Indonesia merupakan doktrin dasar bagi terbentuknya suatu negara nasional yang kuat dan tangguh. Sebagai doktrin, berikut ini adalah unsur yang harus diperhatikan, kecuali ...",
-      "options": {
-        "A": "Konsepsi wilayah",
-        "B": "Konsepsi ruang",
-        "C": "Konsepsi politik",
-        "D": "Konsepsi keamanan",
-        "E": "Konsepsi frontier"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 14,
+      "pembahasan": "Teori Geopolitik Indonesia merupakan doktrin dasar bagi terbentuknya suatu negara nasional yang kuat dan tangguh. Sebagai doktrin, berikut ini adalah unsur yang harus diperhatikan: a. Konsepsi Ruang, yang merupakan aktualisasi dari pemikiran negara sebagai organisasi hidup; b. Konsepsi Frontier, yang merupakan konsekuensi dari kebutuhan dan lingkungan; c. Konsepsi Politik Kekuatan, yang ingin menjelaskan tentang kehidupan bernegara; d. Konsepsi Keamanan Negara dan Bangsa, yang kemudian melahirkan konsepsi geostrategi.",
+      "jawaban": "A"
     },
     {
-      "id": "twk-to-01-015",
-      "category": "TWK",
-      "topic": "Pertahanan negara",
-      "needsReview": true,
-      "question": "Tujuan Nasional, Kebijakan Terpadu, Doktrin dan Strategi, serta Konstelasi Geografis dan Demografis Indonesia merupakan ... Kebijakan Umum Pertahanan Negara.",
-      "options": {
-        "A": "Unsur",
-        "B": "Landasan",
-        "C": "Ciri-ciri",
-        "D": "Isi",
-        "E": "Wadah"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi B, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 15,
+      "pembahasan": "Kebijakan Umum Pertahanan Negara disusun dengan mempertimbangkan dan berlandaskan pada Tujuan Nasional... [sebagian teks pada dokumen asli terpotong/tidak terbaca jelas oleh OCR]",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-016",
-      "category": "TWK",
-      "topic": "Pertahanan negara — karakteristik Indonesia",
-      "needsReview": true,
-      "question": "Pertahanan negara disusun dengan memperhatikan kondisi Indonesia sebagai ...",
-      "options": {
-        "A": "Negara kepulauan",
-        "B": "Negara berkembang",
-        "C": "Negara maritim",
-        "D": "Negara pluralis",
-        "E": "Negara berideologi Pancasila"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 16,
+      "pembahasan": "Pertahanan negara memperhatikan kondisi Indonesia sebagai negara kepulauan. [sebagian teks pada dokumen asli tidak terbaca jelas oleh OCR]",
+      "jawaban": "A"
     },
     {
-      "id": "twk-to-01-017",
-      "category": "TWK",
-      "topic": "Wawasan kebangsaan",
-      "needsReview": true,
-      "question": "Mengamanatkan kepada seluruh bangsa agar menempatkan persatuan dan kesatuan serta kepentingan dan keselamatan bangsa dan negara di atas kepentingan pribadi dan golongan merupakan makna ...",
-      "options": {
-        "A": "Wawasan Nusantara",
-        "B": "Wawasan Kebangsaan",
-        "C": "Paradigma Nusantara",
-        "D": "Pertahanan dan Keamanan Indonesia",
-        "E": "Bela Negara"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi B, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 17,
+      "pembahasan": "Mengamanatkan kepada bangsa agar menempatkan persatuan dan kesatuan serta kepentingan dan keselamatan bangsa dan negara di atas kepentingan pribadi dan golongan merupakan makna wawasan kebangsaan.",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-018",
-      "category": "TWK",
-      "topic": "Ketahanan nasional",
-      "needsReview": true,
-      "question": "Pengarah dalam menyatukan pola pikir, pola tindak, dan cara kerja intersektor, antarsektor, dan multidisipliner. Cara kerja ini selanjutnya diterjemahkan dalam RPJ yang dibuat oleh pemerintah yang mencakup kebijakan dan strategi pembangunan dalam setiap sektor untuk mencapai tujuan nasional mewujudkan masyarakat adil dan makmur merupakan salah satu ... ketahanan nasional.",
-      "options": {
-        "A": "Prinsip",
-        "B": "Fungsi",
-        "C": "Asas",
-        "D": "Ideologi",
-        "E": "Cita-cita"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi B, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 18,
+      "pembahasan": "Ketahanan nasional mempunyai fungsi sebagai berikut: a. Pengarah dalam menyatukan pola pikir, pola tindak, dan cara kerja intersektor, antarsektor, dan multidisipliner. Cara kerja ini selanjutnya diterjemahkan dalam RIP yang dibuat oleh pemerintah yang mencakup kebijakan dan strategi pembangunan dalam setiap sektor untuk mencapai tujuan nasional mewujudkan masyarakat adil dan makmur; b. Pengarah bagi pengembangan potensi kekuatan bangsa dalam bidang ideologi, politik, ekonomi, sosial budaya, dan pertahanan keamanan sehingga tercapai kesejahteraan rakyat; c. Daya tangkal, dalam kedudukannya sebagai konsepsi penangkalan, ketahanan nasional Indonesia ditujukan untuk menangkal segala bentuk ancaman, gangguan, hambatan, dan tantangan terhadap identitas, integritas, eksistensi bangsa, dan negara Indonesia dalam aspek ideologi, politik, ekonomi, sosial budaya, dan pertahanan keamanan.",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-019",
-      "category": "TWK",
-      "topic": "Pancasila — keadilan sosial",
-      "needsReview": true,
-      "question": "Selama masa PPKM darurat akibat lonjakan kasus COVID-19, pemerintah menyalurkan bantuan sosial berupa uang tunai dan sembako kepada masyarakat yang terdampak secara ekonomi, terutama mereka yang kehilangan pekerjaan dan UMKM yang terpaksa tutup. Kebijakan ini diambil untuk menjaga daya beli dan meringankan beban masyarakat lapisan bawah. Tindakan pemerintah ini merupakan implementasi nyata dari Pancasila, khususnya sila ...",
-      "options": {
-        "A": "Ketuhanan Yang Maha Esa",
-        "B": "Kemanusiaan yang adil dan beradab",
-        "C": "Persatuan Indonesia",
-        "D": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
-        "E": "Keadilan sosial bagi seluruh rakyat Indonesia"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi E, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 19,
+      "pembahasan": "Fokus soal ini adalah pada distribusi sumber daya (Bansos) untuk mengurangi kesenjangan (meringankan beban lapisan bawah) selama krisis. Sila kelima (Keadilan Sosial) menekankan pada perlunya pemerataan kesejahteraan, perlindungan bagi yang lemah, dan penggunaan sumber daya negara untuk kemakmuran rakyat secara adil. Pemberian Bansos adalah wujud nyata dari keadilan distributif dalam situasi darurat. Pengecoh: Pilihan (B) Kemanusiaan juga relevan, namun Sila kedua lebih fokus pada harkat dan martabat manusia (seperti hak mendapat perawatan). Sila kelima lebih spesifik menyangkut keadilan ekonomi dan sosial.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-020",
-      "category": "TWK",
-      "topic": "Pancasila — kemanusiaan",
-      "needsReview": true,
-      "question": "Pada awal masa pandemi, terjadi beberapa insiden penolakan pemakaman jenazah perawat dan dokter yang meninggal karena COVID-19 oleh warga di beberapa daerah. Warga merasa takut tertular virus, meskipun proses pemakaman sudah dilakukan sesuai protokol kesehatan yang ketat. Tindakan penolakan ini menunjukkan runtuhnya nilai kemanusiaan. Sikap penolakan oleh warga tersebut jelas bertentangan dengan nilai-nilai Pancasila, terutama sila ...",
-      "options": {
-        "A": "Pertama",
-        "B": "Kedua",
-        "C": "Ketiga",
-        "D": "Keempat",
-        "E": "Kelima"
-      },
-      "answer": null,
-      "explanation": "Opsi jawaban tidak dapat dipastikan dari tanda pada dokumen; perlu verifikasi."
+      "nomor": 20,
+      "pembahasan": "Sila kedua (Kemanusiaan yang adil dan beradab) menuntut pengakuan terhadap harkat dan martabat manusia. Menolak pemakaman jenazah, apalagi jenazah tenaga kesehatan yang telah berjuang di garda depan, adalah tindakan yang tidak beradab dan merendahkan martabat kemanusiaan. Ketakutan tidak boleh menghilangkan sikap tenggang rasa dan perlakuan yang layak terhadap sesama manusia, baik yang masih hidup maupun yang sudah meninggal.",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-021",
-      "category": "TWK",
-      "topic": "Pancasila — persatuan dan gotong royong",
-      "needsReview": true,
-      "question": "Di tengah krisis pandemi, muncul berbagai gerakan solidaritas di masyarakat. Banyak warga secara sukarela menginisiasi program “Jaga Tetangga”, di mana mereka saling berbagi makanan, obat-obatan, dan membantu memantau kondisi tetangga yang sedang menjalani isolasi mandiri. Gerakan ini murni inisiatif dari bawah tanpa paksaan dari pemerintah. Fenomena gotong royong modern ini merupakan cerminan kuat dari pengamalan sila ...",
-      "options": {
-        "A": "Ketuhanan Yang Maha Esa",
-        "B": "Kemanusiaan yang adil dan beradab",
-        "C": "Persatuan Indonesia",
-        "D": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan",
-        "E": "Keadilan sosial bagi seluruh rakyat Indonesia"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi C, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 21,
+      "pembahasan": "Kata kunci dari soal ini adalah solidaritas, gotong royong, dan kebersamaan sebagai satu bangsa untuk menghadapi musuh bersama (pandemi). Sila ketiga (Persatuan Indonesia) tidak hanya berbicara tentang keutuhan wilayah (NKRI), tetapi juga tentang persatuan sosial, semangat kebangsaan (nasionalisme), dan kemampuan untuk menempatkan kepentingan bersama di atas kepentingan pribadi atau golongan. Gerakan \"Jaga Tetangga\" adalah wujud nyata persatuan dalam skala mikro yang memperkuat ketahanan nasional.",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-022",
-      "category": "TWK",
-      "topic": "Pancasila — kerakyatan dan musyawarah",
-      "needsReview": true,
-      "question": "Dalam menetapkan kebijakan PPKM level 4 di Jawa-Bali, Presiden Joko Widodo tidak mengambil keputusan secara sepihak. Beliau terlebih dahulu mengadakan rapat terbatas dengan para menteri, mendengarkan masukan dari para pakar epidemiologi, mempertimbangkan data BOR rumah sakit, serta mendengarkan laporan dari para gubernur dan bupati/wali kota. Proses pengambilan keputusan yang melibatkan banyak pihak dan pakar ini mencerminkan pengamalan Pancasila sila ...",
-      "options": {
-        "A": "Pertama",
-        "B": "Kedua",
-        "C": "Ketiga",
-        "D": "Keempat",
-        "E": "Kelima"
-      },
-      "answer": null,
-      "explanation": "Opsi jawaban tidak dapat dipastikan dari tanda pada dokumen; perlu verifikasi."
+      "nomor": 22,
+      "pembahasan": "Sila keempat (Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan) menekankan pada proses pengambilan keputusan. Kata kuncinya adalah \"hikmat kebijaksanaan\" (menggunakan data pakar epidemiologi) dan \"permusyawaratan/perwakilan\" (mendengarkan menteri, gubernur, bupati). Keputusan tidak diambil secara otoriter, melainkan melalui proses musyawarah untuk mufakat yang didasari oleh akal sehat dan data (hikmat) demi kepentingan rakyat.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-023",
-      "category": "TWK",
-      "topic": "Pancasila — keadilan proporsional",
-      "needsReview": true,
-      "question": "Pemerintah Indonesia memutuskan untuk menggratiskan vaksin COVID-19 bagi seluruh rakyat Indonesia. Namun, dalam pelaksanaannya, distribusi vaksin dilakukan secara bertahap dengan menetapkan skala prioritas. Tahap awal diprioritaskan untuk tenaga kesehatan, kemudian pelayan publik dan lansia, baru setelah itu masyarakat umum. Strategi penetapan prioritas ini, yang mendahulukan kelompok paling rentan dan paling esensial, merupakan perwujudan dari ...",
-      "options": {
-        "A": "Sila kedua, karena melindungi harkat martabat nakes dan lansia",
-        "B": "Sila ketiga, karena vaksinasi adalah upaya mempersatukan bangsa melawan pandemi",
-        "C": "Sila keempat, karena kebijakan ini diputuskan lewat musyawarah DPR dan Presiden",
-        "D": "Sila kelima, karena mencerminkan prinsip keadilan proporsional demi kesejahteraan bersama",
-        "E": "Sila pertama, karena vaksin adalah ikhtiar yang diwajibkan oleh ajaran agama"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi D, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 23,
+      "pembahasan": "Ini adalah soal penalaran tingkat tinggi yang menguji pemahaman tentang keadilan. Keadilan sosial (Sila 5) bukan berarti \"sama rata\" (semua dapat di waktu yang sama), tetapi \"sama rasa\" atau keadilan proporsional (distributif). Mendahulukan nakes (agar layanan kesehatan tidak kolaps) dan lansia (kelompok paling rentan kematian) adalah bentuk kebijakan yang adil secara proporsional, karena bertujuan untuk melindungi seluruh rakyat (keadilan sosial) dengan strategi yang paling efektif. Pengecoh: Pilihan (A) Sila kedua juga kuat, namun Sila kelima lebih tepat karena ini berbicara tentang distribusi sumber daya (vaksin) secara adil dalam skala nasional, bukan hanya perlakuan beradab.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-024",
-      "category": "TWK",
-      "topic": "Pancasila — ketuhanan dan kemanusiaan",
-      "needsReview": true,
-      "question": "Di masa pandemi, banyak beredar hoaks dan teori konspirasi yang mengatasnamakan agama. Misalnya, ada kelompok yang menolak vaksin dengan alasan tidak halal atau menolak protokol kesehatan karena menganggap COVID-19 adalah “seleksi alam” sehingga tidak perlu ikhtiar medis, cukup berdoa. Sikap yang benar sebagai warga negara yang mengamalkan Pancasila, khususnya Sila Pertama dan Kedua, dalam menyikapi pandemi adalah ...",
-      "options": {
-        "A": "Menolak semua intervensi medis karena takdir Tuhan adalah mutlak",
-        "B": "Menerima vaksin hanya jika diproduksi oleh organisasi keagamaan sendiri",
-        "C": "Menyeimbangkan antara ikhtiar (usaha) medis/ilmiah (prokes, vaksin) dengan doa (tawakal) kepada Tuhan YME",
-        "D": "Hanya percaya pada tokoh agama dan mengabaikan imbauan dari ilmuwan atau pemerintah",
-        "E": "Menjauhi orang yang sakit COVID-19 karena mereka dianggap mendapat hukuman dari Tuhan"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi C, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban."
+      "nomor": 24,
+      "pembahasan": "Soal ini menguji penalaran tentang hubungan Sila 1 (Ketuhanan) dan Sila 2 (Kemanusiaan) dalam konteks sains. Sila 1 (Ketuhanan): Mengakui bahwa penyakit dan kesembuhan datang dari Tuhan, sehingga manusia wajib berdoa (tawakal). Sila 2 (Kemanusiaan): Mengakui akal budi (adab) yang dimiliki manusia. Ikhtiar melalui ilmu pengetahuan (vaksin, prokes) adalah wujud penggunaan akal budi untuk saling melindungi dan memanusiakan manusia (menghargai kehidupan). Pilihan (C) adalah jawaban yang paling bijak karena mencerminkan implementasi Sila Pertama (doa/tawakal) dan Sila Kedua (ikhtiar/usaha beradab berbasis ilmu) secara seimbang. Pilihan (A) dan (E) melanggar Sila Kedua. Pilihan (D) melanggar Sila Keempat (mengabaikan pemerintah/pakar).",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-025",
-      "category": "TWK",
-      "topic": "Literasi — perubahan iklim dan kenaikan permukaan laut",
-      "needsReview": true,
-      "question": "Soal nomor 25 merujuk pada bacaan tentang prediksi kenaikan permukaan laut dan dampaknya terhadap wilayah pesisir. Bunyi pertanyaan dan seluruh opsi pada hasil pindai tidak terbaca dengan cukup jelas.",
-      "options": {
-        "A": "Tidak terbaca jelas pada hasil pindai",
-        "B": "Tidak terbaca jelas pada hasil pindai",
-        "C": "Tidak terbaca jelas pada hasil pindai",
-        "D": "Tidak terbaca jelas pada hasil pindai",
-        "E": "Tidak terbaca jelas pada hasil pindai"
-      },
-      "answer": null,
-      "explanation": "Perlu pemeriksaan ulang halaman 8–9 dari salinan yang lebih tajam.",
-      "passage": "Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat Celsius dibandingkan masa sebelum revolusi industri abad ke-18. Sebuah studi menyebutkan naiknya permukaan laut pada 2050 bakal mengancam 23 juta orang Indonesia yang tinggal di kawasan pesisir. Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang."
+      "nomor": 25,
+      "pembahasan": "Pada tahun 2025, diprediksi menjadi tahun bencana. Berdasarkan teks di atas, kebanyakan bencana terjadi disebabkan karena kenaikan suhu bumi. Ini dinyatakan dalam paragraf pertama.",
+      "jawaban": "E"
     },
     {
-      "id": "twk-to-01-026",
-      "category": "TWK",
-      "topic": "Literasi — perubahan iklim dan kenaikan permukaan laut",
-      "needsReview": true,
-      "question": "Soal nomor 26 merujuk pada bacaan tentang kenaikan permukaan laut, ancaman banjir rob, dan wilayah yang terdampak. Bunyi pertanyaan serta opsi tidak terbaca utuh pada hasil pindai.",
-      "options": {
-        "A": "Tidak terbaca jelas pada hasil pindai",
-        "B": "Tidak terbaca jelas pada hasil pindai",
-        "C": "Tidak terbaca jelas pada hasil pindai",
-        "D": "Tidak terbaca jelas pada hasil pindai",
-        "E": "Tidak terbaca jelas pada hasil pindai"
-      },
-      "answer": null,
-      "explanation": "Perlu pemeriksaan ulang halaman 8–9 dari salinan yang lebih tajam.",
-      "passage": "Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat Celsius dibandingkan masa sebelum revolusi industri abad ke-18. Sebuah studi menyebutkan naiknya permukaan laut pada 2050 bakal mengancam 23 juta orang Indonesia yang tinggal di kawasan pesisir. Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang."
+      "nomor": 26,
+      "pembahasan": "Jumlah negara di Asia yang diprediksi akan tenggelam pada tahun 2025 ada sebanyak 6. Informasi ini ada pada paragraf kedua.",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-027",
-      "category": "TWK",
-      "topic": "Literasi — mitigasi perubahan iklim",
-      "needsReview": true,
-      "question": "Soal nomor 27 merujuk pada bacaan tentang solusi menghadapi kenaikan permukaan laut dan dampak perubahan iklim. Bunyi pertanyaan serta opsi tidak terbaca utuh pada hasil pindai.",
-      "options": {
-        "A": "Tidak terbaca jelas pada hasil pindai",
-        "B": "Tidak terbaca jelas pada hasil pindai",
-        "C": "Tidak terbaca jelas pada hasil pindai",
-        "D": "Tidak terbaca jelas pada hasil pindai",
-        "E": "Tidak terbaca jelas pada hasil pindai"
-      },
-      "answer": null,
-      "explanation": "Perlu pemeriksaan ulang halaman 8–9 dari salinan yang lebih tajam.",
-      "passage": "Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat Celsius dibandingkan masa sebelum revolusi industri abad ke-18. Sebuah studi menyebutkan naiknya permukaan laut pada 2050 bakal mengancam 23 juta orang Indonesia yang tinggal di kawasan pesisir. Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang."
+      "nomor": 27,
+      "pembahasan": "Solusi jangka pendek yang diambil pemerintah provinsi DKI Jakarta untuk menanggulangi masalah meningginya permukaan air laut di bagian utara Jakarta adalah dengan membangun tanggul raksasa. Informasi ini ada pada paragraf kedelapan.",
+      "jawaban": "B"
     },
     {
-      "id": "twk-to-01-028",
-      "category": "TWK",
-      "topic": "Literasi — sebab tanah Jakarta amblas",
-      "needsReview": true,
-      "question": "Sebab utama dari mudah amblesnya tanah di Jakarta adalah ...",
-      "options": {
-        "A": "Semakin tingginya permukaan air laut",
-        "B": "Jakarta awalnya merupakan daerah berawa-rawa",
-        "C": "Kebiasaan masyarakat membangun bangunan permanen yang tinggi",
-        "D": "Kebiasaan masyarakat menggali air tanah",
-        "E": "Kurangnya tanggul"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi A, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban.",
-      "passage": "Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat Celsius dibandingkan masa sebelum revolusi industri abad ke-18. Sebuah studi menyebutkan naiknya permukaan laut pada 2050 bakal mengancam 23 juta orang Indonesia yang tinggal di kawasan pesisir. Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang."
+      "nomor": 28,
+      "pembahasan": "Sebab utama dari mudah amblasnya tanah di Jakarta adalah kebiasaan masyarakat menggali air tanah. Informasi ini ada pada paragraf kesembilan.",
+      "jawaban": "D"
     },
     {
-      "id": "twk-to-01-029",
-      "category": "TWK",
-      "topic": "Literasi — solusi perubahan iklim",
-      "needsReview": true,
-      "question": "Solusi yang menyeluruh yang diberikan teks di atas untuk mengatasi bencana global di seluruh dunia yaitu dengan ...",
-      "options": {
-        "A": "Menambah emisi karbon",
-        "B": "Membuat emisi karbon",
-        "C": "Mengurangi emisi karbon",
-        "D": "Menghilangkan karbon",
-        "E": "Mengolah karbon"
-      },
-      "answer": null,
-      "explanation": "Dokumen menampilkan tanda pada opsi C, tetapi tanda tersebut belum dapat dipastikan sebagai kunci jawaban.",
-      "passage": "Tak ada orang tahu kapan kiamat terjadi, namun sedikitnya 2050 diprediksi bakal menjadi tahun bencana. Bila tidak ada langkah konkret dilakukan berbagai negara, suhu Bumi bisa meningkat 2 derajat Celsius dibandingkan masa sebelum revolusi industri abad ke-18. Sebuah studi menyebutkan naiknya permukaan laut pada 2050 bakal mengancam 23 juta orang Indonesia yang tinggal di kawasan pesisir. Climate Central menyatakan 300 juta orang di seluruh dunia bakal terdampak banjir akibat naiknya permukaan laut dalam kurun tiga dekade mendatang."
+      "nomor": 29,
+      "pembahasan": "Solusi yang menyeluruh yang diberikan teks di atas untuk mengatasi bencana global di seluruh dunia yaitu dengan mengurangi emisi karbon. Informasi ini ada pada paragraf terakhir kedua.",
+      "jawaban": "C"
     },
     {
-      "id": "twk-to-01-030",
-      "category": "TWK",
-      "topic": "Bahasa Indonesia — penyusunan kalimat",
-      "needsReview": true,
-      "question": "Perhatikan kalimat-kalimat berikut! Susunan kalimat-kalimat tersebut akan menjadi laporan yang baik dengan susunan ...",
-      "options": {
-        "A": "1), 5), 3), 6), 4), 2)",
-        "B": "3), 5), 1), 6), 4), 2)",
-        "C": "3), 1), 5), 6), 4), 2)",
-        "D": "3), 5), 6), 1), 4), 2)",
-        "E": "3), 5), 2), 4), 1), 6)"
-      },
-      "answer": null,
-      "explanation": "Kunci jawaban tidak tercantum secara eksplisit pada dokumen; perlu verifikasi.",
-      "passage": "Kalimat-kalimat yang harus disusun:\n1) Perjalanan akan memakan waktu sekitar 2–3 jam.\n2) Pulau-pulau itu seperti Pulau Asu dan Pulau Batu.\n3) Teluk Dalam adalah ibu kota Kabupaten Nias Selatan.\n4) Pelabuhan ini menghubungkan pulau-pulau kecil di sekitarnya.\n5) Untuk menuju ke sana, bisa naik mobil dari Gunungsitoli.\n6) Teluk Dalam juga mempunyai pelabuhan kecil."
+      "nomor": 30,
+      "pembahasan": "Kalimat-kalimat tersebut akan menjadi laporan yang baik dengan susunan: 1) Teluk Dalam adalah ibukota Kabupaten Nias Selatan; 2) Untuk menuju kesana, bisa naik mobil dari Gunungsitoli; 3) Perjalanan akan memakan waktu sekitar 2-3 jam; 4) Teluk Dalam juga mempunyai pelabuhan kecil; 5) Pelabuhan ini menghubungkan pulau-pulau kecil di sekitarnya; 6) Pulau-pulau itu seperti Pulau Asu dan Pulau Batu.",
+      "jawaban": "B"
     }
   ]
 }
