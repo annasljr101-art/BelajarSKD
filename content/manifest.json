@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "label": "TWK Try Out 01",
+      "path": "./content/twk-to-01.json",
+      "category": "TWK"
+    },
+    {
+      "label": "TWK Pembahasan Try Out 01",
+      "path": "./content/twk-pto-01.json",
+      "category": "TWK"
+    },
+    {
+      "label": "TIU Try Out 01",
+      "path": "./content/tiu-to-01.json",
+      "category": "TIU"
+    },
+    {
+      "label": "TKP Try Out 01",
+      "path": "./content/tkp-to-01.json",
+      "category": "TKP"
+    },
+    {
+      "label": "SKD Try Out 01",
+      "path": "./content/skd-to-01.json",
+      "category": "ALL"
+    }
+  ]
+}
