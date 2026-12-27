@@ -259,7 +259,7 @@ dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
 <div class="controls-inline" style="margin-bottom:1rem;">
   <label style="display:flex;align-items:center;gap:.4rem;margin:0;color:var(--text);">
     <input type="checkbox" id="shuffleOptionsCheck" checked>
-    Acak urutan opsi A–E (TWK & TIU)
+    Acak urutan opsi A–E (TWK &amp; TIU)
   </label>
 
   <label style="display:flex;align-items:center;gap:.4rem;margin:0;color:var(--text);">
@@ -384,7 +384,7 @@ dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
         <button id="nextBtn">Berikutnya →</button>
         <button id="checkBtn" class="hidden">Cek Jawaban</button>
       </div>
-      <button id="finishBtn" class="primary">Selesai & Nilai</button>
+      <button id="finishBtn" class="primary">Selesai &amp; Nilai</button>
     </div>
 
     <div id="practiceExplanation" class="explanation-box hidden" aria-live="polite"></div>
@@ -439,10 +439,21 @@ dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
 ===================================================== */
 
 const CONTENT_FILES = [
-  { label: "twk-to-01.json", path: "./content/twk-to-01.json", defaultCategory: "TWK" },
-  { label: "twk-pto-01.json", path: "./content/twk-pto-01.json", defaultCategory: "TWK" },
-  { label: "tiu-to-01.json", path: "./content/tiu-to-01.json", defaultCategory: "TIU" },
-  { label: "tkp-to-01.json", path: "./content/tkp-to-01.json", defaultCategory: "TKP" }
+  {
+    label: "100_Soal_TWK_Pendamping_Desa_dan_Jawaban.json",
+    path: "./content/100_Soal_TWK_Pendamping_Desa_dan_Jawaban.json",
+    defaultCategory: "TWK"
+  },
+  {
+    label: "twk-pto-01.json",
+    path: "./content/twk-pto-01.json",
+    defaultCategory: "TWK"
+  },
+  {
+    label: "twk-to-01.json",
+    path: "./content/twk-to-01.json",
+    defaultCategory: "TWK"
+  }
 ];
 const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
 const letters = ["A","B","C","D","E"];
@@ -1256,9 +1267,7 @@ function startSession(){
     ?pool
     :pool.filter(q=>q.category===category);
 
-  if(category!=="TIU"&&genCount>0){
-    filtered=[...filtered,...generateTiuQuestions(genCount)];
-  }else if(category==="TIU"&&genCount>0){
+  if((category==="ALL"||category==="TIU")&&genCount>0){
     filtered=[...filtered,...generateTiuQuestions(genCount)];
   }
 
