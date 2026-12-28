@@ -644,6 +644,8 @@
       }
     ];
 
+    let CMS_QUESTIONS = [];
+
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
     const letters = ["A", "B", "C", "D", "E"];
     const $ = (id) => document.getElementById(id);
@@ -741,7 +743,21 @@
     function getUniqueBank() {
       const map = new Map();
       for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+      for (const q of CMS_QUESTIONS) if (q && q.id) map.set(q.id, q);
       return Array.from(map.values());
+    }
+
+    async function loadCmsQuestions() {
+      try {
+        const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        const rawList = Array.isArray(data?.soal) ? data.soal : Array.isArray(data) ? data : [];
+        CMS_QUESTIONS = rawList.filter((q) => q && q.id && q.category && q.question && q.options);
+        renderBankInfo();
+      } catch (_) {
+        // Pertahankan bank bawaan jika file belum tersedia atau gagal dimuat.
+      }
     }
 
     function formatTime(sec) {
@@ -890,7 +906,7 @@
         if (selectedKey === key) btn.classList.add("selected");
         if (isChecked) {
           if (q.category === "TKP") {
-            const pts = q.scores[key];
+            const pts = Number(q.scores?.[key] ?? 0);
             btn.textContent = `${key}. ${text}  [Skor: ${pts}]`;
             if (pts === 5) btn.classList.add("correct");
           } else {
@@ -941,7 +957,7 @@
         if (!userAns) emptyCount++;
         else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
         else if (q.category === "TIU") { gained = userAns === q.answer ? 5 : 0; tiu += gained; gained === 5 ? correctCount++ : wrongCount++; }
-        else { gained = q.scores[userAns] || 0; tkp += gained; }
+        else { gained = Number(q.scores?.[userAns] ?? 0); tkp += gained; }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
 
@@ -1025,6 +1041,7 @@
 
     renderBankInfo();
     renderHistory();
+    loadCmsQuestions();
   </script>
 </body>
 </html>
