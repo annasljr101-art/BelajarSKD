@@ -544,131 +544,176 @@
     }
 
 
-    /* Audit Bank Soal / Upload Verification Bar */
-    .audit-wrap {
-      max-width: 1120px;
-      margin: 10px auto 0;
-      padding: 0 20px;
+    .sidebar-actions button.btn-check-bank {
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
     }
 
-    .audit-card {
+    /* Status Bank Soal Drawer / Modal */
+    .bank-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .bank-modal-backdrop.open {
+      display: flex;
+    }
+
+    .bank-modal {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
+      width: 100%;
+      max-width: 780px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+    }
+
+    .bank-modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-alt);
+    }
+
+    .bank-modal-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .bank-modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .file-status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .file-status-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.86rem;
+    }
+
+    .file-status-card.ok {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .file-status-card.empty {
+      border-color: #fcd34d;
+      background: #fffbeb;
+    }
+
+    .file-status-card.err {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .file-status-name {
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .bank-search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bank-search-row input {
+      flex: 1;
+      min-width: 180px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .bank-table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
       overflow: hidden;
     }
 
-    .audit-head {
-      padding: 10px 16px;
-      background: var(--surface-alt);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .bank-list-item {
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border-light);
-    }
-
-    .audit-summary {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .audit-chip {
-      padding: 3px 9px;
-      border-radius: 99px;
-      border: 1px solid var(--border);
+      gap: 12px;
+      font-size: 0.88rem;
       background: var(--surface);
+    }
+
+    .bank-list-item:last-child {
+      border-bottom: none;
+    }
+
+    .bank-list-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .bank-item-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bank-item-snippet {
       color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+    }
+
+    .bank-item-meta {
       font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
-    .audit-chip.ok {
-      background: var(--success-bg);
-      border-color: #86efac;
-      color: var(--success);
-    }
-
-    .audit-chip.warn {
-      background: var(--warning-bg);
-      border-color: #fcd34d;
-      color: var(--warning);
-    }
-
-    .audit-chip.err {
-      background: var(--danger-bg);
-      border-color: #fca5a5;
-      color: var(--danger);
-    }
-
-    .audit-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .audit-actions button,
-    .audit-actions input {
+    .bank-jump-btn {
       padding: 5px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
-      font-size: 0.82rem;
-    }
-
-    .audit-actions button {
+      color: var(--primary);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .audit-actions button.active-filter {
-      background: var(--primary);
+    .bank-jump-btn:hover {
+      background: var(--primary-soft);
       border-color: var(--primary);
-      color: #fff;
-    }
-
-    .audit-body {
-      padding: 12px 16px;
-      display: none;
-    }
-
-    .audit-body.open {
-      display: block;
-    }
-
-    .audit-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      margin-bottom: 10px;
-    }
-
-    .audit-table th,
-    .audit-table td {
-      text-align: left;
-      padding: 7px 8px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .audit-table th {
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .audit-warnings {
-      font-size: 0.82rem;
-      color: var(--text);
-      background: var(--surface-alt);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 8px 12px;
-      max-height: 150px;
-      overflow-y: auto;
     }
 
     .status-msg {
@@ -700,6 +745,7 @@
         </select>
         <button id="shuffleBtn">Acak</button>
         <button id="finishBtn" class="btn-primary">Selesai & Nilai</button>
+        <button type="button" id="openBankBtn">Cek Bank Soal</button>
         <a id="cmsLink" class="btn-link" href="./admin/" target="_blank" rel="noopener">Decap CMS</a>
         <div class="timer-box" id="timerDisplay">100:00</div>
       </div>
@@ -717,38 +763,6 @@
       <div class="pg-meta">
         <span id="pgStatus">Jalur aktif: Umum</span>
         <span class="sync-pill" id="syncStatus">localStorage: aktif</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="audit-wrap" aria-label="Audit Status Upload Bank Soal">
-    <div class="audit-card">
-      <div class="audit-head">
-        <div class="audit-summary" id="auditSummary">
-          <span>Audit Bank Soal: memeriksa...</span>
-        </div>
-        <div class="audit-actions">
-          <input type="search" id="searchQuestionInput" placeholder="Cari soal / topik / label..." aria-label="Cari soal, topik, atau label">
-          <button type="button" id="filterNewBtn">Soal Baru (0)</button>
-          <button type="button" id="recheckBankBtn">Cek Ulang Sekarang</button>
-          <button type="button" id="toggleAuditBtn">Detail Audit ▼</button>
-        </div>
-      </div>
-      <div class="audit-body" id="auditBody">
-        <table class="audit-table">
-          <thead>
-            <tr>
-              <th>File</th>
-              <th>Status HTTP</th>
-              <th>Jumlah Soal</th>
-              <th>Selisih Cek Lalu</th>
-              <th>Masalah Format</th>
-              <th>Last-Modified</th>
-            </tr>
-          </thead>
-          <tbody id="auditTableBody"></tbody>
-        </table>
-        <div class="audit-warnings" id="auditWarnings">Belum ada catatan diagnostik.</div>
       </div>
     </div>
   </section>
@@ -771,6 +785,7 @@
       </div>
       <div class="nav-grid" id="navGrid"></div>
       <div class="sidebar-actions">
+        <button type="button" id="sidebarBankBtn" class="btn-check-bank">Cek Status Upload Soal</button>
         <button type="button" id="genNumBtn">+ Tambah Drill Numerik Acak</button>
         <button type="button" id="genFigBtn">+ Tambah Drill Figural SVG</button>
         <button type="button" id="syncWorkerBtn">Sinkronisasi Cloudflare Worker</button>
@@ -778,6 +793,33 @@
       </div>
     </aside>
   </main>
+
+  <div class="bank-modal-backdrop" id="bankModal" role="dialog" aria-modal="true" aria-labelledby="bankModalTitle">
+    <div class="bank-modal">
+      <div class="bank-modal-header">
+        <h3 id="bankModalTitle">Status Upload & Daftar Bank Soal</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" id="refreshBankBtn" style="padding:5px 10px; border-radius:6px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:0.84rem; font-weight:600;">Muat Ulang JSON</button>
+          <button type="button" id="closeBankBtn" style="padding:5px 10px; border-radius:6px; border:1px solid var(--border); background:#fff; cursor:pointer; font-size:0.84rem; font-weight:600;">Tutup ✕</button>
+        </div>
+      </div>
+      <div class="bank-modal-body">
+        <div class="file-status-grid" id="fileStatusGrid"></div>
+        <div class="bank-search-row">
+          <input type="text" id="bankSearchInput" placeholder="Cari teks soal, topik, atau label (mis. Tryout 2026, Silogisme)...">
+          <select id="bankCatFilter" style="padding:8px 10px; border-radius:6px; border:1px solid var(--border); background:#fff;">
+            <option value="semua">Semua Sumber</option>
+            <option value="TWK">TWK</option>
+            <option value="TIU">TIU</option>
+            <option value="TKP">TKP</option>
+            <option value="GENERATOR">Drill Generator</option>
+          </select>
+        </div>
+        <div style="font-size:0.82rem; color:var(--muted); font-weight:600;" id="bankCountSummary"></div>
+        <div class="bank-table-wrap" id="bankListContainer"></div>
+      </div>
+    </div>
+  </div>
 
   <script>
     const FILES = {
@@ -798,6 +840,7 @@
     };
 
     let allQuestions = [];
+    let fileStatusMap = {}; // key -> { path, status: 'ok'|'empty'|'error', count, message }
     let generatedQuestions = [];
     let activeQuestions = [];
     let currentIndex = 0;
@@ -874,19 +917,31 @@
 
     async function loadBankSoal() {
       const loaded = [];
+      fileStatusMap = {};
       for (const [key, path] of Object.entries(FILES)) {
         try {
-          const res = await fetch(path);
-          if (!res.ok) continue;
+          const res = await fetch(path + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!res.ok) {
+            fileStatusMap[key] = { path, status: 'error', count: 0, message: `HTTP ${res.status} (file tidak ditemukan)` };
+            continue;
+          }
           const data = await res.json();
           const items = Array.isArray(data) ? data : (data.soal || data.items || []);
+          fileStatusMap[key] = {
+            path,
+            status: items.length > 0 ? 'ok' : 'empty',
+            count: items.length,
+            message: items.length > 0 ? `${items.length} soal terbaca` : 'File ada, tapi isinya kosong (0 soal)'
+          };
           items.forEach(item => {
             loaded.push({
               ...item,
+              _source: key.toUpperCase(),
               kategori: (item.kategori || key).toUpperCase()
             });
           });
         } catch (err) {
+          fileStatusMap[key] = { path, status: 'error', count: 0, message: 'JSON tidak valid / gagal dimuat' };
           console.warn(`Gagal memuat ${path}:`, err);
         }
       }
@@ -1389,306 +1444,117 @@ ${seq.join(', ')}, ...`,
     document.getElementById('clearStorageBtn').addEventListener('click', clearSavedStorage);
 
 
-    const AUDIT_SNAPSHOT_KEY = 'cat_skd_cpns_bank_snapshot_v1';
-    let bankAuditRows = [];
-    let bankAuditWarnings = [];
-    let newQuestionFingerprints = new Set();
-    let onlyNewMode = false;
-    let searchQuery = '';
-    let auditDrawerOpen = false;
+    const bankModal = document.getElementById('bankModal');
+    const fileStatusGrid = document.getElementById('fileStatusGrid');
+    const bankSearchInput = document.getElementById('bankSearchInput');
+    const bankCatFilter = document.getElementById('bankCatFilter');
+    const bankCountSummary = document.getElementById('bankCountSummary');
+    const bankListContainer = document.getElementById('bankListContainer');
 
-    function questionFingerprint(q) {
-      const cat = (q.kategori || '').toString().trim().toUpperCase();
-      const text = (q.soal || '').toString().trim().replace(/\s+/g, ' ').toLowerCase();
-      const key = (q.kunci || '').toString().trim().toUpperCase();
-      return `${cat}|${key}|${text.slice(0, 140)}`;
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    function inspectQuestionItem(item, fileKey, idx) {
-      const issues = [];
-      if (!item || typeof item !== 'object') {
-        return { valid: false, issues: [`Item #${idx + 1} bukan objek JSON`] };
-      }
-      if (!item.soal || !String(item.soal).trim()) issues.push('teks soal kosong');
-      const opts = getOptions(item);
-      const nonEmptyOpts = Object.values(opts).filter(v => v && String(v).trim() !== '').length;
-      if (nonEmptyOpts < 2) issues.push(`pilihan kurang (${nonEmptyOpts})`);
-      const cat = (item.kategori || fileKey).toString().toUpperCase();
-      const hasKey = Boolean(item.kunci && String(item.kunci).trim());
-      const hasTkpBobot = item.bobot && typeof item.bobot === 'object' && Object.keys(item.bobot).length > 0;
-      if (!hasKey && !(cat === 'TKP' && hasTkpBobot)) {
-        issues.push('kunci/bobot kosong');
-      }
-      return { valid: issues.length === 0, issues };
-    }
-
-    function loadPreviousSnapshot() {
-      try {
-        const raw = localStorage.getItem(AUDIT_SNAPSHOT_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function saveCurrentSnapshot(rows, fingerprints) {
-      try {
-        const counts = {};
-        rows.forEach(r => { counts[r.key] = r.count; });
-        localStorage.setItem(AUDIT_SNAPSHOT_KEY, JSON.stringify({
-          checkedAt: new Date().toISOString(),
-          counts,
-          fingerprints: Array.from(fingerprints)
-        }));
-      } catch (e) {}
-    }
-
-    async function fetchBankSoalWithAudit(forceFresh = false) {
-      const prevSnap = loadPreviousSnapshot();
-      const prevCounts = (prevSnap && prevSnap.counts) || {};
-      const prevSet = new Set((prevSnap && prevSnap.fingerprints) || []);
-
-      const loaded = [];
-      const rows = [];
-      const warnings = [];
-      const seenFp = new Map();
-      const currentFpSet = new Set();
-
-      for (const [key, path] of Object.entries(FILES)) {
-        const cacheUrl = forceFresh
-          ? `${path}${path.includes('?') ? '&' : '?'}_t=${Date.now()}`
-          : path;
-
-        let statusLabel = 'ERROR';
-        let items = [];
-        let lastModified = '-';
-        let invalidCount = 0;
-
-        try {
-          const res = await fetch(cacheUrl, { cache: forceFresh ? 'no-store' : 'default' });
-          statusLabel = `${res.status} ${res.statusText || ''}`.trim();
-          lastModified = res.headers.get('last-modified') || '-';
-
-          if (!res.ok) {
-            warnings.push(`${path}: gagal dimuat (${statusLabel}).`);
-          } else {
-            const data = await res.json();
-            items = Array.isArray(data) ? data : (data.soal || data.items || []);
-            if (!Array.isArray(items)) {
-              warnings.push(`${path}: struktur JSON bukan array atau { soal: [...] }.`);
-              items = [];
-            }
-
-            items.forEach((item, idx) => {
-              const check = inspectQuestionItem(item, key, idx);
-              if (!check.valid) {
-                invalidCount++;
-                warnings.push(`${path} [item #${idx + 1}]: ${check.issues.join(', ')}.`);
-              }
-
-              const normalized = {
-                ...item,
-                kategori: (item.kategori || key).toUpperCase(),
-                _sourceFile: path
-              };
-              const fp = questionFingerprint(normalized);
-              normalized._fp = fp;
-              currentFpSet.add(fp);
-
-              if (seenFp.has(fp)) {
-                warnings.push(`Duplikat terdeteksi (${path} #${idx + 1} sama dengan ${seenFp.get(fp)}).`);
-              } else {
-                seenFp.set(fp, `${path} #${idx + 1}`);
-              }
-
-              if (prevSnap && !prevSet.has(fp)) {
-                normalized._isNewUpload = true;
-                newQuestionFingerprints.add(fp);
-              }
-
-              loaded.push(normalized);
-            });
-          }
-        } catch (err) {
-          statusLabel = 'FETCH_ERR';
-          warnings.push(`${path}: ${err && err.message ? err.message : 'gagal parse/fetch JSON'}.`);
-        }
-
-        const prevCount = typeof prevCounts[key] === 'number' ? prevCounts[key] : null;
-        const delta = prevCount === null ? null : items.length - prevCount;
-
-        rows.push({
-          key,
-          path,
-          statusLabel,
-          count: items.length,
-          delta,
-          invalidCount,
-          lastModified
-        });
-      }
-
-      bankAuditRows = rows;
-      bankAuditWarnings = warnings;
-      saveCurrentSnapshot(rows, currentFpSet);
-      renderAuditBar(prevSnap ? prevSnap.checkedAt : null);
-      return loaded;
-    }
-
-    function renderAuditBar(prevCheckedAt) {
-      const summaryEl = document.getElementById('auditSummary');
-      const tbodyEl = document.getElementById('auditTableBody');
-      const warnEl = document.getElementById('auditWarnings');
-      const newBtn = document.getElementById('filterNewBtn');
-      if (!summaryEl || !tbodyEl || !warnEl || !newBtn) return;
-
-      const totalFilesOk = bankAuditRows.filter(r => r.statusLabel.startsWith('2')).length;
-      const totalSoal = bankAuditRows.reduce((acc, r) => acc + r.count, 0);
-      const totalIssues = bankAuditRows.reduce((acc, r) => acc + r.invalidCount, 0) + bankAuditWarnings.filter(w => w.startsWith('Duplikat')).length;
-      const totalDelta = bankAuditRows.reduce((acc, r) => acc + (typeof r.delta === 'number' ? r.delta : 0), 0);
-      const newCount = newQuestionFingerprints.size;
-
-      const chips = [
-        `<span class="audit-chip ${totalFilesOk === bankAuditRows.length ? 'ok' : 'err'}">File OK: ${totalFilesOk}/${bankAuditRows.length}</span>`,
-        `<span class="audit-chip">Total JSON: ${totalSoal} soal</span>`,
-        `<span class="audit-chip ${newCount > 0 ? 'ok' : ''}">Baru terdeteksi: ${newCount}</span>`,
-        `<span class="audit-chip ${totalDelta > 0 ? 'ok' : totalDelta < 0 ? 'warn' : ''}">Selisih: ${totalDelta > 0 ? '+' + totalDelta : totalDelta}</span>`,
-        `<span class="audit-chip ${totalIssues > 0 ? 'warn' : 'ok'}">Peringatan: ${totalIssues}</span>`
-      ];
-
-      summaryEl.innerHTML = `<strong>Audit Bank Soal</strong> ${chips.join(' ')}`;
-      newBtn.textContent = `Soal Baru (${newCount})`;
-      newBtn.classList.toggle('active-filter', onlyNewMode);
-
-      tbodyEl.innerHTML = bankAuditRows.map(r => {
-        const deltaText = r.delta === null ? 'Baseline awal' : (r.delta > 0 ? `+${r.delta}` : String(r.delta));
-        const statusCls = r.statusLabel.startsWith('2') ? 'ok' : 'err';
+    function renderBankModal() {
+      // Render kartu status file content/*.json
+      fileStatusGrid.innerHTML = Object.entries(FILES).map(([key, path]) => {
+        const info = fileStatusMap[key] || { path, status: 'empty', count: 0, message: 'Belum diperiksa' };
+        const cls = info.status === 'ok' ? 'ok' : (info.status === 'empty' ? 'empty' : 'err');
+        const label = info.status === 'ok' ? 'TERUPLOAD' : (info.status === 'empty' ? 'KOSONG' : 'GAGAL');
         return `
-          <tr>
-            <td><code>${r.path}</code></td>
-            <td><span class="audit-chip ${statusCls}">${r.statusLabel}</span></td>
-            <td>${r.count}</td>
-            <td>${deltaText}</td>
-            <td>${r.invalidCount}</td>
-            <td>${r.lastModified}</td>
-          </tr>
+          <div class="file-status-card ${cls}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="file-status-name">${path}</span>
+              <strong>${label}</strong>
+            </div>
+            <div>${info.message}</div>
+          </div>
         `;
       }).join('');
 
-      const timeNote = prevCheckedAt ? `Snapshot sebelumnya: ${new Date(prevCheckedAt).toLocaleString('id-ID')}. ` : 'Snapshot baseline baru disimpan. ';
-      warnEl.innerHTML = bankAuditWarnings.length
-        ? `<div><strong>${timeNote}</strong></div><ul style="margin-top:6px;padding-left:18px;">${bankAuditWarnings.map(w => `<li>${w}</li>`).join('')}</ul>`
-        : `${timeNote}Tidak ada masalah format atau duplikat terdeteksi.`;
+      // Gabungkan seluruh soal JSON + drill generator
+      const combined = [
+        ...allQuestions.map(q => ({ ...q, _origin: 'JSON' })),
+        ...generatedQuestions.map(q => ({ ...q, _origin: 'GENERATOR' }))
+      ];
+
+      const keyword = (bankSearchInput.value || '').trim().toLowerCase();
+      const filterCat = bankCatFilter.value;
+
+      const filtered = combined.filter(q => {
+        if (filterCat === 'GENERATOR' && q._origin !== 'GENERATOR') return false;
+        if (filterCat !== 'semua' && filterCat !== 'GENERATOR' && (q.kategori || '').toUpperCase() !== filterCat) {
+          return false;
+        }
+        if (!keyword) return true;
+        const haystack = `${q.soal || ''} ${q.topik || ''} ${q.label || ''} ${q.kategori || ''}`.toLowerCase();
+        return haystack.includes(keyword);
+      });
+
+      bankCountSummary.textContent = `Menampilkan ${filtered.length} dari ${combined.length} total soal (${allQuestions.length} dari folder content/, ${generatedQuestions.length} drill generator).`;
+
+      if (filtered.length === 0) {
+        bankListContainer.innerHTML = `<div class="bank-list-item" style="justify-content:center; color:var(--muted);">Tidak ada soal yang cocok dengan filter / pencarian.</div>`;
+        return;
+      }
+
+      bankListContainer.innerHTML = filtered.slice(0, 150).map((q, idx) => {
+        const snippet = String(q.soal || '(Tanpa teks soal)').replace(/\s+/g, ' ').trim();
+        const originText = q._origin === 'GENERATOR' ? 'Generator' : `content/${(q._source || q.kategori || 'soal').toLowerCase()}.json`;
+        return `
+          <div class="bank-list-item">
+            <div class="bank-item-text">
+              <div class="bank-item-snippet">${escapeHtml(snippet)}</div>
+              <div class="bank-item-meta">
+                [${escapeHtml(q.kategori || 'UMUM')}] ${q.topik ? `• ${escapeHtml(q.topik)}` : ''} ${q.label ? `• ${escapeHtml(q.label)}` : ''} • Sumber: ${escapeHtml(originText)}
+              </div>
+            </div>
+            <button type="button" class="bank-jump-btn" data-snippet="${escapeHtml(snippet.slice(0, 60))}" data-cat="${escapeHtml((q.kategori || 'semua').toLowerCase())}">Buka</button>
+          </div>
+        `;
+      }).join('');
+
+      bankListContainer.querySelectorAll('.bank-jump-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetSnippet = btn.dataset.snippet;
+          if (categorySelect.value !== 'semua' && categorySelect.value !== btn.dataset.cat) {
+            categorySelect.value = 'semua';
+            rebuildActiveQuestions(false);
+          }
+          const foundIdx = activeQuestions.findIndex(item =>
+            String(item.soal || '').replace(/\s+/g, ' ').trim().slice(0, 60) === targetSnippet
+          );
+          if (foundIdx >= 0) {
+            currentIndex = foundIdx;
+            saveState();
+            renderAll();
+          }
+          bankModal.classList.remove('open');
+        });
+      });
     }
 
-    // Override loadBankSoal with audit-aware loader while keeping existing state restoration
-    loadBankSoal = async function() {
-      const prevSnap = loadPreviousSnapshot();
-      const loaded = await fetchBankSoalWithAudit(false);
+    function openBankModal() {
+      renderBankModal();
+      bankModal.classList.add('open');
+    }
 
-      allQuestions = loaded;
-      const saved = loadSavedState();
-
-      if (saved) {
-        if (saved.category) categorySelect.value = saved.category;
-        if (saved.pathway) pathwaySelect.value = saved.pathway;
-        if (Array.isArray(saved.generatedQuestions)) {
-          generatedQuestions = saved.generatedQuestions;
-        }
-        if (typeof saved.secondsLeft === 'number') secondsLeft = saved.secondsLeft;
-        if (typeof saved.passageOpen === 'boolean') passageOpen = saved.passageOpen;
-        if (typeof saved.isFinished === 'boolean') isFinished = saved.isFinished;
-
-        rebuildActiveQuestions(false);
-        answers = saved.answers || {};
-        flags = saved.flags || {};
-        currentIndex = Math.min(
-          Number(saved.currentIndex) || 0,
-          Math.max(0, activeQuestions.length - 1)
-        );
-        finishBtn.textContent = isFinished ? 'Ulangi Ujian' : 'Selesai & Nilai';
-        syncStatus.textContent = 'localStorage: dipulihkan';
-        renderAll();
-      } else {
-        applyFilter();
-      }
-
-      if (!prevSnap) {
-        auditDrawerOpen = true;
-        document.getElementById('auditBody').classList.add('open');
-        document.getElementById('toggleAuditBtn').textContent = 'Tutup Audit ▲';
-      }
-
-      subtitle.textContent = `${allQuestions.length} soal JSON + ${generatedQuestions.length} drill generator`;
-      startTimer();
-    };
-
-    const _origRebuildActive = rebuildActiveQuestions;
-    rebuildActiveQuestions = function(resetProgress = true) {
-      const combined = [...allQuestions, ...generatedQuestions];
-      const cat = categorySelect.value;
-      let filtered = cat === 'semua'
-        ? combined
-        : combined.filter(q => (q.kategori || '').toLowerCase() === cat);
-
-      if (onlyNewMode) {
-        filtered = filtered.filter(q => q._isNewUpload || (q._fp && newQuestionFingerprints.has(q._fp)));
-      }
-
-      if (searchQuery.trim()) {
-        const needle = searchQuery.trim().toLowerCase();
-        filtered = filtered.filter(q => {
-          const hay = `${q.soal || ''} ${q.topik || ''} ${q.label || ''} ${q.kategori || ''} ${q.pembahasan || ''}`.toLowerCase();
-          return hay.includes(needle);
-        });
-      }
-
-      activeQuestions = filtered;
-      subtitle.textContent = `${allQuestions.length} soal JSON + ${generatedQuestions.length} drill generator`;
-
-      if (resetProgress) {
-        currentIndex = 0;
-        answers = {};
-        flags = {};
-        isFinished = false;
-        finishBtn.textContent = 'Selesai & Nilai';
-      }
-    };
-
-    document.getElementById('recheckBankBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('recheckBankBtn');
-      btn.disabled = true;
-      btn.textContent = 'Mengecek...';
-      newQuestionFingerprints = new Set();
-      allQuestions = await fetchBankSoalWithAudit(true);
-      rebuildActiveQuestions(false);
-      currentIndex = 0;
-      saveState();
-      renderAll();
-      btn.disabled = false;
-      btn.textContent = 'Cek Ulang Sekarang';
+    document.getElementById('openBankBtn').addEventListener('click', openBankModal);
+    document.getElementById('sidebarBankBtn').addEventListener('click', openBankModal);
+    document.getElementById('closeBankBtn').addEventListener('click', () => bankModal.classList.remove('open'));
+    bankModal.addEventListener('click', (e) => {
+      if (e.target === bankModal) bankModal.classList.remove('open');
     });
-
-    document.getElementById('filterNewBtn').addEventListener('click', () => {
-      onlyNewMode = !onlyNewMode;
-      rebuildActiveQuestions(true);
-      renderAuditBar(loadPreviousSnapshot()?.checkedAt || null);
-      renderAll();
+    document.getElementById('refreshBankBtn').addEventListener('click', async () => {
+      await loadBankSoal();
+      renderBankModal();
     });
-
-    document.getElementById('searchQuestionInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value || '';
-      rebuildActiveQuestions(true);
-      renderAll();
-    });
-
-    document.getElementById('toggleAuditBtn').addEventListener('click', () => {
-      auditDrawerOpen = !auditDrawerOpen;
-      const body = document.getElementById('auditBody');
-      const btn = document.getElementById('toggleAuditBtn');
-      body.classList.toggle('open', auditDrawerOpen);
-      btn.textContent = auditDrawerOpen ? 'Tutup Audit ▲' : 'Detail Audit ▼';
-    });
+    bankSearchInput.addEventListener('input', renderBankModal);
+    bankCatFilter.addEventListener('change', renderBankModal);
 
     loadBankSoal();
   </script>
