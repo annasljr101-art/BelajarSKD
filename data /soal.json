@@ -1,0 +1,33 @@
+{
+  "soal": [
+    {
+      "id": "contoh-1",
+      "category": "TWK",
+      "topic": "Nasionalisme",
+      "passage": "",
+      "question": "Apa semboyan Bhinneka Tunggal Ika?",
+      "options": {
+        "A": "Berbeda-beda tetapi tetap satu jua",
+        "B": "Bersatu kita teguh bercerai kita runtuh",
+        "C": "Tut wuri handayani",
+        "D": "Gemah ripah loh jinawi",
+        "E": "Bhinneka tunggal ika"
+      },
+      "answer": "A",
+      "scores": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 0
+      },
+      "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu jua.",
+      "visual": {
+        "tipe": "tabel",
+        "deskripsi": "",
+        "kode": "",
+        "src": ""
+      }
+    }
+  ]
+}
