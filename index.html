@@ -3,20 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Latihan Soal SKD & TIU CPNS</title>
+  <title>CAT SKD & TIU CPNS — Simulasi Ujian</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --card-bg: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #16a34a;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
       --success-bg: #dcfce7;
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --danger-bg: #fee2e2;
-      --border: #e2e8f0;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 10px;
     }
 
     * {
@@ -27,106 +33,232 @@
     }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 24px 16px;
+      min-height: 100vh;
     }
 
-    .container {
-      max-width: 780px;
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
       margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 24px;
-    }
-
-    header h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-      background: var(--card-bg);
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .controls select, .controls button {
-      padding: 8px 14px;
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-controls select,
+    .topbar-controls button {
+      padding: 7px 12px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      font-size: 0.92rem;
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .controls button.primary {
+    .topbar-controls button.btn-primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    .controls button.primary:hover {
+    .topbar-controls button.btn-primary:hover {
       background: var(--primary-hover);
     }
 
-    .stats {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 500;
+    .timer-box {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
+    /* Passing Grade Bar */
+    .pg-bar {
+      max-width: 1120px;
+      margin: 14px auto 0;
+      padding: 0 20px;
+    }
+
+    .pg-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      padding: 24px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pg-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .pg-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      font-weight: 600;
+    }
+
+    .pg-pill.pass {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    .pg-pill.fail {
+      background: var(--danger-bg);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      max-width: 1120px;
+      margin: 16px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Question Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
     }
 
     .badges {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      gap: 6px;
     }
 
     .badge {
       font-size: 0.78rem;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 99px;
-      background: #e2e8f0;
-      color: #334155;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
 
     .badge.kategori {
-      background: #dbeafe;
-      color: #1e40af;
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+      color: var(--primary);
+    }
+
+    /* Collapsible Reading Passage (Laci Wacana) */
+    .passage-box {
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .passage-toggle {
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      background: #e2e8f0;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .passage-content {
+      padding: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-line;
+      display: block;
+    }
+
+    .passage-content.collapsed {
+      display: none;
     }
 
     .soal-text {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 500;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       white-space: pre-line;
     }
 
@@ -134,27 +266,34 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .option-btn {
+      width: 100%;
       text-align: left;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
+      padding: 12px 14px;
       border-radius: 8px;
-      background: #fff;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
       font-size: 0.96rem;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
       display: flex;
       gap: 10px;
       align-items: flex-start;
+      transition: background 0.12s, border-color 0.12s;
     }
 
     .option-btn:hover:not(:disabled) {
-      background: #f8fafc;
-      border-color: #94a3b8;
+      background: var(--surface-alt);
+      border-color: var(--primary);
+    }
+
+    .option-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 500;
     }
 
     .option-btn.correct {
@@ -170,57 +309,152 @@
       color: #7f1d1d;
     }
 
-    .option-btn:disabled {
-      cursor: default;
-    }
-
     .option-label {
       font-weight: 700;
-      min-width: 20px;
+      min-width: 22px;
     }
 
     .explanation {
-      display: none;
-      margin-top: 16px;
+      margin-top: 14px;
       padding: 14px 16px;
-      background: #f8fafc;
+      background: var(--surface-alt);
       border-left: 4px solid var(--primary);
       border-radius: 0 8px 8px 0;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    .explanation.show {
-      display: block;
-    }
-
-    .nav-footer {
+    .q-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-light);
     }
 
-    .nav-footer button {
-      padding: 8px 18px;
+    .q-footer button {
+      padding: 9px 16px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--surface);
       color: var(--text);
-      font-weight: 500;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
     }
 
-    .nav-footer button:disabled {
+    .q-footer button:disabled {
       opacity: 0.45;
       cursor: not-allowed;
     }
 
-    .nav-footer button.next-btn {
+    .q-footer button.btn-flag.active {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .q-footer button.btn-next {
       background: var(--primary);
-      color: #fff;
       border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Sidebar Navigation Grid */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .sidebar h2 {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid var(--border);
+    }
+
+    .dot.answered { background: var(--primary); border-color: var(--primary); }
+    .dot.flagged { background: var(--warning); border-color: var(--warning); }
+    .dot.correct { background: var(--success); border-color: var(--success); }
+    .dot.wrong { background: var(--danger); border-color: var(--danger); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .nav-num {
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .nav-num.current {
+      outline: 2px solid var(--text);
+      outline-offset: 1px;
+    }
+
+    .nav-num.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-num.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .nav-num.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .nav-num.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
     }
 
     .status-msg {
@@ -231,60 +465,123 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Bank Soal Latihan SKD CPNS</h1>
-      <p>Terhubung langsung dengan file JSON di folder <code>content/</code></p>
-    </header>
-
-    <div class="controls">
-      <select id="categorySelect">
-        <option value="semua">Semua Kategori (TWK, TIU, TKP)</option>
-        <option value="twk">TWK</option>
-        <option value="tiu">TIU</option>
-        <option value="tkp">TKP</option>
-      </select>
-      <button id="shuffleBtn">Acak Soal</button>
-      <button id="resetBtn" class="primary">Ulangi</button>
-      <div class="stats" id="statsDisplay">Soal 0 / 0 | Benar: 0</div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>CAT SKD & TIU CPNS</h1>
+        <span id="subtitle">Membaca bank soal dari folder content/</span>
+      </div>
+      <div class="topbar-controls">
+        <select id="categorySelect" aria-label="Pilih Kategori">
+          <option value="semua">Semua Kategori</option>
+          <option value="twk">TWK</option>
+          <option value="tiu">TIU</option>
+          <option value="tkp">TKP</option>
+        </select>
+        <select id="pathwaySelect" aria-label="Pilih Jalur Passing Grade">
+          <option value="umum">Jalur Umum (65 / 80 / 166)</option>
+          <option value="cumlaude">Cumlaude / Diaspora (TIU ≥ 85, Total ≥ 311)</option>
+          <option value="afirmasi">Disabilitas / Afirmasi (TIU ≥ 60, Total ≥ 286)</option>
+          <option value="papua">Putra/Putri Papua (TIU ≥ 60, Total ≥ 286)</option>
+        </select>
+        <button id="shuffleBtn">Acak</button>
+        <button id="finishBtn" class="btn-primary">Selesai & Nilai</button>
+        <div class="timer-box" id="timerDisplay">100:00</div>
+      </div>
     </div>
+  </header>
 
-    <div class="card" id="quizCard">
-      <div class="status-msg" id="loadingMsg">Memuat bank soal dari folder <code>content/</code>...</div>
+  <section class="pg-bar">
+    <div class="pg-card">
+      <div class="pg-badges" id="scoreSummary">
+        <span class="pg-pill">TWK: 0</span>
+        <span class="pg-pill">TIU: 0</span>
+        <span class="pg-pill">TKP: 0</span>
+        <span class="pg-pill">Total: 0</span>
+      </div>
+      <div id="pgStatus" style="font-size:0.86rem; color:var(--muted); font-weight:600;">
+        Mode Latihan — Pembahasan langsung tampil setelah menjawab
+      </div>
     </div>
-  </div>
+  </section>
+
+  <main class="workspace">
+    <section class="panel" id="quizPanel">
+      <div class="status-msg">Memuat bank soal dari <code>content/</code>...</div>
+    </section>
+
+    <aside class="sidebar">
+      <h2>
+        <span>Navigasi Soal</span>
+        <span id="progressText" style="font-size:0.82rem; color:var(--muted);">0 / 0</span>
+      </h2>
+      <div class="legend">
+        <span><i class="dot answered"></i> Terjawab</span>
+        <span><i class="dot flagged"></i> Ragu</span>
+        <span><i class="dot correct"></i> Benar</span>
+        <span><i class="dot wrong"></i> Salah</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </aside>
+  </main>
 
   <script>
-    // Daftar file JSON di dalam folder content/
-    // Sesuaikan nama file jika berbeda di repositori GitHub kamu
     const FILES = {
       twk: 'content/twk.json',
       tiu: 'content/tiu.json',
       tkp: 'content/tkp.json'
     };
 
+    const PASSING_GRADES = {
+      umum: { label: 'Umum', twk: 65, tiu: 80, tkp: 166, total: 311 },
+      cumlaude: { label: 'Cumlaude / Diaspora', twk: 0, tiu: 85, tkp: 0, total: 311 },
+      afirmasi: { label: 'Disabilitas / Afirmasi', twk: 0, tiu: 60, tkp: 0, total: 286 },
+      papua: { label: 'Putra/Putri Papua', twk: 0, tiu: 60, tkp: 0, total: 286 }
+    };
+
     let allQuestions = [];
     let activeQuestions = [];
     let currentIndex = 0;
-    let score = 0;
-    let answeredMap = {};
+    let answers = {};     // index -> 'A'..'E'
+    let flags = {};       // index -> true/false
+    let passageOpen = true;
+    let isFinished = false;
+    let secondsLeft = 100 * 60;
+    let timerId = null;
 
     const categorySelect = document.getElementById('categorySelect');
+    const pathwaySelect = document.getElementById('pathwaySelect');
     const shuffleBtn = document.getElementById('shuffleBtn');
-    const resetBtn = document.getElementById('resetBtn');
-    const statsDisplay = document.getElementById('statsDisplay');
-    const quizCard = document.getElementById('quizCard');
+    const finishBtn = document.getElementById('finishBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const scoreSummary = document.getElementById('scoreSummary');
+    const pgStatus = document.getElementById('pgStatus');
+    const quizPanel = document.getElementById('quizPanel');
+    const navGrid = document.getElementById('navGrid');
+    const progressText = document.getElementById('progressText');
+    const subtitle = document.getElementById('subtitle');
+
+    function startTimer() {
+      clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (isFinished) return;
+        secondsLeft = Math.max(0, secondsLeft - 1);
+        const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${m}:${s}`;
+        if (secondsLeft === 0) {
+          finishExam();
+        }
+      }, 1000);
+    }
 
     async function loadBankSoal() {
       const loaded = [];
-      const entries = Object.entries(FILES);
-
-      for (const [key, path] of entries) {
+      for (const [key, path] of Object.entries(FILES)) {
         try {
           const res = await fetch(path);
           if (!res.ok) continue;
           const data = await res.json();
-          // Mendukung format array langsung [...] maupun objek { soal: [...] }
           const items = Array.isArray(data) ? data : (data.soal || data.items || []);
           items.forEach(item => {
             loaded.push({
@@ -298,45 +595,40 @@
       }
 
       allQuestions = loaded;
+      subtitle.textContent = `${allQuestions.length} soal dimuat dari folder content/`;
       applyFilter();
+      startTimer();
     }
 
     function applyFilter() {
-      const selected = categorySelect.value;
-      if (selected === 'semua') {
-        activeQuestions = [...allQuestions];
-      } else {
-        activeQuestions = allQuestions.filter(
-          q => (q.kategori || '').toLowerCase() === selected
-        );
-      }
+      const cat = categorySelect.value;
+      activeQuestions = cat === 'semua'
+        ? [...allQuestions]
+        : allQuestions.filter(q => (q.kategori || '').toLowerCase() === cat);
+
       currentIndex = 0;
-      score = 0;
-      answeredMap = {};
-      renderQuestion();
+      answers = {};
+      flags = {};
+      isFinished = false;
+      finishBtn.textContent = 'Selesai & Nilai';
+      renderAll();
     }
 
-    function shuffleActive() {
+    function shuffleQuestions() {
       for (let i = activeQuestions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
       }
       currentIndex = 0;
-      score = 0;
-      answeredMap = {};
-      renderQuestion();
-    }
-
-    function updateStats() {
-      const total = activeQuestions.length;
-      const nomor = total > 0 ? currentIndex + 1 : 0;
-      statsDisplay.textContent = `Soal ${nomor} / ${total} | Benar: ${score}`;
+      answers = {};
+      flags = {};
+      isFinished = false;
+      finishBtn.textContent = 'Selesai & Nilai';
+      renderAll();
     }
 
     function getOptions(q) {
-      if (q.pilihan && typeof q.pilihan === 'object') {
-        return q.pilihan;
-      }
+      if (q.pilihan && typeof q.pilihan === 'object') return q.pilihan;
       return {
         A: q.pilihan_a || '',
         B: q.pilihan_b || '',
@@ -346,14 +638,91 @@
       };
     }
 
-    function renderQuestion() {
-      updateStats();
+    function calculateScores() {
+      let twk = 0, tiu = 0, tkp = 0;
+      activeQuestions.forEach((q, idx) => {
+        const ans = answers[idx];
+        if (!ans) return;
+        const cat = (q.kategori || '').toUpperCase();
+        const key = (q.kunci || '').toString().trim().toUpperCase();
 
+        if (cat === 'TKP') {
+          if (q.bobot && typeof q.bobot === 'object' && q.bobot[ans] !== undefined) {
+            tkp += Number(q.bobot[ans]);
+          } else if (ans === key) {
+            tkp += 5;
+          }
+        } else if (ans === key) {
+          if (cat === 'TWK') twk += 5;
+          else if (cat === 'TIU') tiu += 5;
+        }
+      });
+      return { twk, tiu, tkp, total: twk + tiu + tkp };
+    }
+
+    function renderPassingGrade() {
+      const s = calculateScores();
+      const pg = PASSING_GRADES[pathwaySelect.value];
+
+      const twkOk = pg.twk === 0 || s.twk >= pg.twk;
+      const tiuOk = s.tiu >= pg.tiu;
+      const tkpOk = pg.tkp === 0 || s.tkp >= pg.tkp;
+      const totalOk = s.total >= pg.total;
+
+      scoreSummary.innerHTML = `
+        <span class="pg-pill ${isFinished ? (twkOk ? 'pass' : 'fail') : ''}">TWK: ${s.twk}${pg.twk ? ` / ${pg.twk}` : ''}</span>
+        <span class="pg-pill ${isFinished ? (tiuOk ? 'pass' : 'fail') : ''}">TIU: ${s.tiu} / ${pg.tiu}</span>
+        <span class="pg-pill ${isFinished ? (tkpOk ? 'pass' : 'fail') : ''}">TKP: ${s.tkp}${pg.tkp ? ` / ${pg.tkp}` : ''}</span>
+        <span class="pg-pill ${isFinished ? (totalOk ? 'pass' : 'fail') : ''}">Total: ${s.total}</span>
+      `;
+
+      if (isFinished) {
+        const passedAll = twkOk && tiuOk && tkpOk && totalOk;
+        pgStatus.textContent = passedAll
+          ? `LULUS Ambang Batas (${pg.label})`
+          : `BELUM Memenuhi Ambang Batas (${pg.label})`;
+        pgStatus.style.color = passedAll ? 'var(--success)' : 'var(--danger)';
+      } else {
+        pgStatus.textContent = `Jalur aktif: ${pg.label}`;
+        pgStatus.style.color = 'var(--muted)';
+      }
+    }
+
+    function renderNavGrid() {
+      const answeredCount = Object.keys(answers).length;
+      progressText.textContent = `${answeredCount} / ${activeQuestions.length}`;
+
+      navGrid.innerHTML = activeQuestions.map((q, idx) => {
+        const classes = ['nav-num'];
+        if (idx === currentIndex) classes.push('current');
+        if (flags[idx]) classes.push('flagged');
+        else if (answers[idx]) {
+          const correctKey = (q.kunci || '').toString().trim().toUpperCase();
+          if (isFinished || answers[idx]) {
+            if (q.kategori !== 'TKP' && correctKey) {
+              classes.push(answers[idx] === correctKey ? 'correct' : 'wrong');
+            } else {
+              classes.push('answered');
+            }
+          }
+        }
+        return `<button class="${classes.join(' ')}" data-idx="${idx}">${idx + 1}</button>`;
+      }).join('');
+
+      navGrid.querySelectorAll('.nav-num').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentIndex = Number(btn.dataset.idx);
+          renderAll();
+        });
+      });
+    }
+
+    function renderQuestion() {
       if (activeQuestions.length === 0) {
-        quizCard.innerHTML = `
+        quizPanel.innerHTML = `
           <div class="status-msg">
             Belum ada soal yang ditemukan.<br>
-            Pastikan file <code>content/twk.json</code>, <code>content/tiu.json</code>, atau <code>content/tkp.json</code> sudah ada dan format JSON-nya valid.
+            Pastikan <code>content/twk.json</code>, <code>content/tiu.json</code>, atau <code>content/tkp.json</code> sudah tersedia dan valid.
           </div>
         `;
         return;
@@ -361,84 +730,136 @@
 
       const q = activeQuestions[currentIndex];
       const opts = getOptions(q);
-      const userAnswer = answeredMap[currentIndex];
+      const userAns = answers[currentIndex];
       const correctKey = (q.kunci || '').toString().trim().toUpperCase();
+      const passage = q.wacana || q.bacaan || q.passage || '';
 
-      const badgesHtml = `
-        <div class="badges">
-          <span class="badge kategori">${q.kategori || 'UMUM'}</span>
-          ${q.topik ? `<span class="badge">${q.topik}</span>` : ''}
-          ${q.label ? `<span class="badge">${q.label}</span>` : ''}
+      const passageHtml = passage ? `
+        <div class="passage-box">
+          <button type="button" class="passage-toggle" id="passageToggle">
+            <span>Laci Wacana / Bacaan</span>
+            <span>${passageOpen ? 'Tutup ▲' : 'Buka ▼'}</span>
+          </button>
+          <div class="passage-content ${passageOpen ? '' : 'collapsed'}">${passage}</div>
         </div>
-      `;
+      ` : '';
 
       const optionsHtml = Object.entries(opts)
-        .filter(([, text]) => text && text.trim() !== '')
+        .filter(([, text]) => text && String(text).trim() !== '')
         .map(([label, text]) => {
+          const upper = label.toUpperCase();
           let cls = 'option-btn';
-          const upperLabel = label.toUpperCase();
-          if (userAnswer) {
-            if (upperLabel === correctKey) cls += ' correct';
-            else if (upperLabel === userAnswer) cls += ' wrong';
+          if (userAns) {
+            if (q.kategori !== 'TKP' && correctKey) {
+              if (upper === correctKey) cls += ' correct';
+              else if (upper === userAns) cls += ' wrong';
+            } else if (upper === userAns) {
+              cls += ' selected';
+            }
           }
           return `
-            <button class="${cls}" data-key="${upperLabel}" ${userAnswer ? 'disabled' : ''}>
-              <span class="option-label">${upperLabel}.</span>
+            <button type="button" class="${cls}" data-key="${upper}">
+              <span class="option-label">${upper}.</span>
               <span>${text}</span>
             </button>
           `;
-        })
-        .join('');
+        }).join('');
 
-      const explanationHtml = `
-        <div class="explanation ${userAnswer ? 'show' : ''}">
+      const explanationHtml = (userAns || isFinished) ? `
+        <div class="explanation">
           <strong>Kunci Jawaban: ${correctKey || '-'}</strong>
           ${q.pembahasan ? `<p style="margin-top:6px;">${q.pembahasan}</p>` : ''}
         </div>
-      `;
+      ` : '';
 
-      quizCard.innerHTML = `
-        ${badgesHtml}
+      quizPanel.innerHTML = `
+        <div class="q-header">
+          <div class="badges">
+            <span class="badge kategori">${q.kategori || 'UMUM'}</span>
+            ${q.topik ? `<span class="badge">${q.topik}</span>` : ''}
+            ${q.label ? `<span class="badge">${q.label}</span>` : ''}
+          </div>
+          <span style="font-size:0.88rem; color:var(--muted); font-weight:600;">
+            Nomor ${currentIndex + 1} dari ${activeQuestions.length}
+          </span>
+        </div>
+
+        ${passageHtml}
+
         <div class="soal-text">${q.soal || ''}</div>
         <div class="options">${optionsHtml}</div>
         ${explanationHtml}
-        <div class="nav-footer">
-          <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
-          <button id="nextBtn" class="next-btn" ${currentIndex === activeQuestions.length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+
+        <div class="q-footer">
+          <button type="button" id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+          <button type="button" id="flagBtn" class="btn-flag ${flags[currentIndex] ? 'active' : ''}">
+            ${flags[currentIndex] ? '★ Ragu-ragu' : '☆ Tandai Ragu'}
+          </button>
+          <button type="button" id="nextBtn" class="btn-next" ${currentIndex === activeQuestions.length - 1 ? 'disabled' : ''}>
+            Selanjutnya →
+          </button>
         </div>
       `;
 
-      quizCard.querySelectorAll('.option-btn').forEach(btn => {
-        btn.addEventListener('click', () => handleAnswer(btn.dataset.key, correctKey));
+      const toggleBtn = document.getElementById('passageToggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          passageOpen = !passageOpen;
+          renderQuestion();
+        });
+      }
+
+      quizPanel.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isFinished) return;
+          answers[currentIndex] = btn.dataset.key;
+          renderAll();
+        });
       });
 
       document.getElementById('prevBtn').addEventListener('click', () => {
         if (currentIndex > 0) {
           currentIndex--;
-          renderQuestion();
+          renderAll();
         }
       });
 
       document.getElementById('nextBtn').addEventListener('click', () => {
         if (currentIndex < activeQuestions.length - 1) {
           currentIndex++;
-          renderQuestion();
+          renderAll();
         }
+      });
+
+      document.getElementById('flagBtn').addEventListener('click', () => {
+        flags[currentIndex] = !flags[currentIndex];
+        renderAll();
       });
     }
 
-    function handleAnswer(selectedKey, correctKey) {
-      if (answeredMap[currentIndex]) return;
-      answeredMap[currentIndex] = selectedKey;
-      if (selectedKey === correctKey) {
-        score++;
-      }
+    function finishExam() {
+      isFinished = true;
+      finishBtn.textContent = 'Ulangi Ujian';
+      renderAll();
+    }
+
+    function renderAll() {
+      renderPassingGrade();
+      renderNavGrid();
       renderQuestion();
     }
 
     categorySelect.addEventListener('change', applyFilter);
-    shuffleBtn.addEventListener('click', shuffleActive);
-    resetBtn.addEventListener('click', applyFilter);
+    pathwaySelect.addEventListener('change', renderPassingGrade);
+    shuffleBtn.addEventListener('click', shuffleQuestions);
+    finishBtn.addEventListener('click', () => {
+      if (isFinished) {
+        secondsLeft = 100 * 60;
+        applyFilter();
+      } else {
+        finishExam();
+      }
+    });
 
     loadBankSoal();
   </script>
