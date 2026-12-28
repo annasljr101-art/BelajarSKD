@@ -1,1665 +1,446 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Belajar SKD — Simulasi CAT CPNS 2026</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111827'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='bold' fill='%23f9fafb'%3ESKD%3C/text%3E%3C/svg%3E">
-<style>
-:root {
-  --bg:#0f172a;
-  --surface:#1e293b;
-  --surface-2:#0b1220;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --border:#334155;
-  --accent:#38bdf8;
-  --accent-text:#0f172a;
-  --ok:#22c55e;
-  --bad:#ef4444;
-  --warn:#f59e0b;
-  --font-size:16px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  font-size:var(--font-size);
-  line-height:1.6;
-}
-body.modal-open{overflow:hidden}
-.container{max-width:1120px;margin:0 auto;padding:1rem}
-header{
-  display:flex;flex-wrap:wrap;justify-content:space-between;
-  align-items:center;gap:.75rem;padding:.85rem 1rem;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;margin-bottom:1rem
-}
-header h1{margin:0;font-size:1.15rem}
-.controls-inline{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-button,select{
-  font:inherit;color:var(--text);background:var(--surface-2);
-  border:1px solid var(--border);border-radius:8px;
-  padding:.45rem .85rem;cursor:pointer
-}
-button:hover:not(:disabled){border-color:var(--accent)}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.primary{
-  background:var(--accent);color:var(--accent-text);
-  border-color:var(--accent);font-weight:600
-}
-button.danger{border-color:var(--bad);color:#fecaca}
-.card{
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:1.25rem;margin-bottom:1rem
-}
-.grid-setup{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:.85rem;margin-bottom:1rem
-}
-label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:.25rem}
-.hidden{display:none!important}
-.exam-layout{display:grid;grid-template-columns:1fr 260px;gap:1rem}
-@media(max-width:820px){.exam-layout{grid-template-columns:1fr}}
-.badge{
-  display:inline-block;padding:.15rem .55rem;border-radius:999px;
-  font-size:.8rem;background:var(--surface-2);
-  border:1px solid var(--border);color:var(--accent);margin-right:.4rem
-}
-.badge.warn{color:var(--warn);border-color:var(--warn)}
-.badge.gen{color:#86efac;border-color:#22c55e}
-.timer{
-  font-variant-numeric:tabular-nums;font-weight:700;
-  padding:.3rem .7rem;border-radius:8px;
-  background:var(--surface-2);border:1px solid var(--border)
-}
-.passage-drawer{
-  margin:.75rem 0;background:var(--surface-2);
-  border:1px solid var(--border);border-radius:8px;overflow:hidden
-}
-.passage-drawer summary{
-  cursor:pointer;padding:.65rem .85rem;
-  font-weight:600;color:var(--accent);user-select:none
-}
-.passage-content{
-  padding:.75rem .9rem;border-top:1px solid var(--border);
-  font-size:.95em;line-height:1.65;max-height:300px;
-  overflow-y:auto;white-space:pre-line
-}
-.options{display:flex;flex-direction:column;gap:.55rem;margin:1rem 0}
-.option-btn{
-  text-align:left;width:100%;padding:.75rem .9rem;
-  background:var(--surface-2);border:1px solid var(--border);
-  border-radius:8px;color:var(--text)
-}
-.option-btn.selected{border-color:var(--accent);background:#172554}
-.option-btn.correct{border-color:var(--ok);background:#052e16}
-.option-btn.wrong{border-color:var(--bad);background:#450a0a}
-.nav-grid{
-  display:grid;grid-template-columns:repeat(5,1fr);
-  gap:.4rem;margin-top:.75rem
-}
-.nav-num{padding:.4rem 0;text-align:center;font-size:.85rem}
-.nav-num.answered{background:#0c4a6e;border-color:var(--accent)}
-.nav-num.current{outline:2px solid var(--accent);font-weight:700}
-.explanation-box{
-  margin-top:.85rem;padding:.85rem;background:var(--surface-2);
-  border-left:4px solid var(--accent);border-radius:6px;font-size:.95rem
-}
-.summary-grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
-  gap:.75rem;margin:1rem 0
-}
-.stat{
-  background:var(--surface-2);border:1px solid var(--border);
-  border-radius:8px;padding:.8rem
-}
-.stat .label{color:var(--muted);font-size:.85rem}
-.stat .value{font-size:1.4rem;font-weight:700}
-.svg-box{
-  background:var(--surface-2);border:1px solid var(--border);
-  border-radius:8px;padding:.75rem;margin:.75rem 0;overflow-x:auto
-}
-.modal-backdrop{
-  position:fixed;inset:0;background:rgba(2,6,23,.84);
-  display:flex;align-items:center;justify-content:center;
-  padding:1rem;z-index:9999
-}
-.modal-card{
-  width:100%;max-width:420px;background:var(--surface);
-  border:1px solid var(--border);border-radius:10px;padding:1.15rem
-}
-.modal-card h3{margin:0 0 .5rem;font-size:1.05rem}
-.muted{color:var(--muted);font-size:.9rem}
-.status-pass{color:var(--ok);font-weight:700}
-.status-fail{color:var(--bad);font-weight:700}
-.flex-between{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:.5rem
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Soal SKD & TIU CPNS</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --border: #e2e8f0;
+    }
 
-/* DASHBOARD BANK SOAL */
-.bank-dashboard{
-  margin:1rem 0;padding:1rem;background:var(--surface-2);
-  border:1px solid var(--border);border-radius:10px
-}
-.bank-dashboard h3{margin:0;font-size:1rem}
-.bank-stats{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:.65rem;margin:.85rem 0
-}
-.bank-stat{
-  padding:.75rem;background:var(--surface);
-  border:1px solid var(--border);border-radius:8px;min-width:0
-}
-.bank-stat .number{
-  display:block;font-size:1.5rem;font-weight:750;
-  font-variant-numeric:tabular-nums
-}
-.bank-stat .caption{color:var(--muted);font-size:.8rem}
-.bank-source-list{display:flex;flex-direction:column;gap:.55rem;margin-top:.85rem}
-.bank-source-item{
-  padding:.7rem;border:1px solid var(--border);
-  border-radius:8px;background:var(--surface);overflow-wrap:anywhere
-}
-.bank-source-heading{
-  display:flex;justify-content:space-between;
-  align-items:flex-start;flex-wrap:wrap;gap:.4rem
-}
-.bank-source-detail{color:var(--muted);font-size:.82rem;margin-top:.25rem}
-.bank-status{
-  display:inline-block;padding:.12rem .5rem;border-radius:999px;
-  font-size:.76rem;font-weight:700
-}
-.bank-status.ok{color:#86efac;border:1px solid #22c55e}
-.bank-status.fail{color:#fecaca;border:1px solid #ef4444}
-.bank-status.warn{color:#fcd34d;border:1px solid #f59e0b}
-.bank-status.neutral{color:var(--muted);border:1px solid var(--border)}
-.bank-actions{
-  display:flex;flex-wrap:wrap;align-items:center;
-  gap:.5rem;margin-top:.85rem
-}
-@media(max-width:420px){
-  .bank-stats{grid-template-columns:1fr 1fr}
-  .bank-stat .number{font-size:1.25rem}
-}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .controls select, .controls button {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .controls button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 500;
+    }
+
+    .controls button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .stats {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge.kategori {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .soal-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 500;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-label {
+      font-weight: 700;
+      min-width: 20px;
+    }
+
+    .explanation {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-footer button {
+      padding: 8px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-footer button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .nav-footer button.next-btn {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .status-msg {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+  </style>
 </head>
-
 <body>
-<div class="container">
+  <div class="container">
+    <header>
+      <h1>Bank Soal Latihan SKD CPNS</h1>
+      <p>Terhubung langsung dengan file JSON di folder <code>content/</code></p>
+    </header>
 
-<header>
-  <h1>Belajar SKD — Simulasi CAT CPNS 2026</h1>
-  <div class="controls-inline">
-    <span id="timerDisplay" class="timer hidden">100:00</span>
-    <button id="fontDown" title="Perkecil teks">A-</button>
-    <button id="fontUp" title="Perbesar teks">A+</button>
-    <button id="backHomeBtn" class="hidden">Beranda</button>
-  </div>
-</header>
-
-<section id="homeView" class="card">
-
-<p class="muted">
-Latihan CAT SKD berbasis kisi-kisi KepmenPANRB Nomor 674 Tahun 2026
-(TWK, TIU, TKP), ringkasan wacana dalam laci buka-tutup,
-dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
-</p>
-
-<div class="grid-setup">
-  <div>
-    <label for="modeSelect">Mode</label>
-    <select id="modeSelect">
-      <option value="exam">Simulasi Ujian (CAT)</option>
-      <option value="practice">Latihan (Cek jawaban langsung)</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="categorySelect">Cakupan Materi</label>
-    <select id="categorySelect">
-      <option value="ALL">Semua (TWK + TIU + TKP)</option>
-      <option value="TWK">TWK saja</option>
-      <option value="TIU">TIU saja</option>
-      <option value="TKP">TKP saja</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="trackSelect">Jalur Passing Grade (2026)</label>
-    <select id="trackSelect">
-      <option value="umum">Umum (TWK ≥65, TIU ≥80, TKP ≥166)</option>
-      <option value="cumlaude">Cum Laude / Diaspora (Total ≥311, TIU ≥85)</option>
-      <option value="disabilitas">Disabilitas / Papua (Total ≥286, TIU ≥60)</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="durationSelect">Durasi Timer (Mode Ujian)</label>
-    <select id="durationSelect">
-      <option value="100">100 menit (Standar)</option>
-      <option value="130">130 menit (Akomodasi Netra)</option>
-    </select>
-  </div>
-
-  <div>
-    <label for="genTiuCount">Tambahan TIU Numerik Otomatis</label>
-    <select id="genTiuCount">
-      <option value="0">0 (Statis saja)</option>
-      <option value="5" selected>+5 soal</option>
-      <option value="10">+10 soal</option>
-      <option value="15">+15 soal</option>
-    </select>
-  </div>
-</div>
-
-<div class="controls-inline" style="margin-bottom:1rem;">
-  <label style="display:flex;align-items:center;gap:.4rem;margin:0;color:var(--text);">
-    <input type="checkbox" id="shuffleOptionsCheck" checked>
-    Acak urutan opsi A–E (TWK &amp; TIU)
-  </label>
-
-  <label style="display:flex;align-items:center;gap:.4rem;margin:0;color:var(--text);">
-    <input type="checkbox" id="includeExternalJsonCheck" checked>
-    Muat arsip JSON dari folder <code>content/</code>
-  </label>
-</div>
-
-<div class="controls-inline">
-  <button id="startBtn" class="primary">Mulai Sesi Baru</button>
-  <span id="bankInfo" class="muted"></span>
-</div>
-
-<div id="externalSourceStatus" class="muted" style="margin-top:.4rem;" aria-live="polite"></div>
-
-<!-- DASHBOARD STATUS BANK SOAL -->
-<section id="bankDashboard" class="bank-dashboard">
-
-  <div class="flex-between">
-    <h3>Dashboard Status Bank Soal</h3>
-    <span id="bankOverallStatus" class="bank-status neutral">Memeriksa...</span>
-  </div>
-
-  <p class="muted">
-    Ringkasan koleksi soal yang berhasil dimuat dan diverifikasi.
-  </p>
-
-  <div class="bank-stats">
-    <div class="bank-stat">
-      <span class="number" id="dashTotal">0</span>
-      <span class="caption">Total soal aktif</span>
+    <div class="controls">
+      <select id="categorySelect">
+        <option value="semua">Semua Kategori (TWK, TIU, TKP)</option>
+        <option value="twk">TWK</option>
+        <option value="tiu">TIU</option>
+        <option value="tkp">TKP</option>
+      </select>
+      <button id="shuffleBtn">Acak Soal</button>
+      <button id="resetBtn" class="primary">Ulangi</button>
+      <div class="stats" id="statsDisplay">Soal 0 / 0 | Benar: 0</div>
     </div>
-    <div class="bank-stat">
-      <span class="number" id="dashSources">0/0</span>
-      <span class="caption">File berhasil dimuat</span>
-    </div>
-    <div class="bank-stat">
-      <span class="number" id="dashInvalid">0</span>
-      <span class="caption">Soal tidak valid</span>
-    </div>
-    <div class="bank-stat">
-      <span class="number" id="dashDuplicates">0</span>
-      <span class="caption">ID duplikat</span>
+
+    <div class="card" id="quizCard">
+      <div class="status-msg" id="loadingMsg">Memuat bank soal dari folder <code>content/</code>...</div>
     </div>
   </div>
 
-  <strong>Rincian kategori</strong>
-
-  <div class="bank-stats">
-    <div class="bank-stat">
-      <span class="number" id="dashTWK">0</span>
-      <span class="caption">TWK</span>
-    </div>
-    <div class="bank-stat">
-      <span class="number" id="dashTIU">0</span>
-      <span class="caption">TIU</span>
-    </div>
-    <div class="bank-stat">
-      <span class="number" id="dashTKP">0</span>
-      <span class="caption">TKP</span>
-    </div>
-    <div class="bank-stat">
-      <span class="number" id="dashBase">0</span>
-      <span class="caption">Soal bawaan sistem</span>
-    </div>
-  </div>
-
-  <strong>Rincian file koleksi</strong>
-
-  <div id="bankSourceList" class="bank-source-list">
-    <p class="muted">Belum ada pemeriksaan.</p>
-  </div>
-
-  <div class="bank-actions">
-    <button id="checkBankBtn" type="button" class="primary">
-      Periksa Bank Soal
-    </button>
-    <span id="bankCheckTime" class="muted" aria-live="polite">
-      Belum diperiksa.
-    </span>
-  </div>
-
-</section>
-
-<div id="historySection" class="card" style="margin-top:1rem;background:var(--surface-2);">
-  <div class="flex-between">
-    <strong>Riwayat Skor Terakhir</strong>
-    <button id="clearHistoryBtn" class="danger">Hapus Riwayat</button>
-  </div>
-  <div id="historyList" class="muted" style="margin-top:.5rem;">Belum ada riwayat.</div>
-</div>
-
-</section>
-
-<section id="examView" class="hidden">
-<div class="exam-layout">
-
-  <div class="card">
-    <div class="flex-between" style="margin-bottom:.65rem;">
-      <div>
-        <span id="qCategory" class="badge">TWK</span>
-        <span id="qTopic" class="badge">Topik</span>
-        <span id="qGen" class="badge gen hidden">Otomatis</span>
-        <span id="qExt" class="badge hidden">Arsip JSON</span>
-        <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
-      </div>
-      <span id="qCounter" class="muted">Soal 1 / 1</span>
-    </div>
-
-    <details id="qPassageDrawer" class="passage-drawer hidden">
-      <summary>Lihat Ringkasan Bacaan</summary>
-      <div id="qPassageContent" class="passage-content"></div>
-    </details>
-
-    <div id="qText" style="margin-bottom:.75rem;"></div>
-    <div id="qSvg" class="svg-box hidden"></div>
-    <div id="optionsContainer" class="options" role="radiogroup" aria-label="Pilihan jawaban"></div>
-
-    <div class="flex-between" style="margin-top:1rem;">
-      <div class="controls-inline">
-        <button id="prevBtn">← Sebelumnya</button>
-        <button id="nextBtn">Berikutnya →</button>
-        <button id="checkBtn" class="hidden">Cek Jawaban</button>
-      </div>
-      <button id="finishBtn" class="primary">Selesai &amp; Nilai</button>
-    </div>
-
-    <div id="practiceExplanation" class="explanation-box hidden" aria-live="polite"></div>
-
-    <p class="muted" style="margin-top:.75rem;">
-      Keyboard: <code>←</code>/<code>→</code> pindah soal,
-      <code>A–E</code> atau <code>1–5</code> pilih opsi.
-    </p>
-  </div>
-
-  <aside class="card">
-    <div class="flex-between">
-      <strong>Navigasi Soal</strong>
-      <span id="answeredCount" class="muted">0/0</span>
-    </div>
-    <div id="navGrid" class="nav-grid"></div>
-  </aside>
-
-</div>
-</section>
-
-<section id="resultView" class="card hidden">
-  <h2>Hasil Evaluasi</h2>
-  <div id="passStatus"></div>
-  <div class="summary-grid" id="scoreSummary"></div>
-  <div class="controls-inline" style="margin-bottom:1rem;">
-    <button id="retryBtn" class="primary">Mulai Sesi Acak Baru</button>
-    <button id="reviewToggleBtn">Tampilkan / Sembunyikan Pembahasan</button>
-  </div>
-  <div id="reviewContainer" class="hidden"></div>
-</section>
-
-</div>
-
-<div id="confirmFinishModal" class="modal-backdrop hidden"
-  role="dialog" aria-modal="true" aria-labelledby="confirmFinishTitle">
-  <div class="modal-card">
-    <h3 id="confirmFinishTitle">Konfirmasi Selesai</h3>
-    <p id="confirmFinishBody" style="margin:0 0 1rem;"></p>
-    <div class="controls-inline" style="justify-content:flex-end;">
-      <button id="cancelFinishBtn">Batal, Lanjut</button>
-      <button id="confirmFinishBtn" class="primary" disabled>Tunggu 2d...</button>
-    </div>
-  </div>
-</div>
-
-<script>
-"use strict";
-
-/* =====================================================
-1. KONFIGURASI DAN DAFTAR FILE (TANPA MANIFEST)
-===================================================== */
-
-const CONTENT_FILES = [
-  {
-    label: "100_Soal_TWK_Pendamping_Desa_dan_Jawaban.json",
-    path: "./content/100_Soal_TWK_Pendamping_Desa_dan_Jawaban.json",
-    defaultCategory: "TWK"
-  },
-  {
-    label: "twk-pto-01.json",
-    path: "./content/twk-pto-01.json",
-    defaultCategory: "TWK"
-  },
-  {
-    label: "twk-to-01.json",
-    path: "./content/twk-to-01.json",
-    defaultCategory: "TWK"
-  }
-];
-const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
-const letters = ["A","B","C","D","E"];
-const $ = id => document.getElementById(id);
-
-const PASSAGE_SUMMARY_IKLIM = [
-  "Ringkasan konteks wacana (parafrasa latihan):",
-  "- Proyeksi kenaikan suhu dan permukaan laut membahas risiko banjir pesisir di kawasan Asia, termasuk Indonesia.",
-  "- Enam negara Asia dengan populasi pesisir besar disorot sebagai kelompok rentan utama.",
-  "- Di Jakarta, tanggul laut pesisir utara diposisikan sebagai langkah jangka pendek, sementara penurunan muka tanah dipicu pengambilan air tanah berlebih.",
-  "- Upaya jangka panjang yang ditekankan adalah penurunan emisi gas rumah kaca secara global."
-].join("\n");
-
-let externalQuestions = [];
-let externalStatusText = "Daftar file belum dimuat.";
-let sourceReports = [];
-let duplicateQuestionIds = [];
-let invalidQuestionCount = 0;
-let loadedSourceCount = 0;
-let lastBankCheck = null;
-let isCheckingBank = false;
-
-/* =====================================================
-2. SOAL BAWAAN
-===================================================== */
-
-const BASE_QUESTIONS = [
-{
-id:"TO1-TWK-01",category:"TWK",topic:"Nasionalisme",needsReview:true,
-question:"Gangguan keamanan bersenjata yang berupaya memisahkan wilayah dari NKRI bertentangan terutama dengan Pancasila sila ke-...",
-options:{A:"1",B:"2",C:"3",D:"4",E:"5"},
-answer:"C",
-explanation:"Keutuhan wilayah dan persatuan bangsa berada pada koridor Sila Ketiga."
-},
-{
-id:"TO1-TWK-02",category:"TWK",topic:"Sejarah Kebangsaan",needsReview:true,
-question:"Munculnya sekolah swasta/partikelir pada masa pergerakan nasional banyak dipicu oleh...",
-options:{
-A:"Keterbatasan akses belajar formal",
-B:"Minimnya kuota sekolah kolonial",
-C:"Kurangnya kesadaran masyarakat",
-D:"Dominasi sistem pendidikan kolonial",
-E:"Orientasi kurikulum luar negeri"
-},
-answer:"D",
-explanation:"Lembaga pendidikan mandiri tumbuh sebagai alternatif terhadap struktur pendidikan kolonial."
-},
-{
-id:"TO1-TWK-06",category:"TWK",topic:"Empat Konsensus",needsReview:false,
-question:"Ciri sistem demokrasi konstitusional mencakup hal berikut, kecuali...",
-options:{
-A:"Pemerintahan tunduk pada konstitusi",
-B:"Partisipasi publik dalam kebijakan",
-C:"Peradilan yang independen",
-D:"Pemaksaan kehendak mayoritas atas hak dasar",
-E:"Pemilu yang jujur dan adil"
-},
-answer:"D",
-explanation:"Demokrasi mengatur penyaluran aspirasi secara tertib, bukan pemaksaan pendapat."
-},
-{
-id:"TO1-TWK-07",category:"TWK",topic:"Nasionalisme",needsReview:true,
-question:"Penyatuan kelompok sosial-budaya beragam dalam bingkai NKRI di bawah semboyan Bhinneka Tunggal Ika disebut...",
-options:{A:"Integrasi nasional",B:"Pandangan hidup",C:"Geopolitik",D:"Nasionalisme etnik",E:"Federasi"},
-answer:"A",
-explanation:"Integrasi nasional merujuk pada kohesi sosial dan politik lintas keberagaman."
-},
-{
-id:"TO1-TWK-19",category:"TWK",topic:"Empat Konsensus",needsReview:false,
-question:"Bantuan sosial bersasaran bagi kelompok rentan saat krisis ekonomi paling selaras dengan sila...",
-options:{
-A:"Ketuhanan Yang Maha Esa",
-B:"Kemanusiaan yang adil dan beradab",
-C:"Persatuan Indonesia",
-D:"Kerakyatan dalam permusyawaratan",
-E:"Keadilan sosial bagi seluruh rakyat Indonesia"
-},
-answer:"E",
-explanation:"Perlindungan dan pemerataan kesejahteraan mencerminkan Sila Kelima."
-},
-{
-id:"TO1-TWK-21",category:"TWK",topic:"Nasionalisme",needsReview:true,
-question:"Inisiatif warga saling membantu kebutuhan pokok saat darurat menggambarkan penguatan...",
-options:{A:"Sila 1",B:"Sila 2",C:"Sila 3",D:"Sila 4",E:"Sila 5"},
-answer:"C",
-explanation:"Solidaritas lintas warga memperkokoh persatuan sosial."
-},
-{
-id:"TO1-TWK-23",category:"TWK",topic:"Empat Konsensus",needsReview:false,
-question:"Distribusi program kesehatan gratis dengan prioritas tenaga garda depan dan lansia mencerminkan...",
-options:{
-A:"Keadilan proporsional (Sila 5)",
-B:"Kewajiban ritual (Sila 1)",
-C:"Prosedur parlemen (Sila 4)",
-D:"Seremoni persatuan (Sila 3)",
-E:"Pengecualian hukum (Sila 2)"
-},
-answer:"A",
-explanation:"Prioritas berbasis kerentanan dan kebutuhan esensial merepresentasikan keadilan proporsional."
-},
-{
-id:"TO1-TWK-24",category:"TWK",topic:"Integritas",needsReview:false,
-question:"Menghadapi disinformasi kesehatan di ruang publik, sikap warga negara yang proporsional adalah...",
-options:{
-A:"Menolak seluruh rujukan ilmiah",
-B:"Mengandalkan satu sumber tanpa verifikasi",
-C:"Memadukan verifikasi berbasis bukti dengan etika dan nilai spiritual",
-D:"Menjauhi kelompok terdampak",
-E:"Menyebarkan ulang rumor untuk menguji reaksi"
-},
-answer:"C",
-explanation:"Ketepatan informasi dan empati kemanusiaan menjaga kualitas ruang publik."
-},
-{
-id:"TO1-TWK-25",category:"TWK",topic:"Pemahaman Bacaan",needsReview:true,passage:PASSAGE_SUMMARY_IKLIM,
-question:"Dalam wacana proyeksi iklim, pemicu utama eskalasi risiko bencana jangka panjang dikaitkan dengan...",
-options:{A:"Peningkatan suhu global",B:"Perubahan kalender",C:"Pemasangan tanggul",D:"Pemekaran wilayah",E:"Pengurangan arsip"},
-answer:"A",
-explanation:"Kenaikan suhu bumi mendorong dampak lanjutan seperti pencairan es dan kenaikan muka laut."
-},
-{
-id:"TO1-TWK-26",category:"TWK",topic:"Pemahaman Bacaan",needsReview:true,passage:PASSAGE_SUMMARY_IKLIM,
-question:"Berdasarkan ringkasan wacana, berapa jumlah negara Asia yang disorot sebagai kelompok rentan utama?",
-options:{A:"4",B:"5",C:"6",D:"7",E:"8"},
-answer:"C",
-explanation:"Ringkasan wacana mencatat enam negara Asia dengan paparan pesisir yang signifikan."
-},
-{
-id:"TO1-TWK-27",category:"TWK",topic:"Pemahaman Bacaan",needsReview:false,passage:PASSAGE_SUMMARY_IKLIM,
-question:"Langkah mitigasi fisik jangka pendek di pesisir utara Jakarta yang disebut dalam ringkasan adalah...",
-options:{A:"Relokasi total",B:"Pembangunan tanggul laut",C:"Penghapusan pajak",D:"Penutupan pelabuhan",E:"Penghentian sensus"},
-answer:"B",
-explanation:"Infrastruktur tanggul dipakai sebagai penahan jangka pendek sambil membenahi akar masalah."
-},
-{
-id:"TO1-TWK-28",category:"TWK",topic:"Pemahaman Bacaan",needsReview:false,passage:PASSAGE_SUMMARY_IKLIM,
-question:"Faktor lokal yang mempercepat penurunan muka tanah di wilayah perkotaan padat adalah...",
-options:{A:"Curah hujan rendah",B:"Pengambilan air tanah berlebih",C:"Angin muson",D:"Pasang surut harian",E:"Penghijauan kota"},
-answer:"B",
-explanation:"Eksploitasi akuifer air tanah mempercepat konsolidasi/penurunan lapisan tanah."
-},
-{
-id:"TO1-TWK-29",category:"TWK",topic:"Pemahaman Bacaan",needsReview:false,passage:PASSAGE_SUMMARY_IKLIM,
-question:"Strategi paling menyeluruh untuk menekan dampak permanen perubahan iklim adalah...",
-options:{A:"Menambah emisi",B:"Mengabaikan target",C:"Menurunkan emisi karbon global",D:"Memindahkan arsip",E:"Membatasi riset"},
-answer:"C",
-explanation:"Pengurangan emisi di sumbernya menjadi kunci pengendalian jangka panjang."
-},
-
-{
-id:"BASE-TIU-01",category:"TIU",topic:"Verbal — Silogisme",needsReview:false,
-question:"Semua peserta lulus administrasi mengikuti tes CAT. Sebagian peserta tes CAT membawa kartu identitas cadangan. Simpulan yang tepat adalah...",
-options:{
-A:"Semua peserta lulus administrasi membawa kartu cadangan",
-B:"Tidak ada peserta tes CAT yang membawa kartu cadangan",
-C:"Hubungan pasti antara seluruh peserta lulus administrasi dan kartu cadangan tidak dapat dipastikan",
-D:"Seluruh pembawa kartu cadangan pasti lulus administrasi",
-E:"Tidak ada peserta yang mengikuti tes CAT"
-},
-answer:"C",
-explanation:"Premis kedua hanya menyatakan sebagian, sehingga tidak bisa ditarik kepastian untuk seluruh himpunan."
-},
-{
-id:"BASE-TIU-02",category:"TIU",topic:"Verbal — Induktif",needsReview:false,
-question:"Setelah sistem antrean digital diterapkan di beberapa unit layanan, rata-rata waktu tunggu turun. Kesimpulan paling terukur adalah...",
-options:{
-A:"Semua unit di seluruh negara pasti nol antrean",
-B:"Penerapan sistem digital berkaitan dengan penurunan waktu tunggu pada unit tersebut",
-C:"Jumlah petugas otomatis berlipat ganda",
-D:"Layanan tatap muka dihapuskan",
-E:"Waktu tunggu akan terus negatif"
-},
-answer:"B",
-explanation:"Generalisasi harus tetap berada dalam batas cakupan observasi."
-},
-{
-id:"BASE-TIU-03",category:"TIU",topic:"Verbal — Analitis",needsReview:false,
-question:"Lima berkas (A, B, C, D, E) disusun berderet. D di posisi 1, E di posisi 5, A tepat sebelum B, dan C tidak di ujung. Siapa di posisi 3?",
-options:{A:"A",B:"B",C:"C",D:"D",E:"E"},
-answer:"A",
-explanation:"Susunannya D - C - A - B - E, sehingga posisi ke-3 adalah A."
-},
-{
-id:"BASE-TIU-04",category:"TIU",topic:"Numerik — Berhitung",needsReview:false,
-question:"Nilai dari (3/4 × 240) + (25% × 160) − 45 adalah...",
-options:{A:"165",B:"170",C:"175",D:"180",E:"185"},
-answer:"C",
-explanation:"180 + 40 − 45 = 175."
-},
-{
-id:"BASE-TIU-05",category:"TIU",topic:"Numerik — Deret",needsReview:false,
-question:"Suku berikutnya dari deret 3, 6, 12, 21, 33, ... adalah...",
-options:{A:"45",B:"46",C:"48",D:"50",E:"52"},
-answer:"C",
-explanation:"Selisih bertambah 3 tiap langkah (+3, +6, +9, +12, +15) → 48."
-},
-{
-id:"BASE-TIU-06",category:"TIU",topic:"Numerik — Kuantitatif",needsReview:false,
-question:"Jika x = 15% dari 400 dan y = 2/5 dari 150, maka...",
-options:{A:"x > y",B:"x < y",C:"x = y",D:"x = 2y",E:"Tidak dapat ditentukan"},
-answer:"C",
-explanation:"x = 60 dan y = 60."
-},
-{
-id:"BASE-TIU-07",category:"TIU",topic:"Figural — Serial",needsReview:false,
-question:"Arah panah berputar 90° searah jarum jam tiap kotak. Kotak ke-4 menghadap ke...",
-svg:`<svg width="280" height="68" viewBox="0 0 280 68" xmlns="http://www.w3.org/2000/svg">
-<rect x="4" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-<path d="M30 46 V22 M30 22 L22 30 M30 22 L38 30" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="74" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-<path d="M88 34 H112 M112 34 L104 26 M112 34 L104 42" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="144" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-<path d="M170 22 V46 M170 46 L162 38 M170 46 L178 38" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="214" y="8" width="52" height="52" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="4 4"/>
-<text x="240" y="40" text-anchor="middle" fill="#94a3b8" font-size="20">?</text>
-</svg>`,
-options:{A:"Atas",B:"Kanan",C:"Bawah",D:"Kiri",E:"Serong kanan atas"},
-answer:"D",
-explanation:"Atas → Kanan → Bawah → Kiri."
-},
-
-{
-id:"BASE-TKP-01",category:"TKP",topic:"Pelayanan Publik",needsReview:false,
-question:"Saat loket padat, warga lansia kesulitan mengisi formulir daring. Sikap Anda...",
-options:{
-A:"Meminta ia membaca poster lalu kembali",
-B:"Menyuruh pulang meminta bantuan keluarga",
-C:"Membantu memandu langkah pengisian secara jelas dan tertib",
-D:"Menolak karena bukan tugas teknis",
-E:"Menunda hingga jam istirahat berakhir"
-},
-scores:{A:2,B:3,C:5,D:1,E:4},
-explanation:"Aksesibilitas dan empati dalam pelayanan publik mendukung penyelesaian cepat."
-},
-{
-id:"BASE-TKP-02",category:"TKP",topic:"Jejaring Kerja",needsReview:false,
-question:"Data lintas unit terlambat masuk menjelang tenggat laporan. Langkah paling tepat...",
-options:{
-A:"Pasif menunggu balasan",
-B:"Menghubungi PIC secara sopan dan menawarkan koordinasi singkat",
-C:"Mengadukan ke pimpinan tanpa konfirmasi awal",
-D:"Mengisi angka perkiraan sendiri",
-E:"Mengabaikan tenggat"
-},
-scores:{A:2,B:5,C:3,D:1,E:4},
-explanation:"Koordinasi langsung yang etis mempercepat sinkronisasi data."
-},
-{
-id:"BASE-TKP-03",category:"TKP",topic:"Sosial Budaya",needsReview:false,
-question:"Ditugaskan di daerah dengan dialek dan kebiasaan berbeda, Anda sebaiknya...",
-options:{
-A:"Mempertahankan pola lama tanpa kompromi",
-B:"Mempelajari norma lokal sambil menjaga standar kerja",
-C:"Membatasi diri hanya pada rekan sedaerah",
-D:"Mengkritik adat setempat",
-E:"Menghindari interaksi sosial"
-},
-scores:{A:2,B:5,C:3,D:1,E:4},
-explanation:"Adaptasi kultural memperkuat kerja sama di lingkungan heterogen."
-},
-{
-id:"BASE-TKP-04",category:"TKP",topic:"Adaptasi TIK",needsReview:false,
-question:"Instansi mengganti buku register ke aplikasi arsip baru. Respon Anda...",
-options:{
-A:"Tetap memakai buku manual",
-B:"Memprotes perubahan secara terbuka",
-C:"Mempelajari alur aplikasi dan menerapkannya bertahap",
-D:"Menyerahkan seluruh input ke rekan lain",
-E:"Memakai aplikasi hanya saat inspeksi"
-},
-scores:{A:2,B:1,C:5,D:3,E:4},
-explanation:"Adopsi teknologi bertahap menjaga kesinambungan layanan."
-},
-{
-id:"BASE-TKP-05",category:"TKP",topic:"Profesionalisme",needsReview:false,
-question:"Anda menyadari kekeliruan kecil pada rekap yang sudah diserahkan. Tindakan Anda...",
-options:{
-A:"Membiarkan karena selisih kecil",
-B:"Melapor jujur disertai revisi terverifikasi",
-C:"Mengubah diam-diam tanpa catatan",
-D:"Menyalahkan template tim",
-E:"Menunggu hasil audit"
-},
-scores:{A:1,B:5,C:3,D:2,E:4},
-explanation:"Akuntabilitas menuntut koreksi terbuka dan terdokumentasi."
-},
-{
-id:"BASE-TKP-06",category:"TKP",topic:"Anti Radikalisme",needsReview:false,
-question:"Di grup kerja muncul ajakan menyebarkan konten provokatif bermuatan kebencian. Sikap Anda...",
-options:{
-A:"Ikut meneruskan agar tidak canggung",
-B:"Membalas dengan serangan serupa",
-C:"Menolak menyebarkan, mengingatkan etika secara tenang, dan melapor jika berlanjut",
-D:"Keluar tanpa keterangan dan memblokir semua anggota",
-E:"Menyimpan untuk disebar ke grup lain"
-},
-scores:{A:1,B:2,C:5,D:4,E:3},
-explanation:"Menjaga ketertiban ruang komunikasi dan menolak provokasi."
-}
-];
-
-/* =====================================================
-3. STATE
-===================================================== */
-
-let state = {
-  sessionQuestions:[],
-  answers:{},
-  checkedPractice:{},
-  currentIndex:0,
-  mode:"exam",
-  category:"ALL",
-  track:"umum",
-  secondsLeft:6000,
-  sessionStartedAt:0,
-  timerId:null,
-  cooldownId:null,
-  fontSize:16
-};
-
-/* =====================================================
-4. UTILITAS
-===================================================== */
-
-function randInt(min,max){
-  return Math.floor(Math.random()*(max-min+1))+min;
-}
-
-function shufflePure(arr){
-  const copy=[...arr];
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
-  }
-  return copy;
-}
-
-function normalizeCategory(val,fallback){
-  const v=String(val||fallback||"TWK").toUpperCase();
-  if(v.includes("TKP"))return "TKP";
-  if(v.includes("TIU")||v.includes("TKD"))return "TIU";
-  return "TWK";
-}
-
-function normalizeOptions(raw){
-  if(!raw)return null;
-  const out={};
-
-  if(Array.isArray(raw)){
-    raw.slice(0,5).forEach((item,idx)=>{
-      const key=letters[idx];
-      if(typeof item==="string")out[key]=item;
-      else if(item&&typeof item==="object"){
-        out[key]=String(item.text??item.label??item.value??"");
-      }
-    });
-  }else if(typeof raw==="object"){
-    letters.forEach(k=>{
-      const v=raw[k]??raw[k.toLowerCase()];
-      if(v!==undefined&&v!==null)out[k]=String(v);
-    });
-  }
-
-  return Object.keys(out).length===5?out:null;
-}
-
-function normalizeExternalQuestion(raw,source,idx){
-  if(!raw||typeof raw!=="object")return null;
-
-  const question=String(
-    raw.question??raw.soal??raw.pertanyaan??raw.text??""
-  ).trim();
-
-  const options=normalizeOptions(
-    raw.options??raw.opsi??raw.pilihan
-  );
-
-  if(!question||!options)return null;
-
-  const category=normalizeCategory(
-    raw.category??raw.kategori??raw.jenis,
-    source.defaultCategory
-  );
-
-  const rawAns=String(
-    raw.answer??raw.jawaban??raw.kunci??""
-  ).trim().toUpperCase();
-
-  if(!letters.includes(rawAns)||!options[rawAns])return null;
-
-  const answer=rawAns;
-  let scores=null;
-
-  if(category==="TKP"){
-    if(raw.scores&&typeof raw.scores==="object"){
-      scores={};
-      letters.forEach(k=>{
-        const value=Number(raw.scores[k]??raw.scores[k.toLowerCase()]);
-        scores[k]=Number.isFinite(value)?value:(k===answer?5:1);
-      });
-    }else{
-      scores={A:1,B:1,C:1,D:1,E:1};
-      scores[answer]=5;
-    }
-  }
-
-  const topic=String(
-    raw.topic??raw.topik??raw.submateri??source.label
-  ).trim();
-
-  const id=String(
-    raw.id??`EXT-${source.label}-${idx+1}`
-  ).trim();
-
-  if(!topic||!id)return null;
-
-  return {
-    id,
-    category,
-    topic,
-    needsReview:raw.needsReview!==undefined
-      ?Boolean(raw.needsReview):true,
-    isExternal:true,
-    question,
-    options,
-    answer,
-    scores,
-    passage:typeof raw.passage==="string"?raw.passage:"",
-    explanation:String(
-      raw.explanation??raw.pembahasan??
-      "Sumber arsip eksternal; verifikasi kisi-kisi sebelum ujian."
-    )
-  };
-}
-
-function escapeHtml(value){
-  return String(value??"")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#39;");
-}
-
-function formatClock(totalSeconds){
-  const s=Math.max(0,Math.floor(totalSeconds));
-  const m=Math.floor(s/60);
-  const r=s%60;
-  return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`;
-}
-
-function extractQuestionArray(payload){
-  if(Array.isArray(payload))return {items:payload,invalidPayload:false};
-  if(payload&&typeof payload==="object"){
-    const candidate=payload.questions??payload.soal??payload.items??payload.data;
-    if(Array.isArray(candidate))return {items:candidate,invalidPayload:false};
-  }
-  return {items:[],invalidPayload:true};
-}
-
-function computeBankMetrics(includeExternal){
-  const activeExternal=includeExternal?externalQuestions:[];
-  const combined=[...BASE_QUESTIONS,...activeExternal];
-  const seenIds=new Set();
-  const duplicates=[];
-  let twk=0,tiu=0,tkp=0;
-
-  combined.forEach(q=>{
-    if(q.category==="TWK")twk++;
-    else if(q.category==="TIU")tiu++;
-    else if(q.category==="TKP")tkp++;
-
-    if(seenIds.has(q.id)){
-      duplicates.push(q.id);
-    }else{
-      seenIds.add(q.id);
-    }
-  });
-
-  return {
-    total:combined.length,
-    base:BASE_QUESTIONS.length,
-    externalCount:activeExternal.length,
-    twk,
-    tiu,
-    tkp,
-    duplicates
-  };
-}
-
-/* =====================================================
-5. PEMUATAN FILE LANGSUNG (TANPA MANIFEST)
-===================================================== */
-
-async function loadExternalQuestions(forceCheck=false){
-  const includeExternal=$("includeExternalJsonCheck").checked;
-  if(!includeExternal){
-    externalQuestions=[];
-    sourceReports=[];
-    duplicateQuestionIds=[];
-    invalidQuestionCount=0;
-    loadedSourceCount=0;
-    externalStatusText="Arsip JSON eksternal dinonaktifkan.";
-    renderBankDashboard();
-    return;
-  }
-
-  if(isCheckingBank)return;
-  isCheckingBank=true;
-  if($("checkBankBtn"))$("checkBankBtn").disabled=true;
-
-  externalQuestions=[];
-  sourceReports=[];
-  duplicateQuestionIds=[];
-  invalidQuestionCount=0;
-  loadedSourceCount=0;
-
-  const cacheBust=forceCheck?`?t=${Date.now()}`:"";
-
-  for(const fileCfg of CONTENT_FILES){
-    const report={
-      label:fileCfg.label,
-      path:fileCfg.path,
-      status:"fail",
-      statusLabel:"Gagal",
-      count:0,
-      invalid:0,
-      detail:""
+  <script>
+    // Daftar file JSON di dalam folder content/
+    // Sesuaikan nama file jika berbeda di repositori GitHub kamu
+    const FILES = {
+      twk: 'content/twk.json',
+      tiu: 'content/tiu.json',
+      tkp: 'content/tkp.json'
     };
 
-    try{
-      const res=await fetch(`${fileCfg.path}${cacheBust}`,{cache:"no-store"});
-      if(!res.ok){
-        report.detail=`HTTP ${res.status} (file tidak ditemukan atau belum di-upload).`;
-        sourceReports.push(report);
-        continue;
+    let allQuestions = [];
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredMap = {};
+
+    const categorySelect = document.getElementById('categorySelect');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const statsDisplay = document.getElementById('statsDisplay');
+    const quizCard = document.getElementById('quizCard');
+
+    async function loadBankSoal() {
+      const loaded = [];
+      const entries = Object.entries(FILES);
+
+      for (const [key, path] of entries) {
+        try {
+          const res = await fetch(path);
+          if (!res.ok) continue;
+          const data = await res.json();
+          // Mendukung format array langsung [...] maupun objek { soal: [...] }
+          const items = Array.isArray(data) ? data : (data.soal || data.items || []);
+          items.forEach(item => {
+            loaded.push({
+              ...item,
+              kategori: (item.kategori || key).toUpperCase()
+            });
+          });
+        } catch (err) {
+          console.warn(`Gagal memuat ${path}:`, err);
+        }
       }
 
-      const rawText=await res.text();
-      let payload;
-      try{
-        payload=JSON.parse(rawText);
-      }catch(parseErr){
-        report.invalid=1;
-        invalidQuestionCount+=1;
-        report.detail=`Format JSON tidak valid: ${parseErr.message}`;
-        sourceReports.push(report);
-        continue;
+      allQuestions = loaded;
+      applyFilter();
+    }
+
+    function applyFilter() {
+      const selected = categorySelect.value;
+      if (selected === 'semua') {
+        activeQuestions = [...allQuestions];
+      } else {
+        activeQuestions = allQuestions.filter(
+          q => (q.kategori || '').toLowerCase() === selected
+        );
+      }
+      currentIndex = 0;
+      score = 0;
+      answeredMap = {};
+      renderQuestion();
+    }
+
+    function shuffleActive() {
+      for (let i = activeQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeQuestions[i], activeQuestions[j]] = [activeQuestions[j], activeQuestions[i]];
+      }
+      currentIndex = 0;
+      score = 0;
+      answeredMap = {};
+      renderQuestion();
+    }
+
+    function updateStats() {
+      const total = activeQuestions.length;
+      const nomor = total > 0 ? currentIndex + 1 : 0;
+      statsDisplay.textContent = `Soal ${nomor} / ${total} | Benar: ${score}`;
+    }
+
+    function getOptions(q) {
+      if (q.pilihan && typeof q.pilihan === 'object') {
+        return q.pilihan;
+      }
+      return {
+        A: q.pilihan_a || '',
+        B: q.pilihan_b || '',
+        C: q.pilihan_c || '',
+        D: q.pilihan_d || '',
+        E: q.pilihan_e || ''
+      };
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (activeQuestions.length === 0) {
+        quizCard.innerHTML = `
+          <div class="status-msg">
+            Belum ada soal yang ditemukan.<br>
+            Pastikan file <code>content/twk.json</code>, <code>content/tiu.json</code>, atau <code>content/tkp.json</code> sudah ada dan format JSON-nya valid.
+          </div>
+        `;
+        return;
       }
 
-      const extracted=extractQuestionArray(payload);
-      if(extracted.invalidPayload){
-        report.invalid=1;
-        invalidQuestionCount+=1;
-        report.detail="Struktur JSON harus berupa array [...] atau objek dengan kunci soal/questions.";
-        sourceReports.push(report);
-        continue;
-      }
+      const q = activeQuestions[currentIndex];
+      const opts = getOptions(q);
+      const userAnswer = answeredMap[currentIndex];
+      const correctKey = (q.kunci || '').toString().trim().toUpperCase();
 
-      let validCount=0;
-      let fileInvalid=0;
+      const badgesHtml = `
+        <div class="badges">
+          <span class="badge kategori">${q.kategori || 'UMUM'}</span>
+          ${q.topik ? `<span class="badge">${q.topik}</span>` : ''}
+          ${q.label ? `<span class="badge">${q.label}</span>` : ''}
+        </div>
+      `;
 
-      extracted.items.forEach((rawQ,idx)=>{
-        const normalized=normalizeExternalQuestion(rawQ,fileCfg,idx);
-        if(normalized){
-          externalQuestions.push(normalized);
-          validCount+=1;
-        }else{
-          fileInvalid+=1;
+      const optionsHtml = Object.entries(opts)
+        .filter(([, text]) => text && text.trim() !== '')
+        .map(([label, text]) => {
+          let cls = 'option-btn';
+          const upperLabel = label.toUpperCase();
+          if (userAnswer) {
+            if (upperLabel === correctKey) cls += ' correct';
+            else if (upperLabel === userAnswer) cls += ' wrong';
+          }
+          return `
+            <button class="${cls}" data-key="${upperLabel}" ${userAnswer ? 'disabled' : ''}>
+              <span class="option-label">${upperLabel}.</span>
+              <span>${text}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      const explanationHtml = `
+        <div class="explanation ${userAnswer ? 'show' : ''}">
+          <strong>Kunci Jawaban: ${correctKey || '-'}</strong>
+          ${q.pembahasan ? `<p style="margin-top:6px;">${q.pembahasan}</p>` : ''}
+        </div>
+      `;
+
+      quizCard.innerHTML = `
+        ${badgesHtml}
+        <div class="soal-text">${q.soal || ''}</div>
+        <div class="options">${optionsHtml}</div>
+        ${explanationHtml}
+        <div class="nav-footer">
+          <button id="prevBtn" ${currentIndex === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+          <button id="nextBtn" class="next-btn" ${currentIndex === activeQuestions.length - 1 ? 'disabled' : ''}>Selanjutnya →</button>
+        </div>
+      `;
+
+      quizCard.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(btn.dataset.key, correctKey));
+      });
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderQuestion();
         }
       });
 
-      invalidQuestionCount+=fileInvalid;
-      report.count=validCount;
-      report.invalid=fileInvalid;
-
-      if(validCount>0&&fileInvalid===0){
-        report.status="ok";
-        report.statusLabel="Berhasil";
-        report.detail=`${validCount} soal valid dimuat.`;
-        loadedSourceCount+=1;
-      }else if(validCount>0&&fileInvalid>0){
-        report.status="warn";
-        report.statusLabel="Sebagian";
-        report.detail=`${validCount} soal valid, ${fileInvalid} soal tidak valid diabaikan.`;
-        loadedSourceCount+=1;
-      }else{
-        report.status="fail";
-        report.statusLabel="Kosong/Tidak Valid";
-        report.detail=`0 soal valid (${fileInvalid} item gagal validasi).`;
-      }
-    }catch(err){
-      report.detail=`Gagal mengambil file: ${err.message}`;
-    }
-
-    sourceReports.push(report);
-  }
-
-  const metrics=computeBankMetrics(true);
-  duplicateQuestionIds=metrics.duplicates;
-  lastBankCheck=new Date();
-  externalStatusText=`${loadedSourceCount}/${CONTENT_FILES.length} file aktif (${externalQuestions.length} soal eksternal).`;
-
-  isCheckingBank=false;
-  if($("checkBankBtn"))$("checkBankBtn").disabled=false;
-  renderBankDashboard();
-}
-
-function renderBankDashboard(){
-  const includeExternal=$("includeExternalJsonCheck").checked;
-  const metrics=computeBankMetrics(includeExternal);
-
-  $("dashTotal").textContent=String(metrics.total);
-  $("dashSources").textContent=includeExternal
-    ? `${loadedSourceCount}/${CONTENT_FILES.length}`
-    : `0/${CONTENT_FILES.length}`;
-  $("dashInvalid").textContent=String(invalidQuestionCount);
-  $("dashDuplicates").textContent=String(metrics.duplicates.length);
-  $("dashTWK").textContent=String(metrics.twk);
-  $("dashTIU").textContent=String(metrics.tiu);
-  $("dashTKP").textContent=String(metrics.tkp);
-  $("dashBase").textContent=String(metrics.base);
-
-  const overallEl=$("bankOverallStatus");
-  if(!includeExternal){
-    overallEl.className="bank-status neutral";
-    overallEl.textContent="Arsip Nonaktif";
-  }else if(loadedSourceCount===CONTENT_FILES.length&&invalidQuestionCount===0){
-    overallEl.className="bank-status ok";
-    overallEl.textContent="Semua File Valid";
-  }else if(loadedSourceCount>0){
-    overallEl.className="bank-status warn";
-    overallEl.textContent="Perlu Perhatian";
-  }else{
-    overallEl.className="bank-status fail";
-    overallEl.textContent="Belum Ada File Valid";
-  }
-
-  $("bankInfo").textContent=
-    `Bank soal: ${metrics.total} statis (${metrics.base} bawaan + ${metrics.externalCount} eksternal).`;
-  $("externalSourceStatus").textContent=externalStatusText;
-
-  const listEl=$("bankSourceList");
-  if(!includeExternal){
-    listEl.innerHTML='<p class="muted">Centang "Muat arsip JSON dari folder content/" untuk memeriksa file.</p>';
-  }else if(sourceReports.length===0){
-    listEl.innerHTML='<p class="muted">Belum ada pemeriksaan.</p>';
-  }else{
-    listEl.innerHTML=sourceReports.map(r=>`
-      <div class="bank-source-item">
-        <div class="bank-source-heading">
-          <strong>${escapeHtml(r.label)}</strong>
-          <span class="bank-status ${escapeHtml(r.status)}">${escapeHtml(r.statusLabel)} · ${r.count} soal</span>
-        </div>
-        <div class="bank-source-detail">${escapeHtml(r.path)} — ${escapeHtml(r.detail)}</div>
-      </div>
-    `).join("");
-  }
-
-  $("bankCheckTime").textContent=lastBankCheck
-    ? `Terakhir diperiksa: ${lastBankCheck.toLocaleTimeString("id-ID")}`
-    : "Belum diperiksa.";
-}
-
-/* =====================================================
-6. GENERATOR TIU NUMERIK
-===================================================== */
-
-function generateTiuQuestions(count){
-  const out=[];
-  for(let i=0;i<count;i++){
-    const kind=i%3;
-    if(kind===0){
-      const mult=randInt(2,6);
-      const base=mult*40;
-      const pct=randInt(10,35);
-      const sub=randInt(10,40);
-      const correct=(base*pct/100)-sub;
-      const choices=new Set([correct]);
-      while(choices.size<5){
-        const cand=correct+randInt(-3,3)*5;
-        if(cand!==correct)choices.add(cand);
-      }
-      const vals=shufflePure([...choices]);
-      const options={};
-      let answer="A";
-      letters.forEach((k,idx)=>{
-        options[k]=String(vals[idx]);
-        if(vals[idx]===correct)answer=k;
-      });
-      out.push({
-        id:`GEN-TIU-${Date.now()}-${i}`,
-        category:"TIU",
-        topic:"Numerik — Berhitung",
-        isGenerated:true,
-        needsReview:false,
-        question:`Nilai dari (${pct}% × ${base}) − ${sub} adalah...`,
-        options,
-        answer,
-        explanation:`${pct}% × ${base} = ${base*pct/100}; dikurangi ${sub} = ${correct}.`
-      });
-    }else if(kind===1){
-      const start=randInt(2,12);
-      const step0=randInt(2,6);
-      const diff=randInt(2,4);
-      const seq=[start];
-      let cur=start,step=step0;
-      for(let s=0;s<5;s++){
-        cur+=step;
-        seq.push(cur);
-        step+=diff;
-      }
-      const answerVal=cur+step;
-      const vals=shufflePure([
-        answerVal,answerVal+diff,answerVal-diff,answerVal+step,answerVal-step0
-      ].filter((v,idx,arr)=>arr.indexOf(v)===idx).slice(0,5));
-      while(vals.length<5){
-        const extra=answerVal+randInt(6,20);
-        if(!vals.includes(extra))vals.push(extra);
-      }
-      const options={};
-      let answer="A";
-      letters.forEach((k,idx)=>{
-        options[k]=String(vals[idx]);
-        if(vals[idx]===answerVal)answer=k;
-      });
-      out.push({
-        id:`GEN-TIU-${Date.now()}-${i}`,
-        category:"TIU",
-        topic:"Numerik — Deret",
-        isGenerated:true,
-        needsReview:false,
-        question:`Suku berikutnya dari deret ${seq.join(", ")}, ... adalah...`,
-        options,
-        answer,
-        explanation:`Selisih bertambah ${diff} tiap langkah (selisih berikutnya +${step}) → ${answerVal}.`
-      });
-    }else{
-      const a=randInt(10,30);
-      const b=randInt(2,6);
-      const total=a*b;
-      const correct=total/b;
-      const vals=shufflePure([correct,correct+b,Math.max(1,correct-b),total,a+b]);
-      const unique=[...new Set(vals)];
-      while(unique.length<5){
-        unique.push(correct+unique.length*3);
-      }
-      const shuffled=shufflePure(unique.slice(0,5));
-      const options={};
-      let answer="A";
-      letters.forEach((k,idx)=>{
-        options[k]=String(shuffled[idx]);
-        if(shuffled[idx]===correct)answer=k;
-      });
-      out.push({
-        id:`GEN-TIU-${Date.now()}-${i}`,
-        category:"TIU",
-        topic:"Numerik — Perbandingan",
-        isGenerated:true,
-        needsReview:false,
-        question:`Jika ${b} unit pekerjaan setara dengan ${total}, maka 1 unit setara dengan...`,
-        options,
-        answer,
-        explanation:`${total} ÷ ${b} = ${correct}.`
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentIndex < activeQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+        }
       });
     }
-  }
-  return out;
-}
 
-/* =====================================================
-7. SESI, RENDER SOAL, DAN NAVIGASI
-===================================================== */
-
-function prepareQuestionForSession(q,shuffleOpts){
-  const copy={
-    ...q,
-    options:{...q.options},
-    scores:q.scores?{...q.scores}:null
-  };
-  if(shuffleOpts&&q.category!=="TKP"){
-    const keys=shufflePure(letters);
-    const newOptions={};
-    let newAnswer=q.answer;
-    keys.forEach((oldKey,idx)=>{
-      const newKey=letters[idx];
-      newOptions[newKey]=q.options[oldKey];
-      if(oldKey===q.answer)newAnswer=newKey;
-    });
-    copy.options=newOptions;
-    copy.answer=newAnswer;
-  }
-  return copy;
-}
-
-function startSession(){
-  const mode=$("modeSelect").value;
-  const category=$("categorySelect").value;
-  const track=$("trackSelect").value;
-  const durationMinutes=Number($("durationSelect").value)||100;
-  const genCount=Number($("genTiuCount").value)||0;
-  const shuffleOpts=$("shuffleOptionsCheck").checked;
-  const includeExt=$("includeExternalJsonCheck").checked;
-
-  const pool=[
-    ...BASE_QUESTIONS,
-    ...(includeExt?externalQuestions:[])
-  ];
-
-  let filtered=category==="ALL"
-    ?pool
-    :pool.filter(q=>q.category===category);
-
-  if((category==="ALL"||category==="TIU")&&genCount>0){
-    filtered=[...filtered,...generateTiuQuestions(genCount)];
-  }
-
-  if(filtered.length===0){
-    alert("Tidak ada soal yang tersedia untuk filter yang dipilih.");
-    return;
-  }
-
-  state={
-    sessionQuestions:shufflePure(filtered).map(q=>prepareQuestionForSession(q,shuffleOpts)),
-    answers:{},
-    checkedPractice:{},
-    currentIndex:0,
-    mode,
-    category,
-    track,
-    secondsLeft:durationMinutes*60,
-    sessionStartedAt:Date.now(),
-    timerId:null,
-    cooldownId:null,
-    fontSize:state.fontSize
-  };
-
-  $("homeView").classList.add("hidden");
-  $("resultView").classList.add("hidden");
-  $("examView").classList.remove("hidden");
-  $("backHomeBtn").classList.remove("hidden");
-
-  if(mode==="exam"){
-    $("timerDisplay").classList.remove("hidden");
-    $("timerDisplay").textContent=formatClock(state.secondsLeft);
-    state.timerId=setInterval(()=>{
-      state.secondsLeft-=1;
-      $("timerDisplay").textContent=formatClock(state.secondsLeft);
-      if(state.secondsLeft<=0){
-        clearInterval(state.timerId);
-        state.timerId=null;
-        finalizeExam();
+    function handleAnswer(selectedKey, correctKey) {
+      if (answeredMap[currentIndex]) return;
+      answeredMap[currentIndex] = selectedKey;
+      if (selectedKey === correctKey) {
+        score++;
       }
-    },1000);
-  }else{
-    $("timerDisplay").classList.add("hidden");
-  }
-
-  renderQuestion();
-}
-
-function renderQuestion(){
-  const q=state.sessionQuestions[state.currentIndex];
-  const total=state.sessionQuestions.length;
-  const selected=state.answers[q.id];
-
-  $("qCategory").textContent=q.category;
-  $("qTopic").textContent=q.topic;
-  $("qGen").classList.toggle("hidden",!q.isGenerated);
-  $("qExt").classList.toggle("hidden",!q.isExternal);
-  $("qReview").classList.toggle("hidden",!q.needsReview);
-  $("qCounter").textContent=`Soal ${state.currentIndex+1} / ${total}`;
-
-  if(q.passage){
-    $("qPassageDrawer").classList.remove("hidden");
-    $("qPassageContent").textContent=q.passage;
-  }else{
-    $("qPassageDrawer").classList.add("hidden");
-    $("qPassageDrawer").open=false;
-  }
-
-  $("qText").textContent=q.question;
-
-  if(q.svg){
-    $("qSvg").classList.remove("hidden");
-    $("qSvg").innerHTML=q.svg;
-  }else{
-    $("qSvg").classList.add("hidden");
-    $("qSvg").innerHTML="";
-  }
-
-  const isPractice=state.mode==="practice";
-  const isChecked=Boolean(state.checkedPractice[q.id]);
-  $("checkBtn").classList.toggle("hidden",!isPractice);
-
-  const optsEl=$("optionsContainer");
-  optsEl.innerHTML="";
-  letters.forEach(k=>{
-    const btn=document.createElement("button");
-    btn.type="button";
-    btn.className="option-btn";
-    btn.setAttribute("role","radio");
-    btn.setAttribute("aria-checked",String(selected===k));
-    if(selected===k)btn.classList.add("selected");
-
-    if(isPractice&&isChecked){
-      if(q.category==="TKP"){
-        const pts=q.scores?.[k]??0;
-        if(pts===5)btn.classList.add("correct");
-        else if(selected===k&&pts<5)btn.classList.add("wrong");
-      }else{
-        if(k===q.answer)btn.classList.add("correct");
-        else if(selected===k)btn.classList.add("wrong");
-      }
-    }
-
-    const ptsLabel=(isPractice&&isChecked&&q.category==="TKP")
-      ? ` [${q.scores?.[k]??0} poin]`
-      : "";
-    btn.textContent=`${k}. ${q.options[k]}${ptsLabel}`;
-    btn.addEventListener("click",()=>{
-      state.answers[q.id]=k;
       renderQuestion();
-    });
-    optsEl.appendChild(btn);
-  });
-
-  const expEl=$("practiceExplanation");
-  if(isPractice&&isChecked){
-    expEl.classList.remove("hidden");
-    const kunciText=q.category==="TKP"
-      ? "Skor berjenjang (1–5)"
-      : `Kunci: ${q.answer}`;
-    expEl.innerHTML=`<strong>${escapeHtml(kunciText)}</strong> — ${escapeHtml(q.explanation)}`;
-  }else{
-    expEl.classList.add("hidden");
-    expEl.textContent="";
-  }
-
-  $("prevBtn").disabled=state.currentIndex===0;
-  $("nextBtn").disabled=state.currentIndex>=total-1;
-
-  renderNavGrid();
-}
-
-function renderNavGrid(){
-  const grid=$("navGrid");
-  grid.innerHTML="";
-  let answered=0;
-
-  state.sessionQuestions.forEach((q,idx)=>{
-    const isAnswered=Boolean(state.answers[q.id]);
-    if(isAnswered)answered++;
-
-    const btn=document.createElement("button");
-    btn.type="button";
-    btn.className="nav-num";
-    if(isAnswered)btn.classList.add("answered");
-    if(idx===state.currentIndex)btn.classList.add("current");
-    btn.textContent=String(idx+1);
-    btn.addEventListener("click",()=>{
-      state.currentIndex=idx;
-      renderQuestion();
-    });
-    grid.appendChild(btn);
-  });
-
-  $("answeredCount").textContent=`${answered}/${state.sessionQuestions.length}`;
-}
-
-/* =====================================================
-8. KONFIRMASI & PENILAIAN
-===================================================== */
-
-function openFinishModal(){
-  const total=state.sessionQuestions.length;
-  const answered=state.sessionQuestions.filter(q=>Boolean(state.answers[q.id])).length;
-  const unanswered=total-answered;
-
-  $("confirmFinishBody").textContent=unanswered>0
-    ? `Masih ada ${unanswered} dari ${total} soal yang belum dijawab. Yakin ingin menyelesaikan sesi?`
-    : `Seluruh ${total} soal sudah terjawab. Yakin ingin menyelesaikan dan menilai?`;
-
-  $("confirmFinishModal").classList.remove("hidden");
-  document.body.classList.add("modal-open");
-
-  let sec=2;
-  const confirmBtn=$("confirmFinishBtn");
-  confirmBtn.disabled=true;
-  confirmBtn.textContent=`Tunggu ${sec}d...`;
-
-  clearInterval(state.cooldownId);
-  state.cooldownId=setInterval(()=>{
-    sec-=1;
-    if(sec<=0){
-      clearInterval(state.cooldownId);
-      state.cooldownId=null;
-      confirmBtn.disabled=false;
-      confirmBtn.textContent="Ya, Selesaikan";
-    }else{
-      confirmBtn.textContent=`Tunggu ${sec}d...`;
     }
-  },1000);
-}
 
-function closeFinishModal(){
-  clearInterval(state.cooldownId);
-  state.cooldownId=null;
-  $("confirmFinishModal").classList.add("hidden");
-  document.body.classList.remove("modal-open");
-}
+    categorySelect.addEventListener('change', applyFilter);
+    shuffleBtn.addEventListener('click', shuffleActive);
+    resetBtn.addEventListener('click', applyFilter);
 
-function finalizeExam(){
-  clearInterval(state.timerId);
-  state.timerId=null;
-  closeFinishModal();
-
-  let twkScore=0,tiuScore=0,tkpScore=0;
-  let twkCount=0,tiuCount=0,tkpCount=0;
-  let correctCount=0;
-
-  state.sessionQuestions.forEach(q=>{
-    const ans=state.answers[q.id];
-    if(q.category==="TWK"){
-      twkCount++;
-      if(ans===q.answer){twkScore+=5;correctCount++;}
-    }else if(q.category==="TIU"){
-      tiuCount++;
-      if(ans===q.answer){tiuScore+=5;correctCount++;}
-    }else if(q.category==="TKP"){
-      tkpCount++;
-      const pts=ans?(q.scores?.[ans]??0):0;
-      tkpScore+=pts;
-      if(pts===5)correctCount++;
-    }
-  });
-
-  const totalScore=twkScore+tiuScore+tkpScore;
-  const totalQ=state.sessionQuestions.length;
-
-  let passed=false;
-  let passNote="";
-  if(state.track==="cumlaude"){
-    passed=totalScore>=311&&tiuScore>=85;
-    passNote="Syarat Cum Laude/Diaspora: Total ≥311 dan TIU ≥85.";
-  }else if(state.track==="disabilitas"){
-    passed=totalScore>=286&&tiuScore>=60;
-    passNote="Syarat Disabilitas/Papua: Total ≥286 dan TIU ≥60.";
-  }else{
-    passed=twkScore>=65&&tiuScore>=80&&tkpScore>=166;
-    passNote="Syarat Umum: TWK ≥65, TIU ≥80, TKP ≥166.";
-  }
-
-  $("examView").classList.add("hidden");
-  $("resultView").classList.remove("hidden");
-  $("timerDisplay").classList.add("hidden");
-
-  $("passStatus").innerHTML=
-    `<p class="${passed?"status-pass":"status-fail"}">${passed?"LULUS AMBANG BATAS (SIMULASI)":"BELUM MEMENUHI AMBANG BATAS (SIMULASI)"}</p>`+
-    `<p class="muted">${escapeHtml(passNote)}</p>`;
-
-  $("scoreSummary").innerHTML=`
-    <div class="stat"><div class="label">Total Skor</div><div class="value">${totalScore}</div></div>
-    <div class="stat"><div class="label">TWK (${twkCount} soal)</div><div class="value">${twkScore}</div></div>
-    <div class="stat"><div class="label">TIU (${tiuCount} soal)</div><div class="value">${tiuScore}</div></div>
-    <div class="stat"><div class="label">TKP (${tkpCount} soal)</div><div class="value">${tkpScore}</div></div>
-    <div class="stat"><div class="label">Jawaban Benar / Nilai 5</div><div class="value">${correctCount}/${totalQ}</div></div>
-  `;
-
-  const revEl=$("reviewContainer");
-  revEl.classList.add("hidden");
-  revEl.innerHTML=state.sessionQuestions.map((q,idx)=>{
-    const ans=state.answers[q.id]||"-";
-    const kunci=q.category==="TKP"
-      ? `Skor opsi: A=${q.scores?.A??0}, B=${q.scores?.B??0}, C=${q.scores?.C??0}, D=${q.scores?.D??0}, E=${q.scores?.E??0}`
-      : `Kunci: ${q.answer}`;
-    return `
-      <div class="card" style="background:var(--surface-2);">
-        <div><strong>${idx+1}. [${escapeHtml(q.category)}]</strong> ${escapeHtml(q.question)}</div>
-        <div class="muted" style="margin-top:.35rem;">Jawaban Anda: <strong>${escapeHtml(ans)}</strong> · ${escapeHtml(kunci)}</div>
-        <div class="explanation-box">${escapeHtml(q.explanation)}</div>
-      </div>
-    `;
-  }).join("");
-
-  saveHistory({
-    date:new Date().toLocaleString("id-ID"),
-    mode:state.mode,
-    category:state.category,
-    totalScore,
-    passed
-  });
-  renderHistory();
-}
-
-/* =====================================================
-9. RIWAYAT & EVENT LISTENERS
-===================================================== */
-
-function loadHistory(){
-  try{
-    const raw=localStorage.getItem(STORAGE_HISTORY_KEY);
-    const parsed=raw?JSON.parse(raw):[];
-    return Array.isArray(parsed)?parsed:[];
-  }catch{
-    return [];
-  }
-}
-
-function saveHistory(entry){
-  const list=loadHistory();
-  list.unshift(entry);
-  localStorage.setItem(STORAGE_HISTORY_KEY,JSON.stringify(list.slice(0,10)));
-}
-
-function renderHistory(){
-  const list=loadHistory();
-  const el=$("historyList");
-  if(list.length===0){
-    el.textContent="Belum ada riwayat.";
-    return;
-  }
-  el.innerHTML=list.map(item=>
-    `<div>${escapeHtml(item.date)} — ${escapeHtml(item.category)} (${escapeHtml(item.mode)}): <strong>${item.totalScore}</strong> (${item.passed?"Lulus":"Belum"})</div>`
-  ).join("");
-}
-
-function goHome(){
-  clearInterval(state.timerId);
-  state.timerId=null;
-  closeFinishModal();
-  $("examView").classList.add("hidden");
-  $("resultView").classList.add("hidden");
-  $("timerDisplay").classList.add("hidden");
-  $("backHomeBtn").classList.add("hidden");
-  $("homeView").classList.remove("hidden");
-}
-
-function applyFontSize(size){
-  state.fontSize=Math.min(22,Math.max(13,size));
-  document.documentElement.style.setProperty("--font-size",`${state.fontSize}px`);
-}
-
-$("fontDown").addEventListener("click",()=>applyFontSize(state.fontSize-1));
-$("fontUp").addEventListener("click",()=>applyFontSize(state.fontSize+1));
-$("backHomeBtn").addEventListener("click",goHome);
-$("startBtn").addEventListener("click",startSession);
-$("retryBtn").addEventListener("click",startSession);
-$("checkBankBtn").addEventListener("click",()=>loadExternalQuestions(true));
-$("includeExternalJsonCheck").addEventListener("change",()=>loadExternalQuestions(false));
-$("clearHistoryBtn").addEventListener("click",()=>{
-  localStorage.removeItem(STORAGE_HISTORY_KEY);
-  renderHistory();
-});
-
-$("prevBtn").addEventListener("click",()=>{
-  if(state.currentIndex>0){
-    state.currentIndex-=1;
-    renderQuestion();
-  }
-});
-$("nextBtn").addEventListener("click",()=>{
-  if(state.currentIndex<state.sessionQuestions.length-1){
-    state.currentIndex+=1;
-    renderQuestion();
-  }
-});
-$("checkBtn").addEventListener("click",()=>{
-  const q=state.sessionQuestions[state.currentIndex];
-  if(!q)return;
-  state.checkedPractice[q.id]=true;
-  renderQuestion();
-});
-$("finishBtn").addEventListener("click",openFinishModal);
-$("cancelFinishBtn").addEventListener("click",closeFinishModal);
-$("confirmFinishBtn").addEventListener("click",finalizeExam);
-$("reviewToggleBtn").addEventListener("click",()=>{
-  $("reviewContainer").classList.toggle("hidden");
-});
-
-document.addEventListener("keydown",e=>{
-  if($("examView").classList.contains("hidden"))return;
-  if(!$("confirmFinishModal").classList.contains("hidden"))return;
-  if(e.key==="ArrowLeft"&&state.currentIndex>0){
-    state.currentIndex-=1;
-    renderQuestion();
-  }else if(e.key==="ArrowRight"&&state.currentIndex<state.sessionQuestions.length-1){
-    state.currentIndex+=1;
-    renderQuestion();
-  }else{
-    const upper=e.key.toUpperCase();
-    const map={"1":"A","2":"B","3":"C","4":"D","5":"E"};
-    const chosen=letters.includes(upper)?upper:map[e.key];
-    if(chosen){
-      const q=state.sessionQuestions[state.currentIndex];
-      if(q){
-        state.answers[q.id]=chosen;
-        renderQuestion();
-      }
-    }
-  }
-});
-
-renderHistory();
-renderBankDashboard();
-loadExternalQuestions(false);
-</script>
+    loadBankSoal();
+  </script>
 </body>
 </html>
