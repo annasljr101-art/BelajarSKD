@@ -1,0 +1,56 @@
+[
+  {
+    "id": "LEG-TWK-01",
+    "category": "TWK",
+    "topic": "Pilar Negara",
+    "needsReview": false,
+    "question": "Dalam penyelenggaraan pemerintahan daerah, prinsip otonomi yang tetap menjaga kesatuan hukum nasional paling tepat merujuk pada...",
+    "options": {
+      "A": "Negara Kesatuan Republik Indonesia (NKRI)",
+      "B": "Konfederasi antarprovinsi",
+      "C": "Otonomi absolut tanpa pengawasan",
+      "D": "Pemisahan kedaulatan fiskal daerah",
+      "E": "Sistem parlementer lokal"
+    },
+    "answer": "A",
+    "explanation": "NKRI memadukan desentralisasi kewenangan dengan kerangka kedaulatan dan konstitusi yang tunggal."
+  },
+  {
+    "id": "LEG-TIU-01",
+    "category": "TIU",
+    "topic": "Numerik — Berhitung",
+    "needsReview": false,
+    "question": "Jika harga 1 sak semen Rp65.000 dan pembelian 120 sak mendapat potongan 5%, total yang harus dibayar adalah...",
+    "options": {
+      "A": "Rp7.410.000",
+      "B": "Rp7.500.000",
+      "C": "Rp7.605.000",
+      "D": "Rp7.800.000",
+      "E": "Rp8.190.000"
+    },
+    "answer": "A",
+    "explanation": "Total awal = 120 × Rp65.000 = Rp7.800.000; diskon 5% = Rp390.000; bayar = Rp7.410.000."
+  },
+  {
+    "id": "LEG-TKP-01",
+    "category": "TKP",
+    "topic": "Pelayanan Publik",
+    "needsReview": false,
+    "question": "Saat antrean pelayanan memanjang karena gangguan jaringan, langkah yang paling tepat dilakukan adalah...",
+    "options": {
+      "A": "Menutup loket tanpa penjelasan",
+      "B": "Mengumumkan estimasi waktu, mencatat berkas darurat, dan mengarahkan ke jalur alternatif",
+      "C": "Meminta seluruh pemohon datang pekan depan",
+      "D": "Mendahulukan pemohon yang dikenal",
+      "E": "Mengabaikan pertanyaan hingga sistem normal"
+    },
+    "scores": {
+      "A": 1,
+      "B": 5,
+      "C": 2,
+      "D": 1,
+      "E": 3
+    },
+    "explanation": "Informasi transparan dan mitigasi antrean menjaga akuntabilitas layanan."
+  }
+]
