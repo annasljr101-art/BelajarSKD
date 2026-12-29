@@ -981,13 +981,24 @@
       const doShuffleOptions = $("shuffleOptionsCheck").checked;
       const genCount = Number($("genTiuCount").value);
 
+      const SKD_SESSION_LIMITS = { TWK: 30, TIU: 35, TKP: 45 };
       let pool = getUniqueBank(packageId);
       if ((category === "ALL" || category === "TIU") && genCount > 0) {
         pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
       }
-      if (category !== "ALL") pool = pool.filter((q) => q.category === category);
 
-      const selected = shufflePure(pool).map((q) => {
+      let sessionPool = [];
+      if (category === "ALL") {
+        const twkPool = shufflePure(pool.filter((q) => q.category === "TWK")).slice(0, SKD_SESSION_LIMITS.TWK);
+        const tiuPool = shufflePure(pool.filter((q) => q.category === "TIU")).slice(0, SKD_SESSION_LIMITS.TIU);
+        const tkpPool = shufflePure(pool.filter((q) => q.category === "TKP")).slice(0, SKD_SESSION_LIMITS.TKP);
+        sessionPool = [...twkPool, ...tiuPool, ...tkpPool];
+      } else {
+        const limit = SKD_SESSION_LIMITS[category] || pool.length;
+        sessionPool = shufflePure(pool.filter((q) => q.category === category)).slice(0, limit);
+      }
+
+      const selected = sessionPool.map((q) => {
         if (!doShuffleOptions || q.category === "TKP") return { ...q };
         const oldKeys = shufflePure(Object.keys(q.options));
         const nextOptions = {};
