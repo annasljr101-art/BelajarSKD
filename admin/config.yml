@@ -10,13 +10,18 @@ public_folder: "/images"
 collections:
   - name: "bank_soal"
     label: "Bank Soal SKD"
-    files:
-      - name: "daftar_soal"
-        label: "Daftar Soal"
-        file: "data/soal.json"
-        fields:
-          - label: "File JSON Soal"
-            name: "file_json"
-            widget: "file"
-            media_folder: "/data"
-            allow_multiple: false
+    folder: "data"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - label: "Judul Paket"
+        name: "title"
+        widget: "string"
+      - label: "File JSON Soal"
+        name: "file_json"
+        widget: "file"
+        media_folder: "/data"
+        allow_multiple: false
