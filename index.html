@@ -224,6 +224,14 @@
 
       <div class="grid-setup">
         <div>
+          <label for="packageSelect">Paket Soal (CMS & Bawaan)</label>
+          <select id="packageSelect">
+            <option value="__ALL__">Semua Paket (Bawaan + CMS)</option>
+            <option value="__BASE__">Bank Bawaan Saja</option>
+          </select>
+        </div>
+
+        <div>
           <label for="modeSelect">Mode</label>
           <select id="modeSelect">
             <option value="exam">Simulasi Ujian (CAT)</option>
@@ -361,6 +369,10 @@
   </div>
 
   <script>
+    const REPO_OWNER = "annasljr101-art";
+    const REPO_NAME = "BelajarSKD";
+    const REPO_BRANCH = "main";
+
     const PASSAGE_SUMMARY_IKLIM = [
       "Ringkasan konteks wacana (parafrasa latihan):",
       "- Proyeksi kenaikan suhu dan permukaan laut membahas risiko banjir pesisir di kawasan Asia, termasuk Indonesia.",
@@ -644,6 +656,7 @@
       }
     ];
 
+    let CMS_PACKAGES = []; // [{ slug, title, file_json, questions }]
     let CMS_QUESTIONS = [];
 
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
@@ -657,6 +670,7 @@
       currentIndex: 0,
       mode: "exam",
       category: "ALL",
+      packageId: "__ALL__",
       track: "umum",
       secondsLeft: 6000,
       sessionStartedAt: 0,
@@ -740,23 +754,156 @@
       return out;
     }
 
-    function getUniqueBank() {
+    function normalizeQuestionList(raw, sourceSlug = "cms") {
+      const list = Array.isArray(raw?.soal)
+        ? raw.soal
+        : Array.isArray(raw?.questions)
+          ? raw.questions
+          : Array.isArray(raw)
+            ? raw
+            : [];
+      return list
+        .filter((q) => q && q.category && q.question && q.options)
+        .map((q, idx) => ({
+          ...q,
+          id: q.id || `${sourceSlug}-${idx}`,
+          topic: q.topic || "Umum",
+          needsReview: Boolean(q.needsReview)
+        }));
+    }
+
+    function resolveAssetUrl(pathStr) {
+      if (!pathStr || typeof pathStr !== "string") return "";
+      const cleaned = pathStr.replace(/^\/+/, "");
+      const baseHref = window.location.href.endsWith("/")
+        ? window.location.href
+        : window.location.href.replace(/\/[^/]*$/, "/");
+      return new URL(cleaned, baseHref).href;
+    }
+
+    function getUniqueBank(packageId = $("packageSelect")?.value || "__ALL__") {
       const map = new Map();
-      for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
-      for (const q of CMS_QUESTIONS) if (q && q.id) map.set(q.id, q);
+      if (packageId === "__BASE__") {
+        for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+        return Array.from(map.values());
+      }
+      if (packageId === "__ALL__") {
+        for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+        for (const q of CMS_QUESTIONS) if (q && q.id) map.set(q.id, q);
+        return Array.from(map.values());
+      }
+      const pkg = CMS_PACKAGES.find((p) => p.slug === packageId);
+      for (const q of pkg?.questions || []) if (q && q.id) map.set(q.id, q);
       return Array.from(map.values());
+    }
+
+    function renderPackageSelect() {
+      const sel = $("packageSelect");
+      const current = sel.value;
+      sel.innerHTML = `
+        <option value="__ALL__">Semua Paket (Bawaan + CMS)</option>
+        <option value="__BASE__">Bank Bawaan Saja</option>
+      `;
+      for (const pkg of CMS_PACKAGES) {
+        const opt = document.createElement("option");
+        opt.value = pkg.slug;
+        opt.textContent = `${pkg.title} (${pkg.questions.length} soal)`;
+        sel.appendChild(opt);
+      }
+      if ([...sel.options].some((o) => o.value === current)) {
+        sel.value = current;
+      }
+    }
+
+    async function fetchLegacySoalJson() {
+      try {
+        const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return normalizeQuestionList(data, "legacy-soal");
+      } catch (_) {
+        return [];
+      }
     }
 
     async function loadCmsQuestions() {
       try {
-        const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        const rawList = Array.isArray(data?.soal) ? data.soal : Array.isArray(data) ? data : [];
-        CMS_QUESTIONS = rawList.filter((q) => q && q.id && q.category && q.question && q.options);
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data?ref=${REPO_BRANCH}`;
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+
+        const items = await res.json();
+        if (!Array.isArray(items)) throw new Error("Format direktori tidak valid");
+
+        const entryFiles = items.filter(
+          (item) =>
+            item &&
+            item.type === "file" &&
+            item.name.endsWith(".json") &&
+            item.name !== "soal.json" &&
+            item.name !== "manifest.json"
+        );
+
+        const loadedPackages = await Promise.all(
+          entryFiles.map(async (file) => {
+            const slug = file.name.replace(/\.json$/i, "");
+            try {
+              const metaRes = await fetch(`${file.download_url}?v=${Date.now()}`, { cache: "no-store" });
+              if (!metaRes.ok) return null;
+              const meta = await metaRes.json();
+
+              let questions = [];
+              const fileJsonPath = meta?.file_json;
+              if (typeof fileJsonPath === "string" && fileJsonPath.trim()) {
+                const assetUrl = resolveAssetUrl(fileJsonPath.trim());
+                const qRes = await fetch(`${assetUrl}?v=${Date.now()}`, { cache: "no-store" });
+                if (qRes.ok) {
+                  const qData = await qRes.json();
+                  questions = normalizeQuestionList(qData, slug);
+                }
+              }
+
+              if (!questions.length) {
+                questions = normalizeQuestionList(meta, slug);
+              }
+
+              return {
+                slug,
+                title: meta?.title || slug,
+                file_json: fileJsonPath || "",
+                questions
+              };
+            } catch (_) {
+              return null;
+            }
+          })
+        );
+
+        CMS_PACKAGES = loadedPackages.filter(Boolean);
+
+        const legacyQuestions = await fetchLegacySoalJson();
+        const mergedMap = new Map();
+        for (const q of legacyQuestions) mergedMap.set(q.id, q);
+        for (const pkg of CMS_PACKAGES) {
+          for (const q of pkg.questions) mergedMap.set(q.id, q);
+        }
+        CMS_QUESTIONS = Array.from(mergedMap.values());
+
+        renderPackageSelect();
         renderBankInfo();
       } catch (_) {
-        // Pertahankan bank bawaan jika file belum tersedia atau gagal dimuat.
+        const legacyQuestions = await fetchLegacySoalJson();
+        CMS_QUESTIONS = legacyQuestions;
+        if (legacyQuestions.length) {
+          CMS_PACKAGES = [{
+            slug: "soal",
+            title: "Paket data/soal.json",
+            file_json: "/data/soal.json",
+            questions: legacyQuestions
+          }];
+        }
+        renderPackageSelect();
+        renderBankInfo();
       }
     }
 
@@ -767,11 +914,13 @@
     }
 
     function renderBankInfo() {
-      const bank = getUniqueBank();
+      const pkgId = $("packageSelect")?.value || "__ALL__";
+      const bank = getUniqueBank(pkgId);
       const twk = bank.filter((q) => q.category === "TWK").length;
       const tiu = bank.filter((q) => q.category === "TIU").length;
       const tkp = bank.filter((q) => q.category === "TKP").length;
-      $("bankInfo").textContent = `Bank statis: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)`;
+      const pkgNote = CMS_PACKAGES.length ? ` · ${CMS_PACKAGES.length} paket CMS` : "";
+      $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)${pkgNote}`;
     }
 
     function renderHistory() {
@@ -825,12 +974,13 @@
     function startSession() {
       const mode = $("modeSelect").value;
       const category = $("categorySelect").value;
+      const packageId = $("packageSelect").value;
       const track = $("trackSelect").value;
       const durationMin = Number($("durationSelect").value);
       const doShuffleOptions = $("shuffleOptionsCheck").checked;
       const genCount = Number($("genTiuCount").value);
 
-      let pool = getUniqueBank();
+      let pool = getUniqueBank(packageId);
       if ((category === "ALL" || category === "TIU") && genCount > 0) {
         pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
       }
@@ -851,7 +1001,7 @@
 
       state = {
         ...state, sessionQuestions: selected, answers: {}, checkedPractice: {},
-        currentIndex: 0, mode, category, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now()
+        currentIndex: 0, mode, category, packageId, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now()
       };
 
       stopTimer();
@@ -986,62 +1136,4 @@
       } else {
         const passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166)
           : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
-        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal kurang dari paket penuh)"}</p>`;
-        $("scoreSummary").innerHTML = `
-          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
-          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
-          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
-          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
-        `;
-      }
-
-      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
-        <div class="explanation-box">
-          <strong>${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
-          <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
-          <span>${q.explanation}</span>
-        </div>
-      `).join("");
-
-      renderHistory();
-    }
-
-    $("startBtn").onclick = startSession;
-    $("retryBtn").onclick = startSession;
-    $("backHomeBtn").onclick = () => {
-      stopTimer(); closeFinishGuard();
-      $("examView").classList.add("hidden"); $("resultView").classList.add("hidden");
-      $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden");
-      $("homeView").classList.remove("hidden"); renderHistory();
-    };
-    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuestion(); renderNav(); } };
-    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex += 1; renderQuestion(); renderNav(); } };
-    $("checkBtn").onclick = () => { const q = state.sessionQuestions[state.currentIndex]; if (q) { state.checkedPractice[q.id] = true; renderQuestion(); } };
-    $("finishBtn").onclick = openFinishGuard;
-    $("cancelFinishBtn").onclick = closeFinishGuard;
-    $("confirmFinishBtn").onclick = finishSession;
-    $("confirmFinishModal").addEventListener("click", (e) => { if (e.target === $("confirmFinishModal")) closeFinishGuard(); });
-    $("reviewToggleBtn").onclick = () => $("reviewContainer").classList.toggle("hidden");
-    $("clearHistoryBtn").onclick = () => { localStorage.removeItem(STORAGE_HISTORY_KEY); renderHistory(); };
-    $("fontDown").onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
-    $("fontUp").onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
-
-    document.addEventListener("keydown", (e) => {
-      if (!$("confirmFinishModal").classList.contains("hidden")) { if (e.key === "Escape") closeFinishGuard(); return; }
-      if ($("examView").classList.contains("hidden")) return;
-      if (e.key === "ArrowLeft") $("prevBtn").click();
-      if (e.key === "ArrowRight") $("nextBtn").click();
-      const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
-      const chosen = letters.includes(e.key.toUpperCase()) ? e.key.toUpperCase() : mapNum[e.key];
-      if (chosen) {
-        const q = state.sessionQuestions[state.currentIndex];
-        if (q && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); }
-      }
-    });
-
-    renderBankInfo();
-    renderHistory();
-    loadCmsQuestions();
-  </script>
-</body>
-</html>
+        $("passStatus").
