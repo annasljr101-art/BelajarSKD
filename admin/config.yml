@@ -20,6 +20,3 @@ collections:
             widget: "file"
             media_folder: "/data"
             allow_multiple: false
-```[cite: 7]
-
-Catatan: bagian `media_folder: "images"` dan `public_folder: "/images"` tetap dipertahankan sesuai permintaanmu agar hal lain tidak berubah[cite: 7]. Karena `media_folder: "/data"` dipasang khusus di dalam field `file_json`, file JSON yang diunggah dari tombol **Choose a file** akan diarahkan ke folder `data/` tanpa mengganggu konfigurasi media global.
