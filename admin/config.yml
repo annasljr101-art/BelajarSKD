@@ -15,35 +15,11 @@ collections:
         label: "Daftar Soal"
         file: "data/soal.json"
         fields:
-          - label: "Soal"
-            name: "soal"
-            widget: "list"
-            required: false
-            fields:
-              - { label: "ID", name: "id", widget: "string" }
-              - { label: "Kategori", name: "category", widget: "select", options: ["TWK", "TIU", "TKP"] }
-              - { label: "Topik", name: "topic", widget: "string" }
-              - { label: "Perlu Cek Redaksi", name: "needsReview", widget: "boolean", default: false, required: false }
-              - { label: "Ringkasan Bacaan", name: "passage", widget: "text", required: false }
-              - { label: "SVG", name: "svg", widget: "text", required: false }
-              - label: "Opsi"
-                name: "options"
-                widget: "object"
-                fields:
-                  - { label: "A", name: "A", widget: "string" }
-                  - { label: "B", name: "B", widget: "string" }
-                  - { label: "C", name: "C", widget: "string" }
-                  - { label: "D", name: "D", widget: "string" }
-                  - { label: "E", name: "E", widget: "string" }
-              - { label: "Kunci (TWK/TIU)", name: "answer", widget: "select", options: ["A", "B", "C", "D", "E"], required: false }
-              - label: "Skor TKP"
-                name: "scores"
-                widget: "object"
-                required: false
-                fields:
-                  - { label: "A", name: "A", widget: "number", value_type: "int", default: 0 }
-                  - { label: "B", name: "B", widget: "number", value_type: "int", default: 0 }
-                  - { label: "C", name: "C", widget: "number", value_type: "int", default: 0 }
-                  - { label: "D", name: "D", widget: "number", value_type: "int", default: 0 }
-                  - { label: "E", name: "E", widget: "number", value_type: "int", default: 0 }
-              - { label: "Pembahasan", name: "explanation", widget: "text" }
+          - label: "File JSON Soal"
+            name: "file_json"
+            widget: "file"
+            media_folder: "/data"
+            allow_multiple: false
+```[cite: 7]
+
+Catatan: bagian `media_folder: "images"` dan `public_folder: "/images"` tetap dipertahankan sesuai permintaanmu agar hal lain tidak berubah[cite: 7]. Karena `media_folder: "/data"` dipasang khusus di dalam field `file_json`, file JSON yang diunggah dari tombol **Choose a file** akan diarahkan ke folder `data/` tanpa mengganggu konfigurasi media global.
