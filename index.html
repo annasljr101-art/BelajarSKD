@@ -1136,4 +1136,64 @@
       } else {
         const passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166)
           : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
-        $("passStatus").
+        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal kurang dari paket penuh)"}</p>`;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
+          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
+          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
+          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
+        `;
+      }
+
+      $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
+        <div class="explanation-box">
+          <strong>${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
+          <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
+          <span>${q.explanation}</span>
+        </div>
+      `).join("");
+
+      renderHistory();
+    }
+
+    $("packageSelect").onchange = renderBankInfo;
+    $("startBtn").onclick = startSession;
+    $("retryBtn").onclick = startSession;
+    $("backHomeBtn").onclick = () => {
+      stopTimer(); closeFinishGuard();
+      $("examView").classList.add("hidden"); $("resultView").classList.add("hidden");
+      $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden");
+      $("homeView").classList.remove("hidden"); renderHistory();
+    };
+    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuestion(); renderNav(); } };
+    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex += 1; renderQuestion(); renderNav(); } };
+    $("checkBtn").onclick = () => { const q = state.sessionQuestions[state.currentIndex]; if (q) { state.checkedPractice[q.id] = true; renderQuestion(); } };
+    $("finishBtn").onclick = openFinishGuard;
+    $("cancelFinishBtn").onclick = closeFinishGuard;
+    $("confirmFinishBtn").onclick = finishSession;
+    $("confirmFinishModal").addEventListener("click", (e) => { if (e.target === $("confirmFinishModal")) closeFinishGuard(); });
+    $("reviewToggleBtn").onclick = () => $("reviewContainer").classList.toggle("hidden");
+    $("clearHistoryBtn").onclick = () => { localStorage.removeItem(STORAGE_HISTORY_KEY); renderHistory(); };
+    $("fontDown").onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
+    $("fontUp").onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("confirmFinishModal").classList.contains("hidden")) { if (e.key === "Escape") closeFinishGuard(); return; }
+      if ($("examView").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") $("prevBtn").click();
+      if (e.key === "ArrowRight") $("nextBtn").click();
+      const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      const chosen = letters.includes(e.key.toUpperCase()) ? e.key.toUpperCase() : mapNum[e.key];
+      if (chosen) {
+        const q = state.sessionQuestions[state.currentIndex];
+        if (q && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); }
+      }
+    });
+
+    renderPackageSelect();
+    renderBankInfo();
+    renderHistory();
+    loadCmsQuestions();
+  </script>
+</body>
+</html>
