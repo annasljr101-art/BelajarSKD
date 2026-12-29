@@ -94,6 +94,7 @@
       border: 1px solid var(--border);
       color: var(--accent);
       margin-right: 0.4rem;
+      margin-bottom: 0.25rem;
     }
     .badge.warn { color: var(--warn); border-color: var(--warn); }
     .badge.gen { color: #86efac; border-color: #22c55e; }
@@ -224,7 +225,7 @@
 
       <div class="grid-setup">
         <div>
-          <label for="packageSelect">Paket Soal (CMS & Bawaan)</label>
+          <label for="packageSelect">Paket Soal (CMS &amp; Bawaan)</label>
           <select id="packageSelect">
             <option value="__ALL__">Semua Paket (Bawaan + CMS)</option>
             <option value="__BASE__">Bank Bawaan Saja</option>
@@ -280,7 +281,7 @@
       <div class="controls-inline" style="margin-bottom: 1rem;">
         <label style="display:flex;align-items:center;gap:0.4rem;margin:0;color:var(--text);">
           <input type="checkbox" id="shuffleOptionsCheck" checked />
-          Acak urutan opsi A–E (TWK & TIU)
+          Acak urutan opsi A–E (TWK &amp; TIU)
         </label>
       </div>
 
@@ -307,6 +308,7 @@
               <span id="qTopic" class="badge">Topik</span>
               <span id="qGen" class="badge gen hidden">Otomatis</span>
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
+              <span id="qCatWarn" class="badge warn hidden">Cek kategori</span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
           </div>
@@ -326,7 +328,7 @@
               <button id="nextBtn">Berikutnya →</button>
               <button id="checkBtn" class="hidden">Cek Jawaban</button>
             </div>
-            <button id="finishBtn" class="primary">Selesai & Nilai</button>
+            <button id="finishBtn" class="primary">Selesai &amp; Nilai</button>
           </div>
 
           <div id="practiceExplanation" class="explanation-box hidden"></div>
@@ -754,6 +756,55 @@
       return out;
     }
 
+    function inferSkdCategory(q) {
+      const rawCat = String(q?.category || "").trim().toUpperCase();
+      const text = `${q?.topic || ""} ${q?.question || ""}`.toLowerCase();
+      const hasScores = q?.scores && typeof q.scores === "object";
+
+      let scoreTwk = 0;
+      let scoreTiu = 0;
+      let scoreTkp = hasScores ? 4 : 0;
+
+      if (/\b(pancasila|uud|uu\b|undang-undang|ppki|bpupki|nkri|bhinneka|integritas|nasionalisme|konstitusi|sila|mpr|dpr|pemilu|wawasan kebangsaan)\b/.test(text)) {
+        scoreTwk += 3;
+      }
+      if (/\b(silogisme|analogi|deret|persen|rasio|pecahan|kuantitatif|figural|diagram|logika|peluang|diskon|harga|kecepatan|jarak)\b/.test(text)) {
+        scoreTiu += 3;
+      }
+      if (/\b(sikap anda|tindakan anda|pelayanan|rekan kerja|atasan|masyarakat|konflik|radikalisme|etika kerja|loket|antrean)\b/.test(text)) {
+        scoreTkp += 3;
+      }
+
+      let guessed = "";
+      let maxScore = 0;
+      if (scoreTkp >= scoreTwk && scoreTkp >= scoreTiu && scoreTkp > 0) {
+        guessed = "TKP";
+        maxScore = scoreTkp;
+      } else if (scoreTwk >= scoreTiu && scoreTwk > 0) {
+        guessed = "TWK";
+        maxScore = scoreTwk;
+      } else if (scoreTiu > 0) {
+        guessed = "TIU";
+        maxScore = scoreTiu;
+      }
+
+      const validCats = ["TWK", "TIU", "TKP"];
+      if (!validCats.includes(rawCat)) {
+        return {
+          category: guessed || "TWK",
+          categoryWarning: `Kategori kosong/tak valid, ditebak sebagai ${guessed || "TWK"}`
+        };
+      }
+
+      const currentScore = rawCat === "TWK" ? scoreTwk : rawCat === "TIU" ? scoreTiu : scoreTkp;
+      const categoryWarning =
+        guessed && guessed !== rawCat && maxScore >= 3 && currentScore === 0
+          ? `Label ${rawCat}, tapi pola teks mengarah ke ${guessed}`
+          : "";
+
+      return { category: rawCat, categoryWarning };
+    }
+
     function normalizeQuestionList(raw, sourceSlug = "cms") {
       const list = Array.isArray(raw?.soal)
         ? raw.soal
@@ -763,13 +814,18 @@
             ? raw
             : [];
       return list
-        .filter((q) => q && q.category && q.question && q.options)
-        .map((q, idx) => ({
-          ...q,
-          id: q.id || `${sourceSlug}-${idx}`,
-          topic: q.topic || "Umum",
-          needsReview: Boolean(q.needsReview)
-        }));
+        .filter((q) => q && q.question && q.options)
+        .map((q, idx) => {
+          const { category, categoryWarning } = inferSkdCategory(q);
+          return {
+            ...q,
+            category,
+            categoryWarning,
+            id: q.id || `${sourceSlug}-${idx}`,
+            topic: q.topic || "Umum",
+            needsReview: Boolean(q.needsReview)
+          };
+        });
     }
 
     function resolveAssetUrl(pathStr) {
@@ -919,8 +975,10 @@
       const twk = bank.filter((q) => q.category === "TWK").length;
       const tiu = bank.filter((q) => q.category === "TIU").length;
       const tkp = bank.filter((q) => q.category === "TKP").length;
+      const warnCount = bank.filter((q) => Boolean(q.categoryWarning)).length;
       const pkgNote = CMS_PACKAGES.length ? ` · ${CMS_PACKAGES.length} paket CMS` : "";
-      $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)${pkgNote}`;
+      const warnNote = warnCount ? ` · ${warnCount} cek kategori` : "";
+      $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)${pkgNote}${warnNote}`;
     }
 
     function renderHistory() {
@@ -1035,6 +1093,8 @@
       $("qTopic").textContent = q.topic;
       $("qGen").classList.toggle("hidden", !q.isGenerated);
       $("qReview").classList.toggle("hidden", !q.needsReview);
+      $("qCatWarn").classList.toggle("hidden", !q.categoryWarning);
+      $("qCatWarn").textContent = q.categoryWarning ? `⚠ ${q.categoryWarning}` : "";
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
 
@@ -1147,7 +1207,7 @@
 
       $("reviewContainer").innerHTML = reviewItems.map(({ idx, q, userAns, gained }) => `
         <div class="explanation-box">
-          <strong>${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
+          <strong>${idx}. [${q.category} — ${q.topic}]</strong>${q.categoryWarning ? ` <span class="badge warn">⚠ ${q.categoryWarning}</span>` : ""}<br/>${q.question}<br/>
           <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
           <span>${q.explanation}</span>
         </div>
