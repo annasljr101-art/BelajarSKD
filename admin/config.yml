@@ -5,23 +5,8 @@ backend:
   base_url: https://hidden-thunder-14e8.annasljr101.workers.dev
 
 media_folder: "images"
-public_folder: "/images"
+public_folder: "/BelajarSKD/images"
 
-collections:
-  - name: "bank_soal"
-    label: "Bank Soal SKD"
-    folder: "data"
-    create: true
-    delete: true
-    slug: "{{slug}}"
-    extension: "json"
-    format: "json"
-    fields:
-      - label: "Judul Paket"
-        name: "title"
-        widget: "string"
-      - label: "File JSON Soal"
-        name: "file_json"
-        widget: "file"
-        media_folder: "/data"
-        allow_multiple: false
+# Koleksi bank_soal dilepas dari Decap CMS agar upload/edit file di folder data/
+# tidak bentrok dengan validasi skema JSON. Kelola file *.json langsung di GitHub/github.dev.
+collections: []
