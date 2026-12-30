@@ -7,6 +7,18 @@ backend:
 media_folder: "images"
 public_folder: "/BelajarSKD/images"
 
-# Koleksi bank_soal dilepas dari Decap CMS agar upload/edit file di folder data/
-# tidak bentrok dengan validasi skema JSON. Kelola file *.json langsung di GitHub/github.dev.
-collections: []
+collections:
+  - name: "catatan_admin"
+    label: "Catatan Admin"
+    folder: "admin_notes"
+    create: true
+    delete: true
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - label: "Judul"
+        name: "title"
+        widget: "string"
+      - label: "Isi"
+        name: "body"
+        widget: "markdown"
