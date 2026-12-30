@@ -548,7 +548,7 @@
     "category": "TWK",
     "topic": "UUD 1945 & Konstitusi",
     "needsReview": false,
-    "question": "Pasal 27 ayat (1) UUD 1945 menjamin bahwa segala warga negara bersamaan kedudukannya di dalam...",
+    "question": "Pasal 27 ayat (1) UUD 1945 menjamin bahwa segala warga negara sama kedudukannya di dalam...",
     "options": {
       "A": "Ekonomi dan sosial",
       "B": "Hukum dan pemerintahan",
@@ -1220,9 +1220,9 @@
     "category": "TWK",
     "topic": "Bhinneka Tunggal Ika & Integritas",
     "needsReview": false,
-    "question": "Pasal 36C",
+    "question": "Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika, diatur secara konstitusional dalam UUD 1945 Pasal...",
     "options": {
-      "A": "Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika diatur secara konstitusional dalam UUD 1945 Pasal...",
+      "A": "Pasal 36C",
       "B": "Pasal 35",
       "C": "Pasal 36",
       "D": "Pasal 36A",
@@ -1236,9 +1236,9 @@
     "category": "TWK",
     "topic": "Bhinneka Tunggal Ika & Integritas",
     "needsReview": false,
-    "question": "Pasal 36C",
+    "question": "Lagu Kebangsaan ialah Indonesia Raya tercantum dalam UUD 1945 Pasal...",
     "options": {
-      "A": "Lagu Kebangsaan ialah Indonesia Raya tercantum dalam UUD 1945 Pasal...",
+      "A": "Pasal 36D",
       "B": "Pasal 35",
       "C": "Pasal 36",
       "D": "Pasal 36A",
@@ -1252,10 +1252,10 @@
     "category": "TWK",
     "topic": "Bhinneka Tunggal Ika & Integritas",
     "needsReview": false,
-    "question": "Pasal 36C",
+    "question": "Bendera Negara Indonesia ialah Sang Merah Putih tercantum dalam UUD 1945 Pasal...",
     "options": {
-      "A": "Bendera Negara Indonesia ialah Sang Merah Putih tercantum dalam UUD 1945 Pasal...",
-      "B": "Pasal 35",
+      "A": "Pasal 35",
+      "B": "Pasal 35B",
       "C": "Pasal 36",
       "D": "Pasal 36A",
       "E": "Pasal 36B"
@@ -1268,96 +1268,96 @@
     "category": "TWK",
     "topic": "Bhinneka Tunggal Ika & Integritas",
     "needsReview": false,
-    "question": "Pasal 36C",
+    "question": "Sikap disiplin dan tanggung jawab seorang Pendamping Desa terlihat dari...",
     "options": {
-      "A": "Sikap disiplin dan tanggung jawab seorang Pendamping Desa terlihat dari...",
-      "B": "Menyusun laporan pendampingan tepat waktu berdasarkan data riil di lapangan",
-      "C": "Membuat laporan fiktif tanpa turun ke desa",
-      "D": "Datang ke desa hanya saat pencairan dana",
-      "E": "Menyerahkan tugas pendampingan kepada orang lain"
+      "A": "Menyusun laporan pendampingan tepat waktu berdasarkan verifikasi silang dokumen, catatan lapangan, dan bukti fisik yang teraudit",
+      "B": "Mengunggah laporan tepat waktu dengan memakai rekapitulasi bulan lalu sambil menunggu konfirmasi lisan perangkat desa",
+      "C": "Menunda pelaporan hingga seluruh kelompok sasaran sepakat menandatangani berita acara agar tidak memicu audit",
+      "D": "Menyerahkan penyusunan draf laporan kepada kader desa agar target waktu terpenuhi tanpa mengurangi jadwal kunjungan",
+      "E": "Menyesuaikan narasi capaian program agar selaras dengan indikator dinas selama total anggaran tetap dapat dipertanggungjawabkan"
     },
     "answer": "A",
-    "explanation": "Menyusun laporan pendampingan tepat waktu berdasarkan data riil di lapangan. Disiplin dan tanggung jawab menuntut kehadiran nyata dan pelaporan berbasis fakta lapangan."
+    "explanation": "Integritas dan disiplin dalam pendampingan desa tidak diukur hanya dari ketepatan tenggat, melainkan juga dari kesesuaian klaim dengan bukti yang dapat diverivfikasi. Opsi B, C, dan E mengorbankan akuntabilitas demi kenyamanan administratif atau politik lokal, sedangkan opsi D mengaburkan batas tanggung jawab peran."
   },
   {
     "id": "PD-TWK-081",
     "category": "TWK",
     "topic": "Sejarah Perjuangan & Bahasa Indonesia",
     "needsReview": false,
-    "question": "Mengabaikan jadwal musyawarah desa",
+    "question": "Lahirnya Budi Utomo pada 20 Mei 1908 menandai pergeseran dari perlawanan sporadis menuju organisasi modern yang menekankan kesadaran kolektif dan peningkatan kapasitas masyarakat. Jika semangat tersebut diterjemahkan ke dalam praktik pendampingan desa saat forum warga terbelah antara dua kelompok kepentingan, sikap manakah yang paling tepat?",
     "options": {
-      "A": "Organisasi pergerakan nasional pertama yang berdiri pada tanggal 20 Mei 1908 dan menjadi tonggak Hari Kebangkitan Nasional adalah...",
-      "B": "Sarekat Islam",
-      "C": "Indische Partij",
-      "D": "Budi Utomo",
-      "E": "Perhimpunan Indonesia"
+      "A": "Memfasilitasi dialog berbasis data dan literasi warga agar keputusan musyawarah tetap berada dalam koridor regulasi desa",
+      "B": "Memihak kelompok mayoritas yang paling vokal agar forum cepat selesai dan kesepakatan tertulis segera tercapai",
+      "C": "Membentuk forum tandingan di luar struktur desa untuk menekan pemerintah desa agar menyetujui usulan prioritas",
+      "D": "Mengambil alih hak suara warga dengan menyusun rancangan APBDes final lalu memintanya disahkan secara aklamasi",
+      "E": "Menangguhkan seluruh agenda pembangunan hingga kedua belah pihak menyamakan persepsi ideologis secara penuh"
     },
-    "answer": "C",
-    "explanation": "Budi Utomo. Budi Utomo didirikan oleh Dr. Soetomo dan para mahasiswa STOVIA pada 20 Mei 1908."
+    "answer": "A",
+    "explanation": "Warisan historis 20 Mei 1908 relevan bukan sekadar sebagai hafalan nama organisasi, melainkan sebagai model pengorganisasian yang mengangkat kapasitas kolektif secara terstruktur. Dalam konteks pendampingan desa, peran fasilitator adalah memperkuat mekanisme musyawarah inklusif dan akuntabel (A), bukan menggantikan kedaulatan warga (D), memicu polarisasi di luar aturan (C), atau mengorbankan prosedur demi kompromi sesaat (B dan E)."
   },
   {
     "id": "PD-TWK-082",
     "category": "TWK",
     "topic": "Sejarah Perjuangan & Bahasa Indonesia",
     "needsReview": false,
-    "question": "Muhammadiyah",
+    "question": "Tiga butir ikrar sumpah pemuda 28 Oktober 1928 menjadi fondasi integrasi nasional. Di era digital saat ini, banyak ruang diskusi daring yang diwarnai oleh sentimen kedaerahan sempit, ujaran kebencian berbasis etnis, serta penggunaan istilah asing secara berlebihan di ranah publik hingga menggeser fungsi Bahasa Indonesia. jika ditinjau dari substansi tiga butir ikrar tersebut, tindakan manakah yang paling tepat mencerminkan upaya revitalisasi nilai sumpah pemuda secara menyeluruh?",
     "options": {
-      "A": "Ikrar Sumpah Pemuda pada tanggal 28 Oktober 1928 menghasilkan tiga butir kesepakatan utama mengenai...",
-      "B": "Tanah air, bangsa, dan bahasa persatuan Indonesia",
-      "C": "Bentuk negara, presiden, dan kabinet",
-      "D": "Pancasila, UUD 1945, dan NKRI",
-      "E": "Bendera, lagu kebangsaan, dan mata uang"
+      "A": "Mewajibkan seluruh konten media sosial menggunakan Bahasa Indonesia baku tanpa memperbolehkan variasi bahasa gaul maupun istilah daerah dalam percakapan sehari-hari.",
+      "B": "Membentuk komunitas digital yang hanya beranggotakan pemuda dari satu provinsi untuk menjaga kemurnian budaya lokal sebelum berinteraksi dengan daerah lain.",
+      "C": "Membangun ruang kolaborasi lintas daerah dengan mengutamakan bahasa Indonesia sebagai sarana komunikasi utama yang inklusif, sambil tetap menghargai keberagaman identitas lokal sebagai bagian dari satu kesatuan bangsa.",
+      "D": "Menolak seluruh budaya dan istilah asing yang masuk ke ruang digital Indonesia agar identitas tanah air tetap terjaga secara eksklusif.",
+      "E": "Menyelesaikan konflik antaretnis di media sosial melalui pendekatan asimilasi paksa agar seluruh perbedaan budaya melebur menjadi satu identitas seragam."
     },
-    "answer": "A",
-    "explanation": "Tanah air, bangsa, dan bahasa persatuan Indonesia. Sumpah Pemuda menegaskan bertumpah darah satu, berbangsa satu, dan menjunjung bahasa persatuan Indonesia."
+    "answer": "C",
+    "explanation": "Sumpah Pemuda menegaskan prinsip bertumpah darah satu (tanah air), berbangsa satu (bangsa Indonesia), dan menjunjung bahasa persatuan (bahasa Indonesia). Penerapan HOTS dari nilai ini bukanlah penyeragaman paksa (asimilasi paksa) atau sikap eksklusif/anti-asing (opsi A, B, D, E), melainkan integrasi inklusif: menggunakan bahasa Indonesia sebagai instrumen pemersatu lintas daerah dan etnis sambil tetap merawat kebinekaan dalam satu kesatuan bangsa dan ruang hidup bersama."
   },
   {
     "id": "PD-TWK-083",
     "category": "TWK",
     "topic": "Sejarah Perjuangan & Bahasa Indonesia",
     "needsReview": false,
-    "question": "Otonomi daerah, desa, dan kecamatan",
+    "question": "Menjelang proklamasi kemerdekaan pada 16 Agustus 1945, terjadi ketegangan strategis antara golongan muda dan golongan tua yang berujung pada Peristiwa Rengasdengklok. Golongan muda mendesak deklarasi segera dilakukan di luar mekanisme PPKI untuk memanfaatkan kekosongan kekuasaan Jepang, sementara golongan tua memilih kalkulasi prosedural dan koordinasi agar tidak memicu pertumpahan darah prematur. Jika dilema tersebut dibaca sebagai studi kasus tata kelola krisis negara, evaluasi manakah yang paling akurat terhadap dinamika kedua kubu?",
     "options": {
-      "A": "Peristiwa Rengasdengklok pada tanggal 16 Agustus 1945 dilatarbelakangi oleh...",
-      "B": "Perbedaan pendapat antara golongan muda dan golongan tua mengenai waktu pelaksanaan proklamasi kemerdekaan",
-      "C": "Serangan mendadak tentara Sekutu",
-      "D": "Keinginan memindahkan ibu kota negara",
-      "E": "Penolakan Jepang terhadap penyerahan senjata"
+      "A": "Golongan tua sepenuhnya mengabaikan kedaulatan rakyat karena menunda pembacaan proklamasi hingga mendapat izin resmi dari Sekutu.",
+      "B": "Golongan muda bertindak tanpa pertimbangan risiko geopolitik sehingga pengamanan Soekarno-Hatta ke Rengasdengklok justru melemahkan legitimasi proklamasi.",
+      "C": "Keduanya memiliki tujuan yang sama yakni kemerdekaan Indonesia, namun berbeda pada kalkulasi risiko: kecepatan momentum revolusioner versus kesiapan konsolidasi dan legitimasi politik",
+      "D": "Peristiwa Rengasdengklok membuktikan bahwa keputusan strategis dalam krisis nasional hanya sah apabila diambil melalui pemungutan suara terbuka di hadapan militer Jepang.",
+      "E": "Perbedaan sikap tersebut semata-mata dipicu oleh ambisi perebutan kekuasaan internal setelah Jepang menyerah, bukan oleh perbedaan strategi waktu."
     },
-    "answer": "A",
-    "explanation": "Perbedaan pendapat antara golongan muda dan golongan tua mengenai waktu pelaksanaan proklamasi kemerdekaan. Golongan muda mengamankan Soekarno-Hatta ke Rengasdengklok agar segera memproklamasikan kemerdekaan tanpa pengaruh Jepang."
+    "answer": "C",
+    "explanation": "Inti Peristiwa Rengasdengklok bukan sekadar hafalan tanggal atau tokoh, melainkan benturan strategi antara dua rasionalitas: golongan muda mengejar momentum kevakuman kekuasaan agar tidak didikte pihak luar, sedangkan golongan tua berupaya meminimalkan korban dan memastikan konsolidasi struktural. Opsi C paling tepat karena menilai keduanya secara proporsional tanpa jatuh pada reduksi motif (opsi E) maupun klaim absolut yang keliru secara historis (opsi A, B, D)."
   },
   {
     "id": "PD-TWK-084",
     "category": "TWK",
     "topic": "Sejarah Perjuangan & Bahasa Indonesia",
     "needsReview": false,
-    "question": "Pembentukan tentara keamanan rakyat",
+    "question": "Perumusan naskah proklamasi pada malam 16–17 Agustus 1945 berlangsung di kediaman Laksamana Tadashi Maeda (Jl. Imam Bonjol No. 1, Jakarta), seorang perwira tinggi Angkatan Laut Kekaisaran Jepang. Jika keputusan memilih lokasi tersebut dianalisis dari perspektif strategi diplomasi dan keamanan pada masa transisi kekuasaan, analisis manakah yang paling tepat?",
     "options": {
-      "A": "Naskah Proklamasi Kemerdekaan Indonesia dirumuskan di rumah...",
-      "B": "Ir. Soekarno",
-      "C": "Drs. Moh. Hatta",
-      "D": "Laksamana Tadashi Maeda",
-      "E": "Mr. Achmad Soebardjo"
+      "A": "Pemilihan rumah Maeda membuktikan bahwa kemerdekaan Indonesia merupakan pemberian resmi Angkatan Laut Jepang yang berada di luar kendali tokoh nasional.",
+      "B": "Rumah Maeda dimanfaatkan sebagai ruang aman taktis karena memiliki imunitas relatif dari penggerebekan polisi militer Angkatan Darat Jepang (Kempeitai), tanpa mengubah substansi kedaulatan teks proklamasi.",
+      "C": "Perumusan di kediaman perwira Jepang otomatis membatalkan legitimasi hukum proklamasi menurut hukum internasional karena melanggar prinsip penentuan nasib sendiri.",
+      "D": "Tokoh nasional memilih rumah Maeda semata-mata untuk mengamankan logistik persenjataan Sekutu sebelum pembacaan proklamasi dilakukan.",
+      "E": "Keberadaan Maeda di lokasi menunjukkan bahwa pemerintah pendudukan Jepang secara kolektif menyetujui penghapusan seluruh struktur pemerintahan militer di Jawa."
     },
-    "answer": "C",
-    "explanation": "Laksamana Tadashi Maeda. Perumusan teks proklamasi dilakukan di kediaman Laksamana Tadashi Maeda, Jl. Imam Bonjol No. 1 Jakarta."
+    "answer": "B",
+    "explanation": "Fakta historisnya, naskah proklamasi dirumuskan di rumah Laksamana Tadashi Maeda. Dalam analisis HOTS, penggunaan ruang tersebut perlu dibedakan antara instrumen taktis (perlindungan relatif dari intervensi Kempeitai akibat friksi internal Angkatan Laut dan Angkatan Darat Jepang) dan sumber legitimasi politik (kehendak kemerdekaan bangsa Indonesia). Opsi A, C, D, dan E mencampuradukkan lokasi taktis dengan klaim kausalitas atau hukum yang berlebihan."
   },
   {
     "id": "PD-TWK-085",
     "category": "TWK",
     "topic": "Sejarah Perjuangan & Bahasa Indonesia",
     "needsReview": false,
-    "question": "Sayuti Melik",
+    "question": "Dalam penyalinan naskah proklamasi, Sayuti Melik tidak sekadar mengetik ulang draf tulisan tangan Soekarno, melainkan juga melakukan penyesuaian redaksional—termasuk mengubah frasa \"wakil-wakil bangsa Indonesia\" menjadi \"Atas nama bangsa Indonesia\". Jika perubahan tersebut dianalisis dari sisi filsafat politik dan ketatanegaraan, makna strategis yang paling tepat adalah...",
     "options": {
-      "A": "Tokoh yang mengetik naskah Proklamasi Kemerdekaan Indonesia setelah mengalami beberapa perubahan redaksi adalah...",
-      "B": "B.M. Diah",
-      "C": "Sayuti Melik",
-      "D": "Sukarni",
-      "E": "Latief Hendraningrat"
+      "A": "Mengalihkan kedaulatan proklamasi dari kehendak kolektif rakyat menjadi mandat eksklusif golongan pemuda yang mengawal perumusan naskah.",
+      "B": "Menggeser dasar legitimasi deklarasi dari representasi delegatif sejumlah tokoh menuju klaim kedaulatan nasional yang utuh dan tidak terfragmentasi.",
+      "C": "Menghapus peran Soekarno dan Hatta sebagai perumus utama agar tanggung jawab hukum atas proklamasi beralih sepenuhnya kepada juru ketik",
+      "D": "Menyesuaikan ejaan agar naskah memenuhi standar administrasi kolonial Hindia Belanda sebelum disiarkan ke luar negeri.",
+      "E": "Membatasi keberlakuan proklamasi hanya pada wilayah Jawa yang memiliki infrastruktur mesin tik pada Agustus 1945."
     },
     "answer": "B",
-    "explanation": "Sayuti Melik. Sayuti Melik mengetik naskah proklamasi dengan penyesuaian ejaan dan kata 'wakil-wakil bangsa Indonesia'."
+    "explanation": "Fakta historisnya, Sayuti Melik mengetik naskah proklamasi hasil perubahan draf. Pada level HOTS, frasa \"Atas nama bangsa Indonesia\" mempertegas bahwa deklarasi tidak bertumpu pada mandat terbatas perwakilan tertentu, melainkan pada kesatuan kedaulatan bangsa. Opsi A dan C memelintir makna perwakilan/tanggung jawab, sedangkan D dan E keliru secara historis maupun yuridis."
   },
   {
     "id": "PD-TWK-086",
