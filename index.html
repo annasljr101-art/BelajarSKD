@@ -219,16 +219,15 @@
 
     <section id="homeView" class="card">
       <p class="muted">
-        Latihan CAT SKD berbasis kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP), ringkasan wacana
-        dalam laci buka-tutup, dan generator otomatis TIU Numerik. Pengacakan murni aktif di tiap sesi.
+        Latihan CAT SKD berbasis kisi-kisi KepmenPANRB Nomor 674 Tahun 2026 (TWK, TIU, TKP). Paket soal
+        otomatis dimuat dari folder <code>data/*.json</code> di GitHub tanpa perlu mengubah kode beranda.
       </p>
 
       <div class="grid-setup">
         <div>
-          <label for="packageSelect">Paket Soal (CMS &amp; Bawaan)</label>
+          <label for="packageSelect">Paket Soal (Folder data/)</label>
           <select id="packageSelect">
-            <option value="__ALL__">Semua Paket (Bawaan + CMS)</option>
-            <option value="__BASE__">Bank Bawaan Saja</option>
+            <option value="__ALL__">Semua Paket di data/</option>
           </select>
         </div>
 
@@ -270,7 +269,7 @@
         <div>
           <label for="genTiuCount">Tambahan TIU Numerik Otomatis</label>
           <select id="genTiuCount">
-            <option value="0">0 (Statis saja)</option>
+            <option value="0">0 (File data/ saja)</option>
             <option value="5" selected>+5 soal</option>
             <option value="10">+10 soal</option>
             <option value="15">+15 soal</option>
@@ -374,293 +373,13 @@
     const REPO_NAME = "BelajarSKD";
     const REPO_BRANCH = "main";
 
-    const PASSAGE_SUMMARY_IKLIM = [
-      "Ringkasan konteks wacana (parafrasa latihan):",
-      "- Proyeksi kenaikan suhu dan permukaan laut membahas risiko banjir pesisir di kawasan Asia, termasuk Indonesia.",
-      "- Enam negara Asia dengan populasi pesisir besar disorot sebagai kelompok rentan utama.",
-      "- Di Jakarta, tanggul laut pesisir utara diposisikan sebagai langkah jangka pendek, sementara penurunan muka tanah dipicu pengambilan air tanah berlebih.",
-      "- Upaya jangka panjang yang ditekankan adalah penurunan emisi gas rumah kaca secara global."
-    ].join("\n");
-
-    const BASE_QUESTIONS = [
-      {
-        id: "TO1-TWK-01", category: "TWK", topic: "Nasionalisme", needsReview: true,
-        question: "Gangguan keamanan bersenjata yang berupaya memisahkan wilayah dari NKRI bertentangan terutama dengan Pancasila sila ke-...",
-        options: { A: "1", B: "2", C: "3", D: "4", E: "5" },
-        answer: "C",
-        explanation: "Keutuhan wilayah dan persatuan bangsa berada pada koridor Sila Ketiga."
-      },
-      {
-        id: "TO1-TWK-02", category: "TWK", topic: "Sejarah Kebangsaan", needsReview: true,
-        question: "Munculnya sekolah swasta/partikelir pada masa pergerakan nasional banyak dipicu oleh...",
-        options: {
-          A: "Keterbatasan akses belajar formal",
-          B: "Minimnya kuota sekolah kolonial",
-          C: "Kurangnya kesadaran masyarakat",
-          D: "Dominasi sistem pendidikan kolonial",
-          E: "Orientasi kurikulum luar negeri"
-        },
-        answer: "D",
-        explanation: "Lembaga pendidikan mandiri tumbuh sebagai alternatif terhadap struktur pendidikan kolonial."
-      },
-      {
-        id: "TO1-TWK-06", category: "TWK", topic: "Empat Konsensus", needsReview: false,
-        question: "Ciri sistem demokrasi konstitusional mencakup hal berikut, kecuali...",
-        options: {
-          A: "Pemerintahan tunduk pada konstitusi",
-          B: "Partisipasi publik dalam kebijakan",
-          C: "Peradilan yang independen",
-          D: "Pemaksaan kehendak mayoritas atas hak dasar",
-          E: "Pemilu yang jujur dan adil"
-        },
-        answer: "D",
-        explanation: "Demokrasi mengatur penyaluran aspirasi secara tertib, bukan pemaksaan pendapat."
-      },
-      {
-        id: "TO1-TWK-07", category: "TWK", topic: "Nasionalisme", needsReview: true,
-        question: "Penyatuan kelompok sosial-budaya beragam dalam bingkai NKRI di bawah semboyan Bhinneka Tunggal Ika disebut...",
-        options: { A: "Integrasi nasional", B: "Pandangan hidup", C: "Geopolitik", D: "Nasionalisme etnik", E: "Federasi" },
-        answer: "A",
-        explanation: "Integrasi nasional merujuk pada kohesi sosial dan politik lintas keberagaman."
-      },
-      {
-        id: "TO1-TWK-19", category: "TWK", topic: "Empat Konsensus", needsReview: false,
-        question: "Bantuan sosial bersasaran bagi kelompok rentan saat krisis ekonomi paling selaras dengan sila...",
-        options: {
-          A: "Ketuhanan Yang Maha Esa",
-          B: "Kemanusiaan yang adil dan beradab",
-          C: "Persatuan Indonesia",
-          D: "Kerakyatan dalam permusyawaratan",
-          E: "Keadilan sosial bagi seluruh rakyat Indonesia"
-        },
-        answer: "E",
-        explanation: "Perlindungan dan pemerataan kesejahteraan mencerminkan Sila Kelima."
-      },
-      {
-        id: "TO1-TWK-21", category: "TWK", topic: "Nasionalisme", needsReview: true,
-        question: "Inisiatif warga saling membantu kebutuhan pokok saat darurat menggambarkan penguatan...",
-        options: { A: "Sila 1", B: "Sila 2", C: "Sila 3", D: "Sila 4", E: "Sila 5" },
-        answer: "C",
-        explanation: "Solidaritas lintas warga memperkokoh persatuan sosial."
-      },
-      {
-        id: "TO1-TWK-23", category: "TWK", topic: "Empat Konsensus", needsReview: false,
-        question: "Distribusi program kesehatan gratis dengan prioritas tenaga garda depan dan lansia mencerminkan...",
-        options: {
-          A: "Keadilan proporsional (Sila 5)",
-          B: "Kewajiban ritual (Sila 1)",
-          C: "Prosedur parlemen (Sila 4)",
-          D: "Seremoni persatuan (Sila 3)",
-          E: "Pengecualian hukum (Sila 2)"
-        },
-        answer: "A",
-        explanation: "Prioritas berbasis kerentanan dan kebutuhan esensial merepresentasikan keadilan proporsional."
-      },
-      {
-        id: "TO1-TWK-24", category: "TWK", topic: "Integritas", needsReview: false,
-        question: "Menghadapi disinformasi kesehatan di ruang publik, sikap warga negara yang proporsional adalah...",
-        options: {
-          A: "Menolak seluruh rujukan ilmiah",
-          B: "Mengandalkan satu sumber tanpa verifikasi",
-          C: "Memadukan verifikasi berbasis bukti dengan etika dan nilai spiritual",
-          D: "Menjauhi kelompok terdampak",
-          E: "Menyebarkan ulang rumor untuk menguji reaksi"
-        },
-        answer: "C",
-        explanation: "Ketepatan informasi dan empati kemanusiaan menjaga kualitas ruang publik."
-      },
-      {
-        id: "TO1-TWK-25", category: "TWK", topic: "Pemahaman Bacaan", needsReview: true, passage: PASSAGE_SUMMARY_IKLIM,
-        question: "Dalam wacana proyeksi iklim, pemicu utama eskalasi risiko bencana jangka panjang dikaitkan dengan...",
-        options: { A: "Peningkatan suhu global", B: "Perubahan kalender", C: "Pemasangan tanggul", D: "Pemekaran wilayah", E: "Pengurangan arsip" },
-        answer: "A",
-        explanation: "Kenaikan suhu bumi mendorong dampak lanjutan seperti pencairan es dan kenaikan muka laut."
-      },
-      {
-        id: "TO1-TWK-26", category: "TWK", topic: "Pemahaman Bacaan", needsReview: true, passage: PASSAGE_SUMMARY_IKLIM,
-        question: "Berdasarkan ringkasan wacana, berapa jumlah negara Asia yang disorot sebagai kelompok rentan utama?",
-        options: { A: "4", B: "5", C: "6", D: "7", E: "8" },
-        answer: "C",
-        explanation: "Ringkasan wacana mencatat enam negara Asia dengan paparan pesisir yang signifikan."
-      },
-      {
-        id: "TO1-TWK-27", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
-        question: "Langkah mitigasi fisik jangka pendek di pesisir utara Jakarta yang disebut dalam ringkasan adalah...",
-        options: { A: "Relokasi total", B: "Pembangunan tanggul laut", C: "Penghapusan pajak", D: "Penutupan pelabuhan", E: "Penghentian sensus" },
-        answer: "B",
-        explanation: "Infrastruktur tanggul dipakai sebagai penahan jangka pendek sambil membenahi akar masalah."
-      },
-      {
-        id: "TO1-TWK-28", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
-        question: "Faktor lokal yang mempercepat penurunan muka tanah di wilayah perkotaan padat adalah...",
-        options: { A: "Curah hujan rendah", B: "Pengambilan air tanah berlebih", C: "Angin muson", D: "Pasang surut harian", E: "Penghijauan kota" },
-        answer: "B",
-        explanation: "Eksploitasi akuifer air tanah mempercepat konsolidasi/penurunan lapisan tanah."
-      },
-      {
-        id: "TO1-TWK-29", category: "TWK", topic: "Pemahaman Bacaan", needsReview: false, passage: PASSAGE_SUMMARY_IKLIM,
-        question: "Strategi paling menyeluruh untuk menekan dampak permanen perubahan iklim adalah...",
-        options: { A: "Menambah emisi", B: "Mengabaikan target", C: "Menurunkan emisi karbon global", D: "Memindahkan arsip", E: "Membatasi riset" },
-        answer: "C",
-        explanation: "Pengurangan emisi di sumbernya menjadi kunci pengendalian jangka panjang."
-      },
-
-      {
-        id: "BASE-TIU-01", category: "TIU", topic: "Verbal — Silogisme", needsReview: false,
-        question: "Semua peserta lulus administrasi mengikuti tes CAT. Sebagian peserta tes CAT membawa kartu identitas cadangan. Simpulan yang tepat adalah...",
-        options: {
-          A: "Semua peserta lulus administrasi membawa kartu cadangan",
-          B: "Tidak ada peserta tes CAT yang membawa kartu cadangan",
-          C: "Hubungan pasti antara seluruh peserta lulus administrasi dan kartu cadangan tidak dapat dipastikan",
-          D: "Seluruh pembawa kartu cadangan pasti lulus administrasi",
-          E: "Tidak ada peserta yang mengikuti tes CAT"
-        },
-        answer: "C",
-        explanation: "Premis kedua hanya menyatakan sebagian, sehingga tidak bisa ditarik kepastian untuk seluruh himpunan."
-      },
-      {
-        id: "BASE-TIU-02", category: "TIU", topic: "Verbal — Induktif", needsReview: false,
-        question: "Setelah sistem antrean digital diterapkan di beberapa unit layanan, rata-rata waktu tunggu turun. Kesimpulan paling terukur adalah...",
-        options: {
-          A: "Semua unit di seluruh negara pasti nol antrean",
-          B: "Penerapan sistem digital berkaitan dengan penurunan waktu tunggu pada unit tersebut",
-          C: "Jumlah petugas otomatis berlipat ganda",
-          D: "Layanan tatap muka dihapuskan",
-          E: "Waktu tunggu akan terus negatif"
-        },
-        answer: "B",
-        explanation: "Generalisasi harus tetap berada dalam batas cakupan observasi."
-      },
-      {
-        id: "BASE-TIU-03", category: "TIU", topic: "Verbal — Analitis", needsReview: false,
-        question: "Lima berkas (A, B, C, D, E) disusun berderet. D di posisi 1, E di posisi 5, A tepat sebelum B, dan C tidak di ujung. Siapa di posisi 3?",
-        options: { A: "A", B: "B", C: "C", D: "D", E: "E" },
-        answer: "A",
-        explanation: "Susunannya D - C - A - B - E, sehingga posisi ke-3 adalah A."
-      },
-      {
-        id: "BASE-TIU-04", category: "TIU", topic: "Numerik — Berhitung", needsReview: false,
-        question: "Nilai dari (3/4 × 240) + (25% × 160) − 45 adalah...",
-        options: { A: "165", B: "170", C: "175", D: "180", E: "185" },
-        answer: "C",
-        explanation: "180 + 40 − 45 = 175."
-      },
-      {
-        id: "BASE-TIU-05", category: "TIU", topic: "Numerik — Deret", needsReview: false,
-        question: "Suku berikutnya dari deret 3, 6, 12, 21, 33, ... adalah...",
-        options: { A: "45", B: "46", C: "48", D: "50", E: "52" },
-        answer: "C",
-        explanation: "Selisih bertambah 3 tiap langkah (+3, +6, +9, +12, +15) → 48."
-      },
-      {
-        id: "BASE-TIU-06", category: "TIU", topic: "Numerik — Kuantitatif", needsReview: false,
-        question: "Jika x = 15% dari 400 dan y = 2/5 dari 150, maka...",
-        options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
-        answer: "C",
-        explanation: "x = 60 dan y = 60."
-      },
-      {
-        id: "BASE-TIU-07", category: "TIU", topic: "Figural — Serial", needsReview: false,
-        question: "Arah panah berputar 90° searah jarum jam tiap kotak. Kotak ke-4 menghadap ke...",
-        svg: `<svg width="280" height="68" viewBox="0 0 280 68" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-          <path d="M30 46 V22 M30 22 L22 30 M30 22 L38 30" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <rect x="74" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-          <path d="M88 34 H112 M112 34 L104 26 M112 34 L104 42" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <rect x="144" y="8" width="52" height="52" rx="6" fill="#1e293b" stroke="#64748b"/>
-          <path d="M170 22 V46 M170 46 L162 38 M170 46 L178 38" stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <rect x="214" y="8" width="52" height="52" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-dasharray="4 4"/>
-          <text x="240" y="40" text-anchor="middle" fill="#94a3b8" font-size="20">?</text>
-        </svg>`,
-        options: { A: "Atas", B: "Kanan", C: "Bawah", D: "Kiri", E: "Serong kanan atas" },
-        answer: "D",
-        explanation: "Atas → Kanan → Bawah → Kiri."
-      },
-
-      {
-        id: "BASE-TKP-01", category: "TKP", topic: "Pelayanan Publik", needsReview: false,
-        question: "Saat loket padat, warga lansia kesulitan mengisi formulir daring. Sikap Anda...",
-        options: {
-          A: "Meminta ia membaca poster lalu kembali",
-          B: "Menyuruh pulang meminta bantuan keluarga",
-          C: "Membantu memandu langkah pengisian secara jelas dan tertib",
-          D: "Menolak karena bukan tugas teknis",
-          E: "Menunda hingga jam istirahat berakhir"
-        },
-        scores: { A: 2, B: 3, C: 5, D: 1, E: 4 },
-        explanation: "Aksesibilitas dan empati dalam pelayanan publik mendukung penyelesaian cepat."
-      },
-      {
-        id: "BASE-TKP-02", category: "TKP", topic: "Jejaring Kerja", needsReview: false,
-        question: "Data lintas unit terlambat masuk menjelang tenggat laporan. Langkah paling tepat...",
-        options: {
-          A: "Pasif menunggu balasan",
-          B: "Menghubungi PIC secara sopan dan menawarkan koordinasi singkat",
-          C: "Mengadukan ke pimpinan tanpa konfirmasi awal",
-          D: "Mengisi angka perkiraan sendiri",
-          E: "Mengabaikan tenggat"
-        },
-        scores: { A: 2, B: 5, C: 3, D: 1, E: 4 },
-        explanation: "Koordinasi langsung yang etis mempercepat sinkronisasi data."
-      },
-      {
-        id: "BASE-TKP-03", category: "TKP", topic: "Sosial Budaya", needsReview: false,
-        question: "Ditugaskan di daerah dengan dialek dan kebiasaan berbeda, Anda sebaiknya...",
-        options: {
-          A: "Mempertahankan pola lama tanpa kompromi",
-          B: "Mempelajari norma lokal sambil menjaga standar kerja",
-          C: "Membatasi diri hanya pada rekan sedaerah",
-          D: "Mengkritik adat setempat",
-          E: "Menghindari interaksi sosial"
-        },
-        scores: { A: 2, B: 5, C: 3, D: 1, E: 4 },
-        explanation: "Adaptasi kultural memperkuat kerja sama di lingkungan heterogen."
-      },
-      {
-        id: "BASE-TKP-04", category: "TKP", topic: "Adaptasi TIK", needsReview: false,
-        question: "Instansi mengganti buku register ke aplikasi arsip baru. Respon Anda...",
-        options: {
-          A: "Tetap memakai buku manual",
-          B: "Memprotes perubahan secara terbuka",
-          C: "Mempelajari alur aplikasi dan menerapkannya bertahap",
-          D: "Menyerahkan seluruh input ke rekan lain",
-          E: "Memakai aplikasi hanya saat inspeksi"
-        },
-        scores: { A: 2, B: 1, C: 5, D: 3, E: 4 },
-        explanation: "Adopsi teknologi bertahap menjaga kesinambungan layanan."
-      },
-      {
-        id: "BASE-TKP-05", category: "TKP", topic: "Profesionalisme", needsReview: false,
-        question: "Anda menyadari kekeliruan kecil pada rekap yang sudah diserahkan. Tindakan Anda...",
-        options: {
-          A: "Membiarkan karena selisih kecil",
-          B: "Melapor jujur disertai revisi terverifikasi",
-          C: "Mengubah diam-diam tanpa catatan",
-          D: "Menyalahkan template tim",
-          E: "Menunggu hasil audit"
-        },
-        scores: { A: 1, B: 5, C: 3, D: 2, E: 4 },
-        explanation: "Akuntabilitas menuntut koreksi terbuka dan terdokumentasi."
-      },
-      {
-        id: "BASE-TKP-06", category: "TKP", topic: "Anti Radikalisme", needsReview: false,
-        question: "Di grup kerja muncul ajakan menyebarkan konten provokatif bermuatan kebencian. Sikap Anda...",
-        options: {
-          A: "Ikut meneruskan agar tidak canggung",
-          B: "Membalas dengan serangan serupa",
-          C: "Menolak menyebarkan, mengingatkan etika secara tenang, dan melapor jika berlanjut",
-          D: "Keluar tanpa keterangan dan memblokir semua anggota",
-          E: "Menyimpan untuk disebar ke grup lain"
-        },
-        scores: { A: 1, B: 2, C: 5, D: 4, E: 3 },
-        explanation: "Menjaga ketertiban ruang komunikasi dan menolak provokasi."
-      }
-    ];
+    const BASE_QUESTIONS = [];
 
     let CMS_PACKAGES = []; // [{ slug, title, file_json, questions }]
     let CMS_QUESTIONS = [];
 
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
+    const STORAGE_PACK_CACHE_KEY = "belajar_skd_pack_cache_v1";
     const letters = ["A", "B", "C", "D", "E"];
     const $ = (id) => document.getElementById(id);
 
@@ -755,7 +474,7 @@
       return out;
     }
 
-    function normalizeQuestionList(raw, sourceSlug = "cms") {
+    function normalizeQuestionList(raw, sourceSlug = "data") {
       const list = Array.isArray(raw?.soal)
         ? raw.soal
         : Array.isArray(raw?.questions)
@@ -784,10 +503,6 @@
 
     function getUniqueBank(packageId = $("packageSelect")?.value || "__ALL__") {
       const map = new Map();
-      if (packageId === "__BASE__") {
-        for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
-        return Array.from(map.values());
-      }
       if (packageId === "__ALL__") {
         for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
         for (const q of CMS_QUESTIONS) if (q && q.id) map.set(q.id, q);
@@ -801,10 +516,7 @@
     function renderPackageSelect() {
       const sel = $("packageSelect");
       const current = sel.value;
-      sel.innerHTML = `
-        <option value="__ALL__">Semua Paket (Bawaan + CMS)</option>
-        <option value="__BASE__">Bank Bawaan Saja</option>
-      `;
+      sel.innerHTML = `<option value="__ALL__">Semua Paket di data/</option>`;
       for (const pkg of CMS_PACKAGES) {
         const opt = document.createElement("option");
         opt.value = pkg.slug;
@@ -816,6 +528,15 @@
       }
     }
 
+    function rebuildMergedQuestions() {
+      const mergedMap = new Map();
+      for (const q of BASE_QUESTIONS) if (q?.id) mergedMap.set(q.id, q);
+      for (const pkg of CMS_PACKAGES) {
+        for (const q of pkg.questions || []) if (q?.id) mergedMap.set(q.id, q);
+      }
+      CMS_QUESTIONS = Array.from(mergedMap.values());
+    }
+
     async function fetchLegacySoalJson() {
       try {
         const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
@@ -824,6 +545,22 @@
         return normalizeQuestionList(data, "legacy-soal");
       } catch (_) {
         return [];
+      }
+    }
+
+    function applyCachedPackages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PACK_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) return false;
+        CMS_PACKAGES = parsed;
+        rebuildMergedQuestions();
+        renderPackageSelect();
+        renderBankInfo();
+        return true;
+      } catch (_) {
+        return false;
       }
     }
 
@@ -841,7 +578,6 @@
             item &&
             item.type === "file" &&
             item.name.endsWith(".json") &&
-            item.name !== "soal.json" &&
             item.name !== "manifest.json"
         );
 
@@ -849,12 +585,13 @@
           entryFiles.map(async (file) => {
             const slug = file.name.replace(/\.json$/i, "");
             try {
-              const metaRes = await fetch(`${file.download_url}?v=${Date.now()}`, { cache: "no-store" });
+              const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/data/${encodeURIComponent(file.name)}`;
+              const metaRes = await fetch(`${rawUrl}?v=${Date.now()}`, { cache: "no-store" });
               if (!metaRes.ok) return null;
               const meta = await metaRes.json();
 
               let questions = [];
-              const fileJsonPath = meta?.file_json;
+              const fileJsonPath = meta && !Array.isArray(meta) ? meta.file_json : "";
               if (typeof fileJsonPath === "string" && fileJsonPath.trim()) {
                 const assetUrl = resolveAssetUrl(fileJsonPath.trim());
                 const qRes = await fetch(`${assetUrl}?v=${Date.now()}`, { cache: "no-store" });
@@ -870,7 +607,7 @@
 
               return {
                 slug,
-                title: meta?.title || slug,
+                title: (meta && !Array.isArray(meta) && meta.title) || file.name,
                 file_json: fileJsonPath || "",
                 questions
               };
@@ -881,18 +618,17 @@
         );
 
         CMS_PACKAGES = loadedPackages.filter(Boolean);
-
-        const legacyQuestions = await fetchLegacySoalJson();
-        const mergedMap = new Map();
-        for (const q of legacyQuestions) mergedMap.set(q.id, q);
-        for (const pkg of CMS_PACKAGES) {
-          for (const q of pkg.questions) mergedMap.set(q.id, q);
+        if (CMS_PACKAGES.length) {
+          try {
+            localStorage.setItem(STORAGE_PACK_CACHE_KEY, JSON.stringify(CMS_PACKAGES));
+          } catch (_) {}
         }
-        CMS_QUESTIONS = Array.from(mergedMap.values());
 
+        rebuildMergedQuestions();
         renderPackageSelect();
         renderBankInfo();
       } catch (_) {
+        if (applyCachedPackages()) return;
         const legacyQuestions = await fetchLegacySoalJson();
         CMS_QUESTIONS = legacyQuestions;
         if (legacyQuestions.length) {
@@ -920,7 +656,7 @@
       const twk = bank.filter((q) => q.category === "TWK").length;
       const tiu = bank.filter((q) => q.category === "TIU").length;
       const tkp = bank.filter((q) => q.category === "TKP").length;
-      const pkgNote = CMS_PACKAGES.length ? ` · ${CMS_PACKAGES.length} paket CMS` : "";
+      const pkgNote = CMS_PACKAGES.length ? ` · ${CMS_PACKAGES.length} file data/` : " · upload *.json ke data/";
       $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)${pkgNote}`;
     }
 
@@ -985,6 +721,11 @@
       let pool = getUniqueBank(packageId);
       if ((category === "ALL" || category === "TIU") && genCount > 0) {
         pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+      }
+
+      if (!pool.length) {
+        alert("Belum ada soal yang terbaca. Upload file *.json valid ke folder data/ terlebih dahulu.");
+        return;
       }
 
       let sessionPool = [];
@@ -1087,7 +828,7 @@
       const exp = $("practiceExplanation");
       if (isChecked) {
         exp.classList.remove("hidden");
-        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation}`;
+        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation || ""}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation || ""}`;
       } else exp.classList.add("hidden");
     }
 
@@ -1161,7 +902,7 @@
         <div class="explanation-box">
           <strong>${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
           <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
-          <span>${q.explanation}</span>
+          <span>${q.explanation || ""}</span>
         </div>
       `).join("");
 
