@@ -1,0 +1,242 @@
+[
+  {
+    "id": "TO1-TWK-01",
+    "category": "TWK",
+    "topic": "Nasionalisme",
+    "needsReview": true,
+    "question": "Kelompok Kriminal Bersenjata (KKB) pimpinan Sabinus Waker terlibat kontak senjata dengan tim gabungan TNI-Polri di Kampung Jalae, Distrik Sugapa, Kabupaten Intan Jaya, Papua. Aksi separatisme yang dilakukan dalam kasus tersebut bertentangan dengan Pancasila utamanya sila ke-...",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "answer": "C",
+    "explanation": "Aksi separatisme mengancam kedaulatan dan persatuan bangsa, sehingga bertentangan dengan Sila ke-3 (Persatuan Indonesia)."
+  },
+  {
+    "id": "TO1-TWK-02",
+    "category": "TWK",
+    "topic": "Sejarah Kebangsaan",
+    "needsReview": true,
+    "question": "Gencarnya pergerakan nasional di bidang pendidikan menjelang kemerdekaan Indonesia di berbagai daerah yang melahirkan sekolah-sekolah partikelir didasarkan pada...",
+    "options": {
+      "A": "Terbatasnya kaum pribumi yang mendapat kesempatan belajar di sekolah formal",
+      "B": "Sedikitnya sekolah kolonial yang dapat menerima kaum pribumi sebagai siswanya",
+      "C": "Belum banyaknya kaum pribumi yang menyadari pentingnya pendidikan bagi masa depan",
+      "D": "Pendidikan masih didominasi sistem kolonial",
+      "E": "Corak pendidikan nasional yang kebarat-baratan dan terbatas"
+    },
+    "answer": "E",
+    "explanation": "Pada pembahasan paket, pendidikan pada masa pergerakan masih didominasi kolonial sehingga terbatas dan bersifat kebarat-baratan; periksa ulang kesesuaian opsi E dengan redaksi asli PDF."
+  },
+  {
+    "id": "TO1-TWK-06",
+    "category": "TWK",
+    "topic": "Empat Konsensus",
+    "needsReview": false,
+    "question": "Prinsip-prinsip demokrasi yang dikembangkan di Indonesia adalah sebagai berikut, kecuali ...",
+    "options": {
+      "A": "Pemerintahan berdasarkan konstitusi",
+      "B": "Keterlibatan warga negara dalam pembuatan public policy",
+      "C": "Peradilan yang bebas dan tidak memihak",
+      "D": "Kebebasan untuk berserikat dan memaksakan pendapat",
+      "E": "Pemilihan umum yang bebas, jujur, dan adil"
+    },
+    "answer": "D",
+    "explanation": "Demokrasi menjamin kebebasan berpendapat secara tertib, bukan memaksakan pendapat."
+  },
+  {
+    "id": "TO1-TWK-07",
+    "category": "TWK",
+    "topic": "Nasionalisme",
+    "needsReview": true,
+    "question": "Suatu upaya untuk mempersatukan atau menggabungkan berbagai perbedaan pada kelompok budaya atau kelompok sosial di dalam satu wilayah sehingga membentuk kesatuan yang harmonis dalam NKRI dengan semboyan Bhinneka Tunggal Ika disebut ...",
+    "options": {
+      "A": "Integrasi nasional",
+      "B": "Pandangan hidup bangsa",
+      "C": "Geopolitik Indonesia",
+      "D": "Nasionalisme kebangsaan",
+      "E": "Nasionalisme sipil"
+    },
+    "answer": "A",
+    "explanation": "Integrasi nasional merupakan penyatuan berbagai perbedaan sosial-budaya dalam bingkai NKRI."
+  },
+  {
+    "id": "TO1-TWK-08",
+    "category": "TWK",
+    "topic": "Integritas ASN",
+    "needsReview": true,
+    "question": "Dalam melaksanakan tugas-tugasnya, seorang pegawai ASN harus selalu berbasis pada nilai dasar dan berperilaku sesuai kode etik berikut ini, kecuali ...",
+    "options": {
+      "A": "Menggunakan kekayaan dan barang milik negara secara bertanggung jawab, efektif, dan fleksibel",
+      "B": "Memberikan informasi secara benar dan akurat",
+      "C": "Melaksanakan tugas sesuai perintah atasan atau pejabat berwenang selama tidak bertentangan dengan peraturan perundang-undangan",
+      "D": "Melayani dengan sikap hormat, sopan, dan tanpa tekanan",
+      "E": "Menjaga nama baik dan integritas ASN kapan pun dan di mana pun"
+    },
+    "answer": "A",
+    "explanation": "Pengelolaan barang milik negara menekankan efisiensi dan tanggung jawab, bukan sekadar fleksibilitas."
+  },
+  {
+    "id": "TO1-TWK-10",
+    "category": "TWK",
+    "topic": "Pancasila",
+    "needsReview": true,
+    "question": "Pemimpin yang baik menurut Pancasila adalah pemimpin yang mampu mentransformasikan ...",
+    "options": {
+      "A": "Nilai agama dan nilai kemanusiaan",
+      "B": "Nilai budaya dan nilai kemanusiaan",
+      "C": "Nilai luhur Pancasila dan nilai keadilan",
+      "D": "Nilai luhur Pancasila dan rasa nasionalisme tinggi",
+      "E": "Nilai agama dan nilai luhur Pancasila"
+    },
+    "answer": "E",
+    "explanation": "Pemimpin beretika menurut pembahasan mentransformasikan nilai agama, nilai luhur Pancasila, dan budaya bangsa."
+  },
+  {
+    "id": "TO1-TWK-11",
+    "category": "TWK",
+    "topic": "Nilai & Norma",
+    "needsReview": true,
+    "question": "Segala sesuatu pandangan yang dianggap baik dan benar oleh masyarakat yang kemudian dipedomani sebagai contoh perilaku yang baik dan diharapkan oleh masyarakat merupakan arti dari ...",
+    "options": {
+      "A": "Etika moral",
+      "B": "Kesusilaan",
+      "C": "Norma sosial",
+      "D": "Nilai sosial",
+      "E": "Nilai moral"
+    },
+    "answer": "D",
+    "explanation": "Nilai sosial menjadi rujukan pandangan baik-benar yang dipedomani masyarakat."
+  },
+  {
+    "id": "TO1-TWK-13",
+    "category": "TWK",
+    "topic": "Bela Negara",
+    "needsReview": true,
+    "question": "Bela negara yang dilakukan dengan jalan pengabdian sesuai dengan profesinya masing-masing merupakan bentuk bela negara dari aspek ...",
+    "options": {
+      "A": "Normatif",
+      "B": "Informal",
+      "C": "Profesi",
+      "D": "Non-fisik",
+      "E": "Fungsional"
+    },
+    "answer": "D",
+    "explanation": "Pengabdian melalui pendidikan kewarganegaraan dan profesi termasuk bela negara non-fisik (pembahasan menyebut D; cek kesesuaian label opsi di PDF)."
+  },
+  {
+    "id": "TO1-TWK-17",
+    "category": "TWK",
+    "topic": "Wawasan Kebangsaan",
+    "needsReview": true,
+    "question": "Mengamanatkan kepada seluruh bangsa agar menempatkan persatuan dan kesatuan serta kepentingan dan keselamatan bangsa dan negara di atas kepentingan pribadi dan golongan merupakan makna ...",
+    "options": {
+      "A": "Wawasan Nusantara",
+      "B": "Wawasan Kebangsaan",
+      "C": "Paradigma Nusantara",
+      "D": "Pertahanan dan Keamanan Indonesia",
+      "E": "Bela Negara"
+    },
+    "answer": "B",
+    "explanation": "Rumusan tersebut merujuk pada makna Wawasan Kebangsaan."
+  },
+  {
+    "id": "TO1-TWK-18",
+    "category": "TWK",
+    "topic": "Ketahanan Nasional",
+    "needsReview": true,
+    "question": "Pengarah dalam menyatukan pola pikir, pola tindak, dan cara kerja intersektor, antarsektor, dan multidisipliner yang diterjemahkan dalam RJP merupakan salah satu ... ketahanan nasional.",
+    "options": {
+      "A": "prinsip",
+      "B": "fungsi",
+      "C": "asas",
+      "D": "ideologi",
+      "E": "cita-cita"
+    },
+    "answer": "B",
+    "explanation": "Penyatuan pola pikir dan cara kerja lintas sektor merupakan fungsi ketahanan nasional."
+  },
+  {
+    "id": "TO1-TWK-19",
+    "category": "TWK",
+    "topic": "Pancasila",
+    "needsReview": false,
+    "question": "Selama masa PPKM darurat akibat COVID-19, pemerintah menyalurkan bantuan sosial berupa uang tunai dan sembako untuk menjaga daya beli masyarakat terdampak. Tindakan ini merupakan implementasi Pancasila sila...",
+    "options": {
+      "A": "Ketuhanan Yang Maha Esa",
+      "B": "Kemanusiaan yang adil dan beradab",
+      "C": "Persatuan Indonesia",
+      "D": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+      "E": "Keadilan sosial bagi seluruh rakyat Indonesia"
+    },
+    "answer": "E",
+    "explanation": "Distribusi bantuan sosial untuk keadilan distributif dan pemerataan kesejahteraan selaras dengan Sila ke-5."
+  },
+  {
+    "id": "TO1-TWK-20",
+    "category": "TWK",
+    "topic": "Pancasila",
+    "needsReview": false,
+    "question": "Penolakan pemakaman jenazah tenaga kesehatan yang meninggal karena COVID-19 oleh warga bertentangan dengan nilai Pancasila, terutama sila...",
+    "options": {
+      "A": "Pertama",
+      "B": "Kedua",
+      "C": "Ketiga",
+      "D": "Keempat",
+      "E": "Kelima"
+    },
+    "answer": "B",
+    "explanation": "Sila ke-2 menuntut pengakuan harkat dan martabat manusia, termasuk penghormatan terhadap jenazah."
+  },
+  {
+    "id": "TO1-TWK-21",
+    "category": "TWK",
+    "topic": "Pancasila",
+    "needsReview": false,
+    "question": "Gerakan solidaritas 'Jaga Tetangga' secara sukarela saat pandemi merupakan cerminan pengamalan sila...",
+    "options": {
+      "A": "Ketuhanan Yang Maha Esa",
+      "B": "Kemanusiaan yang adil dan beradab",
+      "C": "Persatuan Indonesia",
+      "D": "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan",
+      "E": "Keadilan sosial bagi seluruh rakyat Indonesia"
+    },
+    "answer": "C",
+    "explanation": "Solidaritas dan gotong royong lintas warga memperkuat persatuan sosial (Sila ke-3)."
+  },
+  {
+    "id": "TO1-TWK-23",
+    "category": "TWK",
+    "topic": "Pancasila",
+    "needsReview": false,
+    "question": "Distribusi vaksin COVID-19 secara bertahap dengan memprioritaskan tenaga kesehatan, pelayan publik, dan lansia merupakan perwujudan dari...",
+    "options": {
+      "A": "Sila kedua, karena melindungi harkat martabat nakes dan lansia.",
+      "B": "Sila ketiga, karena vaksinasi adalah upaya mempersatukan bangsa melawan pandemi.",
+      "C": "Sila keempat, karena kebijakan ini diputuskan lewat musyawarah DPR dan Presiden.",
+      "D": "Sila kelima, karena mencerminkan prinsip keadilan proporsional demi kesejahteraan bersama.",
+      "E": "Sila pertama, karena vaksin adalah ikhtiar yang diwajibkan oleh ajaran agama."
+    },
+    "answer": "D",
+    "explanation": "Prioritas berbasis kerentanan dan kebutuhan esensial mencerminkan keadilan proporsional (Sila ke-5)."
+  },
+  {
+    "id": "TO1-TWK-24",
+    "category": "TWK",
+    "topic": "Integritas",
+    "needsReview": false,
+    "question": "Sikap yang tepat dalam menyikapi hoaks dan teori konspirasi kesehatan saat pandemi sesuai Sila Pertama dan Kedua adalah...",
+    "options": {
+      "A": "Menolak semua intervensi medis karena takdir Tuhan adalah mutlak.",
+      "B": "Menerima vaksin hanya jika diproduksi oleh organisasi keagamaan sendiri.",
+      "C": "Menyeimbangkan antara ikhtiar medis/ilmiah (prokes, vaksin) dengan doa (tawakal) kepada Tuhan YME.",
+      "D": "Hanya percaya pada tokoh agama dan mengabaikan himbauan ilmuwan atau pemerintah.",
+      "E": "Menjauhi orang yang sakit COVID-19 karena dianggap mendapat hukuman dari Tuhan."
+    },
+    "answer": "C",
+    "explanation": "Memadukan ikhtiar berbasis bukti ilmiah dengan nilai spiritual menjaga keseimbangan Sila 1 dan 2."
+  }
+]
