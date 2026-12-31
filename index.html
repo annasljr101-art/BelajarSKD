@@ -253,6 +253,28 @@
     .stat .label { color: var(--muted); font-size: 0.85rem; }
     .stat .value { font-size: 1.4rem; font-weight: 700; }
 
+    .figural-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+    .figural-option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.6rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .figural-option-btn.selected { border-color: var(--accent); background: #172554; }
+    .figural-option-btn.correct { border-color: var(--ok); background: #052e16; }
+    .figural-option-btn.wrong { border-color: var(--bad); background: #450a0a; }
+    .figural-option-btn svg { width: 100%; max-width: 112px; height: auto; display: block; }
     .svg-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -560,6 +582,78 @@
         }
       }
       return out;
+    }
+
+    function isFiguralQuestion(q) {
+      if (!q || typeof q !== "object") return false;
+      const topic = String(q.topic || "").toLowerCase();
+      const hint = String(q.generatorHint || q.generator_hint || "").toLowerCase();
+      return Boolean(q.autoGenerate || q.auto_generate || q.isFigural || q.is_figural || topic.includes("figural") || hint.includes("odd_one_out"));
+    }
+
+    function figuralTileSvg(kind, variant) {
+      const stroke = "#e2e8f0";
+      const accent = "#38bdf8";
+      const warn = "#f59e0b";
+      if (kind === "curved") {
+        if (variant === "odd") {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><polygon points="50,20 82,76 18,76" fill="none" stroke="${warn}" stroke-width="3"/><line x1="24" y1="54" x2="76" y2="54" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+        }
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="${accent}" stroke-width="3"/><path d="M24 50 Q50 18 76 50" fill="none" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+      }
+      if (kind === "overlap") {
+        if (variant === "odd") {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="20" width="46" height="46" fill="#1e3a8a" stroke="${stroke}" stroke-width="2.5"/><circle cx="62" cy="62" r="22" fill="#0f766e" stroke="${warn}" stroke-width="2.5"/></svg>`;
+        }
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><line x1="20" y1="24" x2="80" y2="76" stroke="${accent}" stroke-width="3.5"/><line x1="80" y1="24" x2="20" y2="76" stroke="${stroke}" stroke-width="3.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+      }
+      if (kind === "clock") {
+        const deg = variant === "odd" ? 135 : 90;
+        const rad = (deg - 90) * Math.PI / 180;
+        const x2 = (50 + 30 * Math.cos(rad)).toFixed(1);
+        const y2 = (50 + 30 * Math.sin(rad)).toFixed(1);
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="50" y1="50" x2="50" y2="18" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${variant === "odd" ? warn : stroke}" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="${stroke}"/></svg>`;
+      }
+      if (kind === "position") {
+        const cx = variant === "odd" ? 50 : 74;
+        const cy = variant === "odd" ? 50 : 26;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="12" y1="88" x2="88" y2="12" stroke="${stroke}" stroke-width="2" stroke-dasharray="4 3"/><line x1="25" y1="75" x2="${cx}" y2="${cy}" stroke="${accent}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="7" fill="${variant === "odd" ? warn : stroke}"/></svg>`;
+      }
+      const rot = variant === "odd" ? 90 : 0;
+      const flip = variant === "odd" ? " scale(-1,1) translate(-100,0)" : "";
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${rot} 50 50)${flip}"><polygon points="50,16 82,78 50,62 18,78" fill="none" stroke="${variant === "odd" ? warn : accent}" stroke-width="3"/><circle cx="50" cy="48" r="6" fill="${stroke}"/></g></svg>`;
+    }
+
+    function ensureFiguralGenerated(q) {
+      if (!isFiguralQuestion(q)) return q;
+      if (q._figuralGenerated && q.optionSvgs) return q;
+      const hint = String(q.generatorHint || q.generator_hint || "").toLowerCase();
+      const kind = hint.includes("curved") ? "curved"
+        : hint.includes("overlap") ? "overlap"
+        : hint.includes("clock") ? "clock"
+        : hint.includes("position") ? "position"
+        : "reflection";
+      const oddKey = letters[randInt(0, 4)];
+      const optionSvgs = {};
+      const nextOptions = {};
+      letters.forEach((k) => {
+        const isOdd = k === oddKey;
+        optionSvgs[k] = figuralTileSvg(kind, isOdd ? "odd" : "same");
+        nextOptions[k] = `Gambar ${k}`; 
+      });
+      const hintText = kind === "curved" ? "Hanya satu gambar yang seluruhnya bersisi lurus (tanpa lengkungan)."
+        : kind === "overlap" ? "Hanya satu gambar yang tidak saling berpotongan (terpisah/menimpa)."
+        : kind === "clock" ? "Jarum jam membentuk sudut berbeda dari empat gambar lainnya."
+        : kind === "position" ? "Posisi titik/ujung garis berada di tengah, berbeda dari yang lain."
+        : "Orientasi/pencerminan objek berbeda dari empat gambar lainnya.";
+      q.question = "[Figural Otomatis] Manakah gambar yang berbeda dari kelima pilihan di bawah ini?";
+      q.options = nextOptions;
+      q.optionSvgs = optionSvgs;
+      q.answer = oddKey;
+      q.explanation = `(Figural digenerate otomatis) Kunci: ${oddKey}. ${hintText}`;
+      q.isGenerated = true;
+      q._figuralGenerated = true;
+      return q;
     }
 
     function normalizeQuestionList(raw, sourceSlug = "data", sourceTitle = "") {
@@ -927,6 +1021,9 @@
       }
 
       const selected = sessionPool.map((q) => {
+        if (isFiguralQuestion(q)) {
+          return ensureFiguralGenerated({ ...q, options: { ...(q.options || {}) } });
+        }
         if (!doShuffleOptions || q.category === "TKP") return { ...q };
         const oldKeys = shufflePure(Object.keys(q.options));
         const nextOptions = {};
@@ -990,12 +1087,16 @@
 
       const selectedKey = state.answers[q.id];
       const isChecked = state.mode === "practice" && state.checkedPractice[q.id];
+      if (isFiguralQuestion(q)) ensureFiguralGenerated(q);
       const container = $("optionsContainer");
       container.innerHTML = "";
+      const isFigural = Boolean(isFiguralQuestion(q) && q.optionSvgs);
+      container.classList.toggle("figural-options-grid", isFigural);
+      container.classList.toggle("options", !isFigural);
 
       Object.entries(q.options).forEach(([key, text]) => {
         const btn = document.createElement("button");
-        btn.className = "option-btn";
+        btn.className = isFigural ? "figural-option-btn" : "option-btn";
         if (selectedKey === key) btn.classList.add("selected");
         if (isChecked) {
           if (q.category === "TKP") {
@@ -1003,12 +1104,20 @@
             btn.textContent = `${key}. ${text}  [Skor: ${pts}]`;
             if (pts === 5) btn.classList.add("correct");
           } else {
-            btn.textContent = `${key}. ${text}`;
+            if (isFigural) {
+              btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
+            } else {
+              btn.textContent = `${key}. ${text}`;
+            }
             if (key === q.answer) btn.classList.add("correct");
             else if (selectedKey === key) btn.classList.add("wrong");
           }
         } else {
-          btn.textContent = `${key}. ${text}`;
+          if (isFigural) {
+            btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
+          } else {
+            btn.textContent = `${key}. ${text}`;
+          }
         }
         btn.onclick = () => { state.answers[q.id] = key; renderQuestion(); renderNav(); };
         container.appendChild(btn);
@@ -1027,6 +1136,7 @@
       grid.innerHTML = "";
       let answeredCount = 0;
       state.sessionQuestions.forEach((q, idx) => {
+        if (isFiguralQuestion(q)) ensureFiguralGenerated(q);
         const btn = document.createElement("button");
         btn.className = "nav-num";
         btn.textContent = idx + 1;
