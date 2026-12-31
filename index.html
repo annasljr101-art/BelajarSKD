@@ -98,6 +98,7 @@
     }
     .badge.warn { color: var(--warn); border-color: var(--warn); }
     .badge.gen { color: #86efac; border-color: #22c55e; }
+    .badge.meta { color: var(--muted); border-color: var(--border); }
 
     .timer {
       font-variant-numeric: tabular-nums;
@@ -383,18 +384,16 @@
     <section id="examView" class="hidden">
       <div class="exam-layout">
         <div class="card">
-          <div class="flex-between" style="margin-bottom:0.35rem;">
+          <div class="flex-between" style="margin-bottom:0.65rem;">
             <div>
               <span id="qCategory" class="badge">TWK</span>
               <span id="qTopic" class="badge">Topik</span>
               <span id="qGen" class="badge gen hidden">Otomatis</span>
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
+              <span id="qIdBadge" class="badge meta">ID: <strong id="qId">-</strong></span>
+              <span id="qBankBadge" class="badge meta">Bank: <strong id="qBank">-</strong></span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
-          </div>
-
-          <div id="qMeta" class="muted" style="margin-bottom:0.65rem;font-size:0.9rem;">
-            ID Soal: <strong id="qId">-</strong> · Bank Soal: <strong id="qBank">-</strong>
           </div>
 
           <details id="qPassageDrawer" class="passage-drawer hidden">
@@ -886,7 +885,8 @@
           const bankLabel = q.bankSource || (q.isGenerated ? "Generator Otomatis" : "data/*.json");
           detailEl.innerHTML = `
             <strong>Kantong ${idx}. [${q.category} — ${q.topic}]</strong><br/>
-            <span class="muted">ID Soal: <strong>${q.id || "-"}</strong> · Bank Soal: <strong>${bankLabel}</strong></span><br/>
+            <span class="badge meta">ID: <strong>${q.id || "-"}</strong></span>
+            <span class="badge meta">Bank: <strong>${bankLabel}</strong></span><br/>
             ${q.question}<br/>
             <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
             <span>${q.explanation || ""}</span>
