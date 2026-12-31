@@ -1,0 +1,1127 @@
+[
+  {
+    "id": "PD-TIU-01",
+    "category": "TIU",
+    "topic": "Verbal — Sinonim",
+    "question": "Sinonim dari kata PARTISIPATIF dalam konteks musyawarah desa adalah ...",
+    "options": {
+      "A": "Pasif",
+      "B": "Otoriter",
+      "C": "Ikut serta secara aktif",
+      "D": "Terpusat",
+      "E": "Eksklusif"
+    },
+    "answer": "C",
+    "explanation": "Partisipatif berarti bersifat melibatkan keikutsertaan masyarakat secara aktif dalam pengambilan keputusan."
+  },
+  {
+    "id": "PD-TIU-02",
+    "category": "TIU",
+    "topic": "Verbal — Sinonim",
+    "question": "Sinonim dari kata AKUNTABEL adalah ...",
+    "options": {
+      "A": "Rahasia",
+      "B": "Dapat dipertanggungjawabkan",
+      "C": "Tidak terukur",
+      "D": "Sepihak",
+      "E": "Sementara"
+    },
+    "answer": "B",
+    "explanation": "Akuntabel bermakna dapat dipertanggungjawabkan sesuai ketentuan dan peraturan yang berlaku."
+  },
+  {
+    "id": "PD-TIU-03",
+    "category": "TIU",
+    "topic": "Verbal — Sinonim",
+    "question": "Sinonim dari kata SWADAYA adalah ...",
+    "options": {
+      "A": "Bantuan asing",
+      "B": "Kekuatan sendiri",
+      "C": "Pinjaman bank",
+      "D": "Subsidi pemerintah",
+      "E": "Hutang daerah"
+    },
+    "answer": "B",
+    "explanation": "Swadaya artinya kekuatan atau tenaga sendiri (kemandirian masyarakat tanpa bergantung penuh pada pihak luar)."
+  },
+  {
+    "id": "PD-TIU-04",
+    "category": "TIU",
+    "topic": "Verbal — Sinonim",
+    "question": "Sinonim dari kata VALIDASI adalah ...",
+    "options": {
+      "A": "Pembatalan",
+      "B": "Pengesahan kebenaran",
+      "C": "Penundaan",
+      "D": "Pengurangan",
+      "E": "Pengabaian"
+    },
+    "answer": "B",
+    "explanation": "Validasi adalah tindakan pembuktian atau pengesahan bahwa suatu data/dokumen telah sesuai dan benar."
+  },
+  {
+    "id": "PD-TIU-05",
+    "category": "TIU",
+    "topic": "Verbal — Sinonim",
+    "question": "Sinonim dari kata MITIGASI dalam perencanaan pembangunan desa adalah ...",
+    "options": {
+      "A": "Perluasan dampak",
+      "B": "Pengurangan risiko",
+      "C": "Pencarian dana",
+      "D": "Pembiaran bencana",
+      "E": "Penambahan anggaran"
+    },
+    "answer": "B",
+    "explanation": "Mitigasi berarti upaya mengurangi risiko atau dampak buruk, misalnya mitigasi bencana atau risiko sosial."
+  },
+  {
+    "id": "PD-TIU-06",
+    "category": "TIU",
+    "topic": "Verbal — Antonim",
+    "question": "Antonim dari kata TRANSPARAN adalah ...",
+    "options": {
+      "A": "Terbuka",
+      "B": "Jelas",
+      "C": "Tertutup",
+      "D": "Nyata",
+      "E": "Terang"
+    },
+    "answer": "C",
+    "explanation": "Transparan bermakna terbuka/jelas, sehingga lawan katanya (antonim) adalah tertutup atau rahasia."
+  },
+  {
+    "id": "PD-TIU-07",
+    "category": "TIU",
+    "topic": "Verbal — Antonim",
+    "question": "Antonim dari kata STAGNAN dalam perkembangan indeks desa membangun adalah ...",
+    "options": {
+      "A": "Mandek",
+      "B": "Tetap",
+      "C": "Dinamis",
+      "D": "Henti",
+      "E": "Beku"
+    },
+    "answer": "C",
+    "explanation": "Stagnan berarti terhenti atau tidak berkembang; lawan katanya adalah dinamis atau berkembang pesat."
+  },
+  {
+    "id": "PD-TIU-08",
+    "category": "TIU",
+    "topic": "Verbal — Antonim",
+    "question": "Antonim dari kata HETEROGEN dalam struktur masyarakat desa adalah ...",
+    "options": {
+      "A": "Beragam",
+      "B": "Majemuk",
+      "C": "Homogen",
+      "D": "Bervariasi",
+      "E": "Kompleks"
+    },
+    "answer": "C",
+    "explanation": "Heterogen berarti terdiri atas berbagai unsur yang berbeda; antonimnya adalah homogen (seragam/ sejenis)."
+  },
+  {
+    "id": "PD-TIU-09",
+    "category": "TIU",
+    "topic": "Verbal — Antonim",
+    "question": "Antonim dari kata DEFISIT dalam pengelolaan APBDes adalah ...",
+    "options": {
+      "A": "Kurang",
+      "B": "Rugi",
+      "C": "Surplus",
+      "D": "Utang",
+      "E": "Beban"
+    },
+    "answer": "C",
+    "explanation": "Defisit adalah kekurangan anggaran, sedangkan lawan katanya adalah surplus (kelebihan anggaran)."
+  },
+  {
+    "id": "PD-TIU-10",
+    "category": "TIU",
+    "topic": "Verbal — Antonim",
+    "question": "Antonim dari kata SENTRALISASI adalah ...",
+    "options": {
+      "A": "Pemusatan",
+      "B": "Penyatuan",
+      "C": "Desentralisasi",
+      "D": "Konsentrasi",
+      "E": "Dominasi"
+    },
+    "answer": "C",
+    "explanation": "Sentralisasi adalah pemusatan wewenang, sedangkan desentralisasi adalah pelimpahan wewenang ke tingkat bawah/lokal."
+  },
+  {
+    "id": "PD-TIU-11",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "MUSYAWARAH : MUFAKAT = ...",
+    "options": {
+      "A": "Kerja : Lelah",
+      "B": "Belajar : Pandai",
+      "C": "Tidur : Mimpi",
+      "D": "Makan : Lapar",
+      "E": "Jalan : Jauh"
+    },
+    "answer": "B",
+    "explanation": "Hubungan sebab-akibat/tujuan: Musyawarah dilakukan untuk mencapai mufakat; belajar dilakukan agar menjadi pandai."
+  },
+  {
+    "id": "PD-TIU-12",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "KEPALA DESA : DESA = CAMAT : ...",
+    "options": {
+      "A": "Kabupaten",
+      "B": "Provinsi",
+      "C": "Kecamatan",
+      "D": "Dusun",
+      "E": "Kelurahan"
+    },
+    "answer": "C",
+    "explanation": "Hubungan pemimpin dan wilayah administrasi: Kepala Desa memimpin desa; Camat memimpin kecamatan."
+  },
+  {
+    "id": "PD-TIU-13",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "RPJMDES : 8 TAHUN = RKPDES : ...",
+    "options": {
+      "A": "1 Tahun",
+      "B": "2 Tahun",
+      "C": "3 Tahun",
+      "D": "5 Tahun",
+      "E": "6 Tahun"
+    },
+    "answer": "A",
+    "explanation": "Hubungan dokumen perencanaan dan masa berlakunya: RPJMDes berlaku 8 tahun (UU No. 3/2024), sedangkan RKPDes berlaku 1 tahun."
+  },
+  {
+    "id": "PD-TIU-14",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "PENDAMPING DESA : PEMBERDAYAAN = DOKTER : ...",
+    "options": {
+      "A": "Rumah Sakit",
+      "B": "Obat",
+      "C": "Pengobatan",
+      "D": "Stetoskop",
+      "E": "Pasien"
+    },
+    "answer": "C",
+    "explanation": "Hubungan profesi dan fungsi utamanya: Pendamping desa bertugas melakukan pemberdayaan; dokter bertugas melakukan pengobatan."
+  },
+  {
+    "id": "PD-TIU-15",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "BUMDES : EKONOMI DESA = POSYANDU : ...",
+    "options": {
+      "A": "Infrastruktur Jalan",
+      "B": "Kesehatan Masyarakat",
+      "C": "Keamanan Lingkungan",
+      "D": "Pendidikan Tinggi",
+      "E": "Administrasi Kependudukan"
+    },
+    "answer": "B",
+    "explanation": "Hubungan lembaga desa dan bidang layanannya: BUMDes mengelola ekonomi desa; Posyandu melayani kesehatan masyarakat."
+  },
+  {
+    "id": "PD-TIU-16",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "BENIH : TANAMAN = GAGASAN : ...",
+    "options": {
+      "A": "Masalah",
+      "B": "Program Kerja",
+      "C": "Hambatan",
+      "D": "Konflik",
+      "E": "Kerugian"
+    },
+    "answer": "B",
+    "explanation": "Hubungan awal mula dan hasil perkembangan: Benih tumbuh menjadi tanaman; gagasan berkembang menjadi program kerja."
+  },
+  {
+    "id": "PD-TIU-17",
+    "category": "TIU",
+    "topic": "Verbal — Analogi",
+    "question": "DATA : ANALISIS = MASALAH : ...",
+    "options": {
+      "A": "Pembiaran",
+      "B": "Solusi",
+      "C": "Keluhan",
+      "D": "Alasan",
+      "E": "Kerumitan"
+    },
+    "answer": "B",
+    "explanation": "Hubungan objek dan tindak lanjutnya: Data memerlukan analisis; masalah memerlukan solusi."
+  },
+  {
+    "id": "PD-TIU-18",
+    "category": "TIU",
+    "topic": "Verbal — Pengelompokan Kata",
+    "question": "Pilihlah kata yang tidak termasuk dalam kelompoknya!",
+    "options": {
+      "A": "Musrenbangdes",
+      "B": "RKPDes",
+      "C": "APBDes",
+      "D": "RPJMDes",
+      "E": "KTP Elektronik"
+    },
+    "answer": "E",
+    "explanation": "A, B, C, dan D adalah instrumen/dokumen perencanaan dan penganggaran desa, sedangkan KTP Elektronik adalah dokumen identitas penduduk."
+  },
+  {
+    "id": "PD-TIU-19",
+    "category": "TIU",
+    "topic": "Verbal — Pengelompokan Kata",
+    "question": "Pilihlah kata yang tidak termasuk dalam kelompoknya!",
+    "options": {
+      "A": "BPD",
+      "B": "LPMD",
+      "C": "Karang Taruna",
+      "D": "PKK",
+      "E": "Mahkamah Agung"
+    },
+    "answer": "E",
+    "explanation": "BPD, LPMD, Karang Taruna, dan PKK adalah lembaga di tingkat desa, sedangkan Mahkamah Agung adalah lembaga yudikatif pusat."
+  },
+  {
+    "id": "PD-TIU-20",
+    "category": "TIU",
+    "topic": "Verbal — Pemahaman Bacaan",
+    "question": "Bacalah paragraf berikut: 'Pembangunan desa yang berkelanjutan menuntut keterlibatan aktif seluruh elemen masyarakat sejak tahap perencanaan, pelaksanaan, hingga pengawasan. Tanpa partisipasi warga, program pembangunan sering kali tidak tepat sasaran.' Ide pokok paragraf tersebut adalah ...",
+    "options": {
+      "A": "Pengawasan anggaran desa oleh pemerintah pusat",
+      "B": "Pentingnya partisipasi masyarakat dalam pembangunan desa berkelanjutan",
+      "C": "Penyebab kegagalan proyek infrastruktur kota",
+      "D": "Tugas utama kepala desa dalam menyusun laporan",
+      "E": "Cara menghitung dana desa secara mandiri"
+    },
+    "answer": "B",
+    "explanation": "Kalimat utama terletak di awal paragraf yang menekankan pentingnya partisipasi aktif masyarakat agar pembangunan desa berkelanjutan dan tepat sasaran."
+  },
+  {
+    "id": "PD-TIU-21",
+    "category": "TIU",
+    "topic": "Verbal — Makna Istilah",
+    "question": "Makna istilah PADAT KARYA TUNAI DESA (PKTD) adalah ...",
+    "options": {
+      "A": "Kegiatan pembangunan yang menggunakan alat berat sepenuhnya",
+      "B": "Kegiatan pemberdayaan masyarakat desa yang mengutamakan pemanfaatan sumber daya dan tenaga kerja lokal dengan upah dibayar langsung",
+      "C": "Program pinjaman modal tanpa bunga bagi pengusaha besar",
+      "D": "Pembangunan gedung perkantoran desa secara borongan",
+      "E": "Bantuan sembako gratis setiap bulan"
+    },
+    "answer": "B",
+    "explanation": "PKTD adalah kegiatan pemberdayaan masyarakat desa khususnya yang miskin dan marginal dengan memanfaatkan tenaga kerja lokal dan upah dibayarkan langsung (tunai/harian/mingguan)."
+  },
+  {
+    "id": "PD-TIU-22",
+    "category": "TIU",
+    "topic": "Verbal — Kata Baku",
+    "question": "Kata baku yang tepat sesuai kaidah EYD untuk melengkapi kalimat berikut adalah: 'Laporan pertanggungjawaban keuangan desa harus disusun secara ...'",
+    "options": {
+      "A": "sistimatis",
+      "B": "sistematis",
+      "C": "sistematic",
+      "D": "sistematikah",
+      "E": "mensistematis"
+    },
+    "answer": "B",
+    "explanation": "Bentuk baku dalam Kamus Besar Bahasa Indonesia (KBBI) adalah 'sistematis' (bukan sistimatis)."
+  },
+  {
+    "id": "PD-TIU-23",
+    "category": "TIU",
+    "topic": "Verbal — Kalimat Efektif",
+    "question": "Manakah penulisan kalimat efektif yang paling tepat dalam laporan pendampingan?",
+    "options": {
+      "A": "Para pendamping-pendamping desa sedang rapat di balai desa.",
+      "B": "Pendamping desa membantu menyusun dokumen RKPDes secara tepat waktu.",
+      "C": "Demi untuk kemajuan desa, warga saling bergotong royong.",
+      "D": "Kepada Bapak Kepala Desa waktu dan tempat kami persilakan.",
+      "E": "Rapat tersebut membahas tentang masalah pembangunan jembatan."
+    },
+    "answer": "B",
+    "explanation": "Kalimat B efektif, hemat kata, dan memiliki struktur S-P-O-K yang jelas. Pilihan A (jamak ganda), C (pleonasme demi untuk), D (preposisi tidak perlu), dan E (membahas tentang) tidak efektif."
+  },
+  {
+    "id": "PD-TIU-24",
+    "category": "TIU",
+    "topic": "Verbal — Ungkapan",
+    "question": "Arti ungkapan tangan kanan dalam kalimat 'Sekretaris desa menjadi tangan kanan kepala desa dalam urusan administrasi' adalah ...",
+    "options": {
+      "A": "Anggota tubuh sebelah kanan",
+      "B": "Orang kepercayaan atau pembantu utama",
+      "C": "Pesaing dalam jabatan",
+      "D": "Pengawas dari luar desa",
+      "E": "Penyandang dana kegiatan"
+    },
+    "answer": "B",
+    "explanation": "Ungkapan 'tangan kanan' bermakna orang kepercayaan atau pembantu utama."
+  },
+  {
+    "id": "PD-TIU-25",
+    "category": "TIU",
+    "topic": "Verbal — Silogisme",
+    "question": "Kesimpulan yang tepat dari pernyataan: 'Semua Pendamping Desa wajib memahami regulasi desa. Budi adalah seorang Pendamping Desa.' adalah ...",
+    "options": {
+      "A": "Budi tidak perlu membaca regulasi desa",
+      "B": "Sebagian pendamping desa adalah Budi",
+      "C": "Budi wajib memahami regulasi desa",
+      "D": "Hanya Budi yang memahami regulasi desa",
+      "E": "Regulasi desa dibuat oleh Budi"
+    },
+    "answer": "C",
+    "explanation": "Berdasarkan silogisme kategoris, karena Budi termasuk himpunan Pendamping Desa, maka Budi wajib memahami regulasi desa."
+  },
+  {
+    "id": "PD-TIU-26",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka berikutnya dari deret: 4, 8, 12, 16, 20, ...",
+    "options": {
+      "A": "22",
+      "B": "24",
+      "C": "26",
+      "D": "28",
+      "E": "30"
+    },
+    "answer": "B",
+    "explanation": "Pola deret ditambah 4 secara tetap (+4). Jadi 20 + 4 = 24."
+  },
+  {
+    "id": "PD-TIU-27",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka berikutnya dari deret: 100, 95, 85, 70, 50, ...",
+    "options": {
+      "A": "20",
+      "B": "25",
+      "C": "30",
+      "D": "35",
+      "E": "40"
+    },
+    "answer": "B",
+    "explanation": "Pola pengurangan bertingkat: -5, -10, -15, -20. Berikutnya -25, sehingga 50 - 25 = 25."
+  },
+  {
+    "id": "PD-TIU-28",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka berikutnya dari deret: 2, 6, 18, 54, ...",
+    "options": {
+      "A": "108",
+      "B": "124",
+      "C": "148",
+      "D": "162",
+      "E": "180"
+    },
+    "answer": "D",
+    "explanation": "Pola deret geometri dengan rasio dikali 3 (x3). Jadi 54 x 3 = 162."
+  },
+  {
+    "id": "PD-TIU-29",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka berikutnya dari deret: 3, 5, 8, 13, 21, ...",
+    "options": {
+      "A": "29",
+      "B": "32",
+      "C": "34",
+      "D": "35",
+      "E": "38"
+    },
+    "answer": "C",
+    "explanation": "Deret Fibonacci (jumlah dua angka sebelumnya): 3+5=8, 5+8=13, 8+13=21, maka 13+21 = 34."
+  },
+  {
+    "id": "PD-TIU-30",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka berikutnya dari deret: 1, 4, 9, 16, 25, 36, ...",
+    "options": {
+      "A": "42",
+      "B": "45",
+      "C": "48",
+      "D": "49",
+      "E": "64"
+    },
+    "answer": "D",
+    "explanation": "Deret bilangan kuadrat: 1², 2², 3², 4², 5², 6², berikutnya 7² = 49."
+  },
+  {
+    "id": "PD-TIU-31",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Sebuah desa menerima Dana Desa sebesar Rp1.000.000.000. Jika 20% dialokasikan untuk ketahanan pangan, berapakah nominal dana ketahanan pangan tersebut?",
+    "options": {
+      "A": "Rp150.000.000",
+      "B": "Rp200.000.000",
+      "C": "Rp250.000.000",
+      "D": "Rp300.000.000",
+      "E": "Rp400.000.000"
+    },
+    "answer": "B",
+    "explanation": "20% x Rp1.000.000.000 = 0,20 x 1.000.000.000 = Rp200.000.000."
+  },
+  {
+    "id": "PD-TIU-32",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Dalam kegiatan Padat Karya Tunai Desa (PKTD), 15 pekerja mampu menyelesaikan saluran irigasi dalam 12 hari. Jika pekerjaan harus selesai dalam 9 hari, berapa total pekerja yang dibutuhkan?",
+    "options": {
+      "A": "18 orang",
+      "B": "20 orang",
+      "C": "22 orang",
+      "D": "24 orang",
+      "E": "25 orang"
+    },
+    "answer": "B",
+    "explanation": "Perbandingan berbalik nilai: 15 x 12 = P x 9 -> 180 = 9P -> P = 180 / 9 = 20 orang."
+  },
+  {
+    "id": "PD-TIU-33",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Jumlah penduduk Desa Makmur adalah 2.400 jiwa. Sebanyak 45% bekerja sebagai petani, 30% pedagang, dan sisanya bekerja di sektor lain. Berapa jumlah penduduk yang bekerja di sektor lain?",
+    "options": {
+      "A": "480 jiwa",
+      "B": "540 jiwa",
+      "C": "600 jiwa",
+      "D": "720 jiwa",
+      "E": "800 jiwa"
+    },
+    "answer": "C",
+    "explanation": "Persentase sektor lain = 100% - (45% + 30%) = 25%. Jumlahnya = 25% x 2.400 = 600 jiwa."
+  },
+  {
+    "id": "PD-TIU-34",
+    "category": "TIU",
+    "topic": "Numerik — Berhitung",
+    "question": "Hasil dari 125 x 8 + 450 : 15 adalah ...",
+    "options": {
+      "A": "1.003",
+      "B": "1.030",
+      "C": "1.300",
+      "D": "1.045",
+      "E": "1.150"
+    },
+    "answer": "B",
+    "explanation": "Kerjakan perkalian dan pembagian terlebih dahulu: (125 x 8) + (450 : 15) = 1.000 + 30 = 1.030."
+  },
+  {
+    "id": "PD-TIU-35",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Sebuah BUMDes mendapat laba bersih Rp40.000.000 pada tahun 2025. Jika 35% disetorkan sebagai Pendapatan Asli Desa (PADes), berapa rupiah yang masuk ke kas PADes?",
+    "options": {
+      "A": "Rp12.000.000",
+      "B": "Rp14.000.000",
+      "C": "Rp15.000.000",
+      "D": "Rp16.000.000",
+      "E": "Rp18.000.000"
+    },
+    "answer": "B",
+    "explanation": "35% x Rp40.000.000 = 0,35 x 40.000.000 = Rp14.000.000."
+  },
+  {
+    "id": "PD-TIU-36",
+    "category": "TIU",
+    "topic": "Numerik — Skala",
+    "question": "Jarak antara kantor kecamatan ke Desa Suka Maju di peta berskala 1 : 50.000 adalah 16 cm. Berapakah jarak sebenarnya?",
+    "options": {
+      "A": "0,8 km",
+      "B": "8 km",
+      "C": "16 km",
+      "D": "80 km",
+      "E": "800 km"
+    },
+    "answer": "B",
+    "explanation": "Jarak sebenarnya = 16 cm x 50.000 = 800.000 cm = 8.000 meter = 8 km."
+  },
+  {
+    "id": "PD-TIU-37",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Jika harga 1 sak semen Rp65.000 dan desa membeli 120 sak untuk pembangunan posyandu dengan diskon 5%, berapa total yang harus dibayar?",
+    "options": {
+      "A": "Rp7.410.000",
+      "B": "Rp7.500.000",
+      "C": "Rp7.650.000",
+      "D": "Rp7.800.000",
+      "E": "Rp7.200.000"
+    },
+    "answer": "A",
+    "explanation": "Harga kotor = 120 x Rp65.000 = Rp7.800.000. Diskon 5% = Rp390.000. Harga bayar = Rp7.800.000 - Rp390.000 = Rp7.410.000."
+  },
+  {
+    "id": "PD-TIU-38",
+    "category": "TIU",
+    "topic": "Numerik — Statistika",
+    "question": "Rata-rata nilai evaluasi 4 desa dampingan adalah 80. Jika ditambah 1 desa lagi sehingga rata-ratanya menjadi 82, berapakah nilai desa ke-5 tersebut?",
+    "options": {
+      "A": "84",
+      "B": "86",
+      "C": "88",
+      "D": "90",
+      "E": "92"
+    },
+    "answer": "D",
+    "explanation": "Total nilai 4 desa = 4 x 80 = 320. Total nilai 5 desa = 5 x 82 = 410. Nilai desa ke-5 = 410 - 320 = 90."
+  },
+  {
+    "id": "PD-TIU-39",
+    "category": "TIU",
+    "topic": "Numerik — Jarak, Waktu, Kecepatan",
+    "question": "Seorang pendamping desa menempuh perjalanan sejauh 90 km menggunakan sepeda motor dengan kecepatan rata-rata 45 km/jam. Jika ia berangkat pukul 07.15 WIB, pukul berapa ia tiba di lokasi?",
+    "options": {
+      "A": "08.45 WIB",
+      "B": "09.00 WIB",
+      "C": "09.15 WIB",
+      "D": "09.30 WIB",
+      "E": "09.45 WIB"
+    },
+    "answer": "C",
+    "explanation": "Waktu tempuh = Jarak / Kecepatan = 90 km / 45 km/jam = 2 jam. Tiba = 07.15 + 2 jam = 09.15 WIB."
+  },
+  {
+    "id": "PD-TIU-40",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan",
+    "question": "Perbandingan anggaran pendidikan dan kesehatan di suatu desa adalah 3 : 5. Jika total anggaran kedua bidang tersebut adalah Rp160.000.000, berapakah anggaran bidang kesehatan?",
+    "options": {
+      "A": "Rp60.000.000",
+      "B": "Rp80.000.000",
+      "C": "Rp90.000.000",
+      "D": "Rp100.000.000",
+      "E": "Rp120.000.000"
+    },
+    "answer": "D",
+    "explanation": "Anggaran kesehatan = (5 / (3+5)) x Rp160.000.000 = (5/8) x Rp160.000.000 = Rp100.000.000."
+  },
+  {
+    "id": "PD-TIU-41",
+    "category": "TIU",
+    "topic": "Numerik — Pecahan",
+    "question": "Berapakah nilai dari 3/4 + 2/5 - 1/2?",
+    "options": {
+      "A": "11/20",
+      "B": "13/20",
+      "C": "15/20",
+      "D": "17/20",
+      "E": "19/20"
+    },
+    "answer": "B",
+    "explanation": "Samakan penyebut menjadi 20: 15/20 + 8/20 - 10/20 = 13/20."
+  },
+  {
+    "id": "PD-TIU-42",
+    "category": "TIU",
+    "topic": "Numerik — Aljabar",
+    "question": "Jika 3x + 7 = 28, maka nilai dari 2x - 3 adalah ...",
+    "options": {
+      "A": "9",
+      "B": "11",
+      "C": "13",
+      "D": "14",
+      "E": "15"
+    },
+    "answer": "B",
+    "explanation": "3x = 28 - 7 -> 3x = 21 -> x = 7. Maka 2(7) - 3 = 14 - 3 = 11."
+  },
+  {
+    "id": "PD-TIU-43",
+    "category": "TIU",
+    "topic": "Numerik — Geometri",
+    "question": "Sebuah bak penampungan air bersih desa berbentuk balok memiliki panjang 4 m, lebar 3 m, dan tinggi 2 m. Berapa liter kapasitas maksimal air bak tersebut?",
+    "options": {
+      "A": "24 liter",
+      "B": "240 liter",
+      "C": "2.400 liter",
+      "D": "24.000 liter",
+      "E": "240.000 liter"
+    },
+    "answer": "D",
+    "explanation": "Volume = 4 m x 3 m x 2 m = 24 m³. Karena 1 m³ = 1.000 liter, maka 24 x 1.000 = 24.000 liter."
+  },
+  {
+    "id": "PD-TIU-44",
+    "category": "TIU",
+    "topic": "Numerik — Pecahan",
+    "question": "Dalam musyawarah desa hadir 80 orang peserta. Jika 3/8 bagian adalah perwakilan perempuan, berapa jumlah peserta laki-laki?",
+    "options": {
+      "A": "30 orang",
+      "B": "40 orang",
+      "C": "45 orang",
+      "D": "50 orang",
+      "E": "55 orang"
+    },
+    "answer": "D",
+    "explanation": "Peserta perempuan = 3/8 x 80 = 30 orang. Peserta laki-laki = 80 - 30 = 50 orang."
+  },
+  {
+    "id": "PD-TIU-45",
+    "category": "TIU",
+    "topic": "Numerik — Persentase",
+    "question": "Harga sewa traktor BUMDes naik dari Rp200.000 menjadi Rp230.000 per hari. Berapa persen kenaikan harga sewa tersebut?",
+    "options": {
+      "A": "10%",
+      "B": "12%",
+      "C": "15%",
+      "D": "20%",
+      "E": "30%"
+    },
+    "answer": "C",
+    "explanation": "Kenaikan = Rp30.000. Persentase = (30.000 / 200.000) x 100% = 15%."
+  },
+  {
+    "id": "PD-TIU-46",
+    "category": "TIU",
+    "topic": "Numerik — Deret Angka",
+    "question": "Tentukan angka yang tepat untuk mengisi titik-titik: 5, 10, 8, 16, 14, 28, ...",
+    "options": {
+      "A": "24",
+      "B": "26",
+      "C": "30",
+      "D": "32",
+      "E": "56"
+    },
+    "answer": "B",
+    "explanation": "Pola bergantian dikali 2 (x2) dan dikurang 2 (-2): 5x2=10, 10-2=8, 8x2=16, 16-2=14, 14x2=28, maka 28-2 = 26."
+  },
+  {
+    "id": "PD-TIU-47",
+    "category": "TIU",
+    "topic": "Numerik — Perbandingan Kuantitatif",
+    "question": "Jika P = 25% dari 160 dan Q = 20% dari 200, manakah hubungan yang benar antara P dan Q?",
+    "options": {
+      "A": "P > Q",
+      "B": "P < Q",
+      "C": "P = Q",
+      "D": "P = 2Q",
+      "E": "Hubungan tidak dapat ditentukan"
+    },
+    "answer": "C",
+    "explanation": "P = 0,25 x 160 = 40. Q = 0,20 x 200 = 40. Jadi P = Q."
+  },
+  {
+    "id": "PD-TIU-48",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Sebuah jalan usaha tani sepanjang 1,5 km akan diaspal. Pada minggu pertama selesai 650 meter dan minggu kedua selesai 475 meter. Berapa meter sisa jalan yang belum diaspal?",
+    "options": {
+      "A": "325 meter",
+      "B": "350 meter",
+      "C": "375 meter",
+      "D": "425 meter",
+      "E": "475 meter"
+    },
+    "answer": "C",
+    "explanation": "1,5 km = 1.500 meter. Sisa = 1.500 - (650 + 475) = 1.500 - 1.125 = 375 meter."
+  },
+  {
+    "id": "PD-TIU-49",
+    "category": "TIU",
+    "topic": "Numerik — Aljabar",
+    "question": "Jumlah dua bilangan adalah 45 dan selisih kedua bilangan tersebut adalah 9. Bilangan terbesar di antara keduanya adalah ...",
+    "options": {
+      "A": "18",
+      "B": "24",
+      "C": "27",
+      "D": "30",
+      "E": "36"
+    },
+    "answer": "C",
+    "explanation": "a + b = 45 dan a - b = 9. Dijumlahkan: 2a = 54 -> a = 27 (bilangan terbesar)."
+  },
+  {
+    "id": "PD-TIU-50",
+    "category": "TIU",
+    "topic": "Numerik — Soal Cerita",
+    "question": "Jika suatu pekerjaan administrasi dapat diselesaikan oleh Ani dalam 6 jam dan oleh Budi dalam 3 jam, berapa lama waktu yang dibutuhkan jika mereka bekerja bersama-sama?",
+    "options": {
+      "A": "1 jam",
+      "B": "1,5 jam",
+      "C": "2 jam",
+      "D": "2,5 jam",
+      "E": "4,5 jam"
+    },
+    "answer": "C",
+    "explanation": "1/t = 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2. Maka t = 2 jam."
+  },
+  {
+    "id": "PD-TIU-51",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Semua desa yang menerima Dana Desa wajib menyusun APBDes. Desa Melati menerima Dana Desa. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Desa Melati tidak wajib menyusun APBDes",
+      "B": "Desa Melati wajib menyusun APBDes",
+      "C": "Hanya Desa Melati yang menyusun APBDes",
+      "D": "Sebagian desa penerima Dana Desa tidak menyusun APBDes",
+      "E": "Desa Melati belum tentu menyusun APBDes"
+    },
+    "answer": "B",
+    "explanation": "Modus Ponens: Jika p maka q. p benar (Desa Melati menerima Dana Desa), maka q benar (wajib menyusun APBDes)."
+  },
+  {
+    "id": "PD-TIU-52",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Jika musyawarah desa tidak mencapai mufakat, maka pengambilan keputusan dilakukan melalui pemungutan suara. Keputusan musyawarah desa hari ini tidak diambil melalui pemungutan suara. Kesimpulan yang tepat adalah ...",
+    "options": {
+      "A": "Musyawarah desa ditunda",
+      "B": "Musyawarah desa tidak mencapai mufakat",
+      "C": "Musyawarah desa mencapai mufakat",
+      "D": "Peserta musyawarah tidak hadir",
+      "E": "Keputusan dibatalkan"
+    },
+    "answer": "C",
+    "explanation": "Modus Tollens: Jika ~p maka q. Ternyata ~q (tidak pemungutan suara), maka p benar (musyawarah mencapai mufakat)."
+  },
+  {
+    "id": "PD-TIU-53",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Semua perangkat desa adalah warga negara Indonesia. Sebagian warga negara Indonesia adalah sarjana. Kesimpulan yang paling tepat adalah ...",
+    "options": {
+      "A": "Semua perangkat desa adalah sarjana",
+      "B": "Tidak ada perangkat desa yang sarjana",
+      "C": "Sebagian perangkat desa mungkin sarjana",
+      "D": "Semua sarjana adalah perangkat desa",
+      "E": "Perangkat desa dilarang menjadi sarjana"
+    },
+    "answer": "C",
+    "explanation": "Karena tidak ada premis yang memastikan irisan langsung antara perangkat desa dan sarjana, kesimpulan logisnya adalah kemungkinan (sebagian mungkin sarjana)."
+  },
+  {
+    "id": "PD-TIU-54",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Tidak ada korupsi yang dibenarkan oleh hukum. Sebagian oknum melakukan korupsi. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Sebagian oknum melakukan tindakan yang tidak dibenarkan oleh hukum",
+      "B": "Semua oknum dibenarkan oleh hukum",
+      "C": "Korupsi kecil diperbolehkan",
+      "D": "Tidak ada oknum yang melanggar hukum",
+      "E": "Hukum tidak mengatur soal korupsi"
+    },
+    "answer": "A",
+    "explanation": "Karena korupsi tidak dibenarkan hukum dan sebagian oknum melakukan korupsi, maka sebagian oknum melakukan tindakan yang tidak dibenarkan hukum."
+  },
+  {
+    "id": "PD-TIU-55",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Urutan",
+    "question": "Lima desa (P, Q, R, S, T) sedang dievaluasi Indeks Desa Membangun (IDM). Skor P lebih tinggi dari Q, tetapi lebih rendah dari R. Skor S lebih tinggi dari R, sedangkan T memiliki skor paling rendah. Desa manakah yang menempati peringkat kedua tertinggi?",
+    "options": {
+      "A": "Desa P",
+      "B": "Desa Q",
+      "C": "Desa R",
+      "D": "Desa S",
+      "E": "Desa T"
+    },
+    "answer": "C",
+    "explanation": "Urutan dari tertinggi ke terendah: S > R > P > Q > T. Jadi peringkat kedua tertinggi adalah Desa R."
+  },
+  {
+    "id": "PD-TIU-56",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Urutan",
+    "question": "Seorang Pendamping Lokal Desa (PLD) harus mengunjungi 4 desa: Desa A, B, C, dan D dalam seminggu dengan syarat: Desa A dikunjungi sebelum Desa C; Desa D dikunjungi tepat setelah Desa B; Desa C tidak dikunjungi pada hari terakhir. Urutan kunjungan yang memenuhi syarat adalah ...",
+    "options": {
+      "A": "A - C - B - D",
+      "B": "B - D - C - A",
+      "C": "A - B - C - D",
+      "D": "B - A - D - C",
+      "E": "D - B - A - C"
+    },
+    "answer": "A",
+    "explanation": "Cek syarat pada A - C - B - D: A sebelum C (terpenuhi), D tepat setelah B (terpenuhi), C bukan di akhir (terpenuhi)."
+  },
+  {
+    "id": "PD-TIU-57",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Jika Dana Desa cair tepat waktu, maka pembangunan jembatan dimulai bulan Mei. Jika pembangunan jembatan dimulai bulan Mei, maka warga dapat memanen hasil kebun lebih lancar. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Jika Dana Desa cair tepat waktu, maka warga dapat memanen hasil kebun lebih lancar",
+      "B": "Jika warga panen lancar, pasti Dana Desa cair",
+      "C": "Pembangunan jembatan tidak jadi dilaksanakan",
+      "D": "Dana Desa selalu terlambat cair",
+      "E": "Warga tidak membutuhkan jembatan"
+    },
+    "answer": "A",
+    "explanation": "Silogisme Hipotetis: p -> q, q -> r, maka kesimpulannya p -> r."
+  },
+  {
+    "id": "PD-TIU-58",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Konjungsi",
+    "question": "Semua pengurus BUMDes harus jujur dan kompeten. Andi adalah pengurus BUMDes, tetapi ia terbukti tidak kompeten. Kesimpulan yang benar adalah ...",
+    "options": {
+      "A": "Andi tetap layak menjadi pengurus BUMDes",
+      "B": "Andi hanya perlu jujur saja",
+      "C": "Andi tidak memenuhi syarat sebagai pengurus BUMDes",
+      "D": "Semua pengurus BUMDes seperti Andi",
+      "E": "Kompetensi tidak diperlukan di BUMDes"
+    },
+    "answer": "C",
+    "explanation": "Syaratnya bersifat konjungsi (jujur DAN kompeten). Karena salah satu tidak terpenuhi, maka Andi tidak memenuhi syarat."
+  },
+  {
+    "id": "PD-TIU-59",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Posisi Duduk",
+    "question": "Dalam rapat koordinasi kecamatan, terdapat 6 kursi melingkar yang ditempati Camat, Pendamping Desa, Kades A, Kades B, Kades C, dan Kades D. Camat duduk berhadapan langsung dengan Pendamping Desa. Kades A duduk di antara Camat dan Kades B. Kades C duduk di sebelah kanan Pendamping Desa. Siapakah yang duduk berhadapan dengan Kades A?",
+    "options": {
+      "A": "Camat",
+      "B": "Pendamping Desa",
+      "C": "Kades B",
+      "D": "Kades C",
+      "E": "Kades D"
+    },
+    "answer": "D",
+    "explanation": "Dengan posisi melingkar 6 kursi: Camat (1), Kades A (2), Kades B (3), Pendamping Desa (4), Kades C (5), Kades D (6). Kursi 2 (Kades A) berhadapan dengan kursi 5 (Kades C)."
+  },
+  {
+    "id": "PD-TIU-60",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Kontraposisi",
+    "question": "Setiap kegiatan yang menggunakan anggaran desa harus memiliki bukti kuitansi yang sah. Kegiatan sosialisasi stunting tidak memiliki bukti kuitansi yang sah. Kesimpulan yang tepat adalah ...",
+    "options": {
+      "A": "Kegiatan sosialisasi stunting tidak boleh menggunakan anggaran desa",
+      "B": "Kegiatan sosialisasi stunting tetap sah secara administrasi",
+      "C": "Kuitansi boleh dibuat menyusul tahun depan",
+      "D": "Semua kegiatan desa tidak butuh kuitansi",
+      "E": "Anggaran desa bebas digunakan tanpa bukti"
+    },
+    "answer": "A",
+    "explanation": "Kontraposisi: Jika menggunakan anggaran desa (p) -> wajib punya bukti kuitansi sah (q). Karena ~q, maka ~p (tidak boleh menggunakan anggaran desa)."
+  },
+  {
+    "id": "PD-TIU-61",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Sebagian warga Desa Karya mengikuti pelatihan digital marketing. Semua peserta pelatihan digital marketing mendapatkan sertifikat. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Semua warga Desa Karya mendapatkan sertifikat",
+      "B": "Sebagian warga Desa Karya mendapatkan sertifikat",
+      "C": "Tidak ada warga Desa Karya yang mendapat sertifikat",
+      "D": "Hanya warga luar desa yang mendapat sertifikat",
+      "E": "Sertifikat diberikan tanpa pelatihan"
+    },
+    "answer": "B",
+    "explanation": "Karena sebagian warga mengikuti pelatihan dan semua peserta pelatihan mendapat sertifikat, maka sebagian warga Desa Karya mendapatkan sertifikat."
+  },
+  {
+    "id": "PD-TIU-62",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Implikasi",
+    "question": "Apabila terjadi bencana alam di desa, maka pemerintah desa dapat melakukan perubahan APBDes untuk belanja tak terduga. Hari ini tidak terjadi bencana alam di desa. Kesimpulan yang paling logis adalah ...",
+    "options": {
+      "A": "Pemerintah desa dilarang menyusun APBDes",
+      "B": "Pemerintah desa tidak perlu melakukan perubahan APBDes untuk kondisi darurat bencana",
+      "C": "Semua anggaran desa dialihkan ke belanja tak terduga",
+      "D": "Bencana alam pasti terjadi bulan depan",
+      "E": "Kepala desa harus mengundurkan diri"
+    },
+    "answer": "B",
+    "explanation": "Karena kondisi darurat bencana tidak terjadi, maka tidak ada urgensi perubahan APBDes untuk pos darurat bencana alam."
+  },
+  {
+    "id": "PD-TIU-63",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Pencocokan",
+    "question": "Tiga orang pendamping desa (Rina, Sinta, Tono) memiliki wilayah dampingan yang berbeda (Desa Hulu, Desa Tengah, Desa Hilir). Rina tidak mendampingi Desa Hulu maupun Desa Hilir. Tono tidak mendampingi Desa Hulu. Siapakah yang mendampingi Desa Hulu?",
+    "options": {
+      "A": "Rina",
+      "B": "Sinta",
+      "C": "Tono",
+      "D": "Rina dan Tono",
+      "E": "Tidak ada yang mendampingi"
+    },
+    "answer": "B",
+    "explanation": "Rina bukan Hulu/Hilir -> Rina di Desa Tengah. Tono bukan Hulu -> Tono di Desa Hilir. Maka Sinta mendampingi Desa Hulu."
+  },
+  {
+    "id": "PD-TIU-64",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Deduksi",
+    "question": "Semua informasi publik desa wajib diumumkan melalui papan informasi atau website desa. Laporan realisasi APBDes adalah informasi publik desa. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Laporan realisasi APBDes bersifat rahasia negara",
+      "B": "Laporan realisasi APBDes wajib diumumkan melalui papan informasi atau website desa",
+      "C": "Hanya kepala desa yang boleh melihat laporan realisasi APBDes",
+      "D": "Papan informasi desa tidak diperlukan lagi",
+      "E": "Website desa hanya berisi berita hiburan"
+    },
+    "answer": "B",
+    "explanation": "Deduksi langsung: Laporan realisasi APBDes termasuk informasi publik desa, sehingga wajib diumumkan melalui media informasi desa."
+  },
+  {
+    "id": "PD-TIU-65",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Modus Tollens",
+    "question": "Jika cuaca cerah, tim verifikasi lapangan akan berangkat pagi hari. Jika tim verifikasi berangkat pagi hari, pemeriksaan fisik jalan selesai sebelum sore. Ternyata pemeriksaan fisik jalan tidak selesai sebelum sore. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Cuaca cerah",
+      "B": "Cuaca tidak cerah",
+      "C": "Tim verifikasi berangkat pagi hari",
+      "D": "Jalan sudah selesai dibangun",
+      "E": "Tim verifikasi tidak bekerja"
+    },
+    "answer": "B",
+    "explanation": "Modus Tollens berantai: p -> q -> r. Karena ~r, maka ~q, dan akhirnya ~p (cuaca tidak cerah)."
+  },
+  {
+    "id": "PD-TIU-66",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Studi Kasus",
+    "question": "Dalam seleksi pendamping desa, nilai tes tertulis berbobot lebih tinggi daripada wawancara. Nilai Budi pada tes tertulis sangat tinggi, sedangkan nilai Andi pada wawancara sangat tinggi namun tes tertulisnya rendah. Manakah pernyataan yang paling tepat?",
+    "options": {
+      "A": "Andi pasti memiliki nilai akhir lebih tinggi dari Budi",
+      "B": "Budi memiliki peluang lebih besar untuk unggul secara bobot nilai dibanding Andi",
+      "C": "Wawancara menentukan 100% kelulusan",
+      "D": "Tes tertulis tidak diperhitungkan",
+      "E": "Keduanya pasti gugur"
+    },
+    "answer": "B",
+    "explanation": "Karena bobot tes tertulis lebih tinggi, keunggulan Budi di tes tertulis memberinya peluang skor akhir lebih tinggi."
+  },
+  {
+    "id": "PD-TIU-67",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Tidak satu pun anggota BPD diperbolehkan merangkap jabatan sebagai perangkat desa. Pak Ahmad adalah anggota BPD. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Pak Ahmad boleh menjadi sekretaris desa",
+      "B": "Pak Ahmad bukan perangkat desa",
+      "C": "Pak Ahmad adalah kepala dusun",
+      "D": "Pak Ahmad bertugas menarik pajak desa",
+      "E": "Anggota BPD adalah bawahan kepala desa"
+    },
+    "answer": "B",
+    "explanation": "Larangan rangkap jabatan bersifat mutlak ('tidak satu pun'), sehingga Pak Ahmad dipastikan bukan perangkat desa."
+  },
+  {
+    "id": "PD-TIU-68",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Silogisme",
+    "question": "Beberapa program pemberdayaan masyarakat memerlukan pendampingan intensif. Semua program yang memerlukan pendampingan intensif membutuhkan fasilitator terlatih. Kesimpulan yang tepat adalah ...",
+    "options": {
+      "A": "Semua program pemberdayaan tidak butuh fasilitator",
+      "B": "Beberapa program pemberdayaan masyarakat membutuhkan fasilitator terlatih",
+      "C": "Fasilitator terlatih hanya bekerja di kota",
+      "D": "Tidak ada program yang butuh pendampingan",
+      "E": "Semua fasilitator bekerja tanpa rencana"
+    },
+    "answer": "B",
+    "explanation": "Irisan himpunan sebagian (beberapa) dengan semua menghasilkan kesimpulan sebagian (beberapa program pemberdayaan membutuhkan fasilitator terlatih)."
+  },
+  {
+    "id": "PD-TIU-69",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Urutan",
+    "question": "Urutan tahapan perencanaan pembangunan desa yang logis dan sistematis adalah ...",
+    "options": {
+      "A": "Penetapan APBDes - Musyawarah Desa - Pembentukan Tim Penyusun",
+      "B": "Pembentukan Tim Penyusun - Pencermatan RPJMDes - Musyawarah Desa - Penetapan RKPDes - Penetapan APBDes",
+      "C": "Pencairan Dana - Musyawarah Desa - Evaluasi Akhir",
+      "D": "Penetapan RKPDes - Pencairan Dana - Pembentukan Tim",
+      "E": "Pelaporan - Pelaksanaan - Perencanaan"
+    },
+    "answer": "B",
+    "explanation": "Alur logis dan regulatif dimulai dari pembentukan tim, pencermatan dokumen jangka menengah, musyawarah, penetapan rencana tahunan (RKPDes), hingga penganggaran (APBDes)."
+  },
+  {
+    "id": "PD-TIU-70",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Negasi",
+    "question": "Jika semua warga membayar iuran sampah tepat waktu, maka lingkungan desa bersih. Lingkungan desa saat ini tampak kotor dan banyak sampah menumpuk. Kesimpulan yang paling mungkin adalah ...",
+    "options": {
+      "A": "Semua warga sudah membayar iuran sampah",
+      "B": "Ada warga yang tidak membayar iuran sampah tepat waktu",
+      "C": "Petugas kebersihan bekerja sangat rajin",
+      "D": "Sampah berasal dari luar negeri",
+      "E": "Iuran sampah dihapuskan"
+    },
+    "answer": "B",
+    "explanation": "Negasi dari 'semua warga membayar tepat waktu' adalah 'ada (setidaknya satu) warga yang tidak membayar tepat waktu'."
+  },
+  {
+    "id": "PD-TIU-71",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Urutan",
+    "question": "Empat kelompok tani (Mawar, Melati, Anggrek, Dahlia) mengajukan proposal bantuan bibit. Kelompok Mawar mengajukan lebih awal dari Anggrek. Kelompok Dahlia mengajukan paling akhir. Kelompok Melati mengajukan sebelum Mawar. Kelompok manakah yang pertama kali mengajukan proposal?",
+    "options": {
+      "A": "Mawar",
+      "B": "Melati",
+      "C": "Anggrek",
+      "D": "Dahlia",
+      "E": "Mawar dan Anggrek bersamaan"
+    },
+    "answer": "B",
+    "explanation": "Urutan pengajuan dari paling awal: Melati -> Mawar -> Anggrek -> Dahlia. Jadi Melati yang pertama."
+  },
+  {
+    "id": "PD-TIU-72",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Deduksi",
+    "question": "Setiap pendamping desa harus netral dalam pemilihan kepala desa. Jika seseorang tidak netral, maka ia melanggar kode etik profesi. Pak Doni adalah pendamping desa yang melanggar kode etik profesi karena memihak salah satu calon. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Pak Doni bersikap netral",
+      "B": "Pak Doni tidak bersikap netral dalam pemilihan kepala desa",
+      "C": "Kode etik memperbolehkan keberpihakan",
+      "D": "Pak Doni bukan pendamping desa",
+      "E": "Pemilihan kepala desa dibatalkan"
+    },
+    "answer": "B",
+    "explanation": "Premis secara eksplisit menyatakan pelanggaran kode etik terjadi karena Pak Doni memihak (tidak netral)."
+  },
+  {
+    "id": "PD-TIU-73",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Modus Tollens",
+    "question": "Semua desa maju memiliki akses internet yang memadai. Desa Harapan belum memiliki akses internet sama sekali. Kesimpulan yang sah adalah ...",
+    "options": {
+      "A": "Desa Harapan adalah desa maju",
+      "B": "Desa Harapan belum termasuk kategori desa maju",
+      "C": "Akses internet tidak berpengaruh pada kemajuan desa",
+      "D": "Desa Harapan adalah desa mandiri",
+      "E": "Semua desa tidak punya internet"
+    },
+    "answer": "B",
+    "explanation": "Modus Tollens: Maju -> punya internet. Desa Harapan tidak punya internet -> belum termasuk desa maju."
+  },
+  {
+    "id": "PD-TIU-74",
+    "category": "TIU",
+    "topic": "Penalaran Analitis — Studi Kasus",
+    "question": "Sebagian besar penerima BLT Desa adalah lansia tunggal yang tidak memiliki penghasilan tetap. Nenek Sari adalah lansia tunggal yang tidak memiliki penghasilan tetap di Desa Sejahtera. Pernyataan yang paling tepat adalah ...",
+    "options": {
+      "A": "Nenek Sari dilarang menerima BLT Desa",
+      "B": "Nenek Sari sangat berpeluang memenuhi kriteria penerima BLT Desa",
+      "C": "Nenek Sari adalah pengusaha sukses",
+      "D": "BLT Desa hanya untuk anak sekolah",
+      "E": "Nenek Sari tidak tinggal di desa"
+    },
+    "answer": "B",
+    "explanation": "Berdasarkan kriteria pada premis, Nenek Sari memenuhi karakteristik utama calon penerima manfaat BLT Desa."
+  },
+  {
+    "id": "PD-TIU-75",
+    "category": "TIU",
+    "topic": "Penalaran Logis — Modus Ponens",
+    "question": "Jika anggaran infrastruktur dikurangi, maka anggaran pemberdayaan masyarakat dapat ditingkatkan. Anggaran infrastruktur tahun ini dikurangi sebesar 10%. Kesimpulan yang tepat adalah ...",
+    "options": {
+      "A": "Anggaran pemberdayaan masyarakat pasti dihapus",
+      "B": "Anggaran pemberdayaan masyarakat dapat ditingkatkan",
+      "C": "Total APBDes berkurang drastis",
+      "D": "Tidak ada perubahan pada pos anggaran lain",
+      "E": "Semua pembangunan fisik dihentikan total"
+    },
+    "answer": "B",
+    "explanation": "Modus Ponens langsung dari pernyataan implikasi yang diberikan."
+  }
+]
