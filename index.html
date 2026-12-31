@@ -383,7 +383,7 @@
     <section id="examView" class="hidden">
       <div class="exam-layout">
         <div class="card">
-          <div class="flex-between" style="margin-bottom:0.65rem;">
+          <div class="flex-between" style="margin-bottom:0.35rem;">
             <div>
               <span id="qCategory" class="badge">TWK</span>
               <span id="qTopic" class="badge">Topik</span>
@@ -391,6 +391,10 @@
               <span id="qReview" class="badge warn hidden">Perlu cek redaksi</span>
             </div>
             <span id="qCounter" class="muted">Soal 1 / 1</span>
+          </div>
+
+          <div id="qMeta" class="muted" style="margin-bottom:0.65rem;font-size:0.9rem;">
+            ID Soal: <strong id="qId">-</strong> · Bank Soal: <strong id="qBank">-</strong>
           </div>
 
           <details id="qPassageDrawer" class="passage-drawer hidden">
@@ -523,6 +527,7 @@
           const { options, answer } = makeNumericOptions(ans, [5, 10, 12, 15, 20]);
           out.push({
             id: `GEN-HIT-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Berhitung", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
             question: `Hasil dari (${pct}% × ${base}) + (${mult} × ${extra}) adalah...`,
             options, answer, explanation: `(${pct}% × ${base}) + (${mult} × ${extra}) = ${ans}.`
           });
@@ -535,6 +540,7 @@
           const { options, answer } = makeNumericOptions(ans, [1, 2, 3, 4, 5, 6]);
           out.push({
             id: `GEN-DER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Deret", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
             question: `Suku berikutnya dari deret ${seq.join(", ")}, ... adalah...`,
             options, answer, explanation: `Selisih naik +${inc} tiap langkah; berikutnya +${d} → ${ans}.`
           });
@@ -547,6 +553,7 @@
           const answer = x > y ? "A" : x < y ? "B" : "C";
           out.push({
             id: `GEN-PER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Kuantitatif", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
             question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka...`,
             options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
             answer, explanation: `x = ${x} dan y = ${y}.`
@@ -556,7 +563,7 @@
       return out;
     }
 
-    function normalizeQuestionList(raw, sourceSlug = "data") {
+    function normalizeQuestionList(raw, sourceSlug = "data", sourceTitle = "") {
       const list = Array.isArray(raw?.soal)
         ? raw.soal
         : Array.isArray(raw?.questions)
@@ -564,12 +571,14 @@
           : Array.isArray(raw)
             ? raw
             : [];
+      const bankLabel = sourceTitle || sourceSlug;
       return list
         .filter((q) => q && q.category && q.question && q.options)
         .map((q, idx) => ({
           ...q,
           id: q.id || `${sourceSlug}-${idx}`,
           topic: q.topic || "Umum",
+          bankSource: q.bankSource || bankLabel,
           needsReview: Boolean(q.needsReview)
         }));
     }
@@ -614,7 +623,11 @@
       const mergedMap = new Map();
       for (const q of BASE_QUESTIONS) if (q?.id) mergedMap.set(q.id, q);
       for (const pkg of CMS_PACKAGES) {
-        for (const q of pkg.questions || []) if (q?.id) mergedMap.set(q.id, q);
+        for (const q of pkg.questions || []) {
+          if (q?.id) {
+            mergedMap.set(q.id, { ...q, bankSource: q.bankSource || pkg.title || pkg.slug });
+          }
+        }
       }
       CMS_QUESTIONS = Array.from(mergedMap.values());
     }
@@ -624,7 +637,7 @@
         const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return [];
         const data = await res.json();
-        return normalizeQuestionList(data, "legacy-soal");
+        return normalizeQuestionList(data, "legacy-soal", "Paket data/soal.json");
       } catch (_) {
         return [];
       }
@@ -671,6 +684,7 @@
               const metaRes = await fetch(`${rawUrl}?v=${Date.now()}`, { cache: "no-store" });
               if (!metaRes.ok) return null;
               const meta = await metaRes.json();
+              const title = (meta && !Array.isArray(meta) && meta.title) || file.name;
 
               let questions = [];
               const fileJsonPath = meta && !Array.isArray(meta) ? meta.file_json : "";
@@ -679,17 +693,17 @@
                 const qRes = await fetch(`${assetUrl}?v=${Date.now()}`, { cache: "no-store" });
                 if (qRes.ok) {
                   const qData = await qRes.json();
-                  questions = normalizeQuestionList(qData, slug);
+                  questions = normalizeQuestionList(qData, slug, title);
                 }
               }
 
               if (!questions.length) {
-                questions = normalizeQuestionList(meta, slug);
+                questions = normalizeQuestionList(meta, slug, title);
               }
 
               return {
                 slug,
-                title: (meta && !Array.isArray(meta) && meta.title) || file.name,
+                title,
                 file_json: fileJsonPath || "",
                 questions
               };
@@ -869,8 +883,11 @@
           const item = reviewItems[Number(btn.dataset.pocket) - 1];
           if (!item) return;
           const { idx, q, userAns, gained } = item;
+          const bankLabel = q.bankSource || (q.isGenerated ? "Generator Otomatis" : "data/*.json");
           detailEl.innerHTML = `
-            <strong>Kantong ${idx}. [${q.category} — ${q.topic}]</strong><br/>${q.question}<br/>
+            <strong>Kantong ${idx}. [${q.category} — ${q.topic}]</strong><br/>
+            <span class="muted">ID Soal: <strong>${q.id || "-"}</strong> · Bank Soal: <strong>${bankLabel}</strong></span><br/>
+            ${q.question}<br/>
             <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
             <span>${q.explanation || ""}</span>
           `;
@@ -958,6 +975,9 @@
       $("qTopic").textContent = q.topic;
       $("qGen").classList.toggle("hidden", !q.isGenerated);
       $("qReview").classList.toggle("hidden", !q.needsReview);
+      $("qId").textContent = q.id || "-";
+      const pkg = CMS_PACKAGES.find((p) => p.slug === state.packageId);
+      $("qBank").textContent = q.bankSource || (pkg ? pkg.title : (q.isGenerated ? "Generator Otomatis" : "data/*.json"));
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
       $("qText").textContent = q.question;
 
