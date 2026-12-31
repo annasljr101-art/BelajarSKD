@@ -1,0 +1,652 @@
+[
+  {
+    "id": "TO-TIU01-001",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Taman kanak-kanak berhubungan dengan ..., sebagaimana ... berhubungan dengan remaja.",
+    "options": {
+      "A": "balita - pubertas",
+      "B": "guru - kampus",
+      "C": "ayunan - sekolah menengah pertama",
+      "D": "bermain - kuliah",
+      "E": "sekolah dasar - anak"
+    },
+    "answer": "A",
+    "explanation": "Taman kanak-kanak adalah masa balita sebagaimana pubertas adalah masa remaja."
+  },
+  {
+    "id": "TO-TIU01-002",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Kuas berhubungan dengan ..., sebagaimana ... berhubungan dengan penjahit.",
+    "options": {
+      "A": "pelukis - jarum",
+      "B": "tinta - benang",
+      "C": "lukisan - kain",
+      "D": "mewarnai - merancang",
+      "E": "kanvas - pola"
+    },
+    "answer": "A",
+    "explanation": "Kuas digunakan oleh pelukis sebagaimana jarum digunakan oleh penjahit."
+  },
+  {
+    "id": "TO-TIU01-003",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Perjalanan berhubungan dengan ..., sebagaimana ... berhubungan dengan keputusan.",
+    "options": {
+      "A": "wisata - peserta rapat",
+      "B": "bekal - pendapat",
+      "C": "tempat tujuan - rapat",
+      "D": "mobil - suara terbanyak",
+      "E": "istirahat - palu rapat"
+    },
+    "answer": "C",
+    "explanation": "Perjalanan harus ada tempat tujuan sebagaimana rapat harus ada keputusan."
+  },
+  {
+    "id": "TO-TIU01-004",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Pacuan kuda berhubungan dengan ..., sebagaimana ... berhubungan dengan muara.",
+    "options": {
+      "A": "lintasan - hulu",
+      "B": "rumput - delta",
+      "C": "joki - batu",
+      "D": "penonton - pemancing",
+      "E": "finis - sungai"
+    },
+    "answer": "E",
+    "explanation": "Pacuan kuda tempat berakhirnya di finis sebagaimana muara adalah tempat berakhirnya aliran sungai."
+  },
+  {
+    "id": "TO-TIU01-005",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Istirahat berhubungan dengan ..., sebagaimana ... berhubungan dengan lapar.",
+    "options": {
+      "A": "dokter - sakit",
+      "B": "makan - lemah",
+      "C": "sakit - makan",
+      "D": "berobat - gemuk",
+      "E": "pasien - gizi"
+    },
+    "answer": "C",
+    "explanation": "Pola hubungan sebab akibat: istirahat karena sakit sebagaimana makan karena lapar."
+  },
+  {
+    "id": "TO-TIU01-006",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Semua yang bulat adalah biji. Sebagian biji rasanya pahit. Jadi ...",
+    "options": {
+      "A": "Semua yang bulat rasanya tidak pahit",
+      "B": "Semua yang rasanya tidak pahit adalah biji",
+      "C": "Semua biji adalah bulat",
+      "D": "Sebagian biji yang bulat rasanya tidak pahit",
+      "E": "Semua yang rasanya tidak pahit tidak bulat"
+    },
+    "answer": "D",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah sebagian yang bulat rasanya pahit. Artinya, sebagian lain rasanya tidak pahit."
+  },
+  {
+    "id": "TO-TIU01-007",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Semua toko di blok A menjual parfum atau menjual buku. Sebagian toko di blok A yang menjual buku mempekerjakan karyawan perempuan. Jadi ...",
+    "options": {
+      "A": "Semua karyawan yang bekerja di toko parfum adalah perempuan",
+      "B": "Tak ada perempuan yang bekerja di toko parfum dan toko buku",
+      "C": "Semua karyawan yang bekerja di toko buku adalah laki-laki",
+      "D": "Sebagian karyawan toko di blok A adalah perempuan",
+      "E": "Sebagian toko di blok A tidak mempekerjakan karyawan laki-laki"
+    },
+    "answer": "D",
+    "explanation": "Sebagian toko di blok A yang menjual buku mempekerjakan karyawan perempuan. Jadi sebagian karyawan toko di blok A adalah perempuan."
+  },
+  {
+    "id": "TO-TIU01-008",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Beberapa diplomat menguasai lebih dari satu bahasa. Semua yang menguasai lebih dari satu bahasa pandai berbicara. Jadi ...",
+    "options": {
+      "A": "Yang menguasai beberapa bahasa adalah diplomat",
+      "B": "Sebagian yang pandai berbicara adalah diplomat",
+      "C": "Semua diplomat pandai berbicara",
+      "D": "Semua yang pandai berbicara adalah diplomat",
+      "E": "Diplomat itu menguasai beberapa bahasa"
+    },
+    "answer": "B",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah sebagian diplomat pandai berbicara, atau dengan kata lain sebagian yang pandai berbicara adalah diplomat."
+  },
+  {
+    "id": "TO-TIU01-009",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Di rumah sakit semua dokter berbaju putih dan membawa stetoskop. Anton ada di rumah sakit, ia tidak berbaju putih dan tidak membawa stetoskop. Jadi ...",
+    "options": {
+      "A": "Anton seorang dokter yang tidak berbaju putih",
+      "B": "Anton bukan seorang dokter yang berbaju putih",
+      "C": "Anton seorang dokter yang tidak membawa stetoskop",
+      "D": "Anton bukan seorang dokter",
+      "E": "Anton seorang dokter yang tidak membawa stetoskop dan tidak berbaju putih"
+    },
+    "answer": "D",
+    "explanation": "Syarat dokter di rumah sakit adalah berbaju putih dan membawa stetoskop. Karena Anton tidak berbaju putih dan tidak membawa stetoskop, maka Anton bukanlah seorang dokter meskipun berada di rumah sakit."
+  },
+  {
+    "id": "TO-TIU01-010",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Bunga merah lebih harum daripada bunga kuning. Bunga yang lebih harum harganya lebih mahal dan lebih banyak dibeli orang. Jadi ...",
+    "options": {
+      "A": "Ada bunga kuning yang lebih mahal dan lebih banyak dibeli orang",
+      "B": "Bunga merah yang tidak lebih harum dari bunga kuning harganya murah",
+      "C": "Bunga yang lebih banyak dibeli orang belum tentu lebih harum",
+      "D": "Bunga merah lebih banyak dibeli orang walaupun harganya lebih mahal",
+      "E": "Ada bunga merah yang harganya lebih mahal tidak banyak dibeli orang"
+    },
+    "answer": "D",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah bunga merah lebih banyak dibeli orang walaupun harganya lebih mahal."
+  },
+  {
+    "id": "TO-TIU01-011",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": false,
+    "question": "Dalam acara reuni kampus informatika diadakan acara ramah tamah. Acara sambutan ketua panitia dilaksanakan sebelum doa. Pertunjukan band mengalokasikan waktu paling banyak. Ketua panitia harus meninggalkan acara sebelum band dimulai. Sedangkan acara penghargaan guru besar diselenggarakan agar undangan tidak meninggalkan ruangan sebelum band selesai. Doa dibacakan setelah ramah tamah. Susunan acara reuni kampus informatika berdasarkan uraian di atas adalah ...",
+    "options": {
+      "A": "Penghargaan - band - doa - sambutan - ramah tamah",
+      "B": "Sambutan - penghargaan - band - ramah tamah - doa",
+      "C": "Sambutan - doa - penghargaan - band - ramah tamah",
+      "D": "Penghargaan - sambutan - band - doa - ramah tamah",
+      "E": "Tidak ada pilihan jawaban yang benar"
+    },
+    "answer": "E",
+    "explanation": "Opsi A salah karena sambutan seharusnya sebelum doa. Opsi B salah karena penghargaan sebaiknya setelah band agar undangan tidak keluar sebelum band selesai. Opsi C dan D salah karena doa dibacakan setelah ramah tamah. Jadi, tidak ada pilihan jawaban yang benar."
+  },
+  {
+    "id": "TO-TIU01-012",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": true,
+    "question": "[Teks soal pada hasil scan halaman 3 kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
+    "options": {
+      "A": "Surat A",
+      "B": "Surat B",
+      "C": "Surat C",
+      "D": "Surat D",
+      "E": "Surat E"
+    },
+    "answer": "E",
+    "explanation": "Urutan surat yang dibacakan dari awal sampai akhir: Surat E - surat C - surat D - surat B - surat A."
+  },
+  {
+    "id": "TO-TIU01-013",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": true,
+    "question": "[Teks soal pada hasil scan halaman 3 kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
+    "options": {
+      "A": "Farhan - Sonya - Mayang",
+      "B": "Farhan - Irvan - Sonya",
+      "C": "Mayang - Irvan - Sonya",
+      "D": "Irvan - Meta - Mayang",
+      "E": "Farhan - Meta - Irvan"
+    },
+    "answer": "C",
+    "explanation": "Buku fiksi: novel dan komik. Buku nonfiksi: ensiklopedia, kamus, dan biografi. Kelompok fiksi: Farhan - Meta - Mayang. Kelompok nonfiksi: Mayang - Irvan - Sonya - Meta."
+  },
+  {
+    "id": "TO-TIU01-014",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": true,
+    "question": "[Teks soal pada hasil scan halaman 3 kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
+    "options": {
+      "A": "[Perlu verifikasi scan]",
+      "B": "[Perlu verifikasi scan]",
+      "C": "[Perlu verifikasi scan]",
+      "D": "Pisang",
+      "E": "[Perlu verifikasi scan]"
+    },
+    "answer": "D",
+    "explanation": "Pisang adalah makanan pertama yang akan disantap Heldy."
+  },
+  {
+    "id": "TO-TIU01-015",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": true,
+    "question": "[Teks soal pada hasil scan halaman 3 kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
+    "options": {
+      "A": "[Perlu verifikasi scan]",
+      "B": "[Perlu verifikasi scan]",
+      "C": "[Perlu verifikasi scan]",
+      "D": "[Perlu verifikasi scan]",
+      "E": "[Perlu verifikasi scan]"
+    },
+    "answer": "B",
+    "explanation": "Urutan: Nunung > Nind > Andre."
+  },
+  {
+    "id": "TO-TIU01-016",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": true,
+    "question": "(6232 - 1835) + (-1248 + 2460) = ...",
+    "options": {
+      "A": "5609",
+      "B": "[Perlu verifikasi scan]",
+      "C": "[Perlu verifikasi scan]",
+      "D": "[Perlu verifikasi scan]",
+      "E": "[Perlu verifikasi scan]"
+    },
+    "answer": "A",
+    "explanation": "=(6232 - 1835) + (-1248 + 2460) = 4397 + 1212 = 5609."
+  },
+  {
+    "id": "TO-TIU01-017",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "28 × (224 : 14) = ...",
+    "options": {
+      "A": "[Perlu verifikasi scan]",
+      "B": "448",
+      "C": "468",
+      "D": "548",
+      "E": "568"
+    },
+    "answer": "B",
+    "explanation": "= 28 × (224 : 14) = 28 × 16 = 448."
+  },
+  {
+    "id": "TO-TIU01-018",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "3/5 - 40% + 0,24 × 2 1/2 = ...",
+    "options": {
+      "A": "0,5",
+      "B": "0,6",
+      "C": "0,7",
+      "D": "0,8",
+      "E": "0,9"
+    },
+    "answer": "D",
+    "explanation": "= 3/5 - 40/100 + 24/100 × 5/2 = (60 - 40 + 60) / 100 = 80/100 = 0,8."
+  },
+  {
+    "id": "TO-TIU01-019",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "(568 - 224) + (374 - 147) = ...",
+    "options": {
+      "A": "371",
+      "B": "471",
+      "C": "571",
+      "D": "517",
+      "E": "174"
+    },
+    "answer": "C",
+    "explanation": "= (568 - 224) + (374 - 147) = 344 + 227 = 571."
+  },
+  {
+    "id": "TO-TIU01-020",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "(225 : 25) × 34 = ...",
+    "options": {
+      "A": "206",
+      "B": "306",
+      "C": "126",
+      "D": "236",
+      "E": "426"
+    },
+    "answer": "B",
+    "explanation": "= (225 : 25) × 34 = 9 × 34 = 306."
+  },
+  {
+    "id": "TO-TIU01-021",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "33, 34, 38, 45, 55, 68, ...",
+    "options": {
+      "A": "76",
+      "B": "78",
+      "C": "84",
+      "D": "85",
+      "E": "89"
+    },
+    "answer": "C",
+    "explanation": "Selisih antar angka bertambah +3 setiap langkah (+1, +4, +7, +10, +13, +16). Jadi bilangan yang dicari adalah 68 + 16 = 84."
+  },
+  {
+    "id": "TO-TIU01-022",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "7 - 8 - 9 - 7 - 8 - 9 - 10 - 7 - 8 - 9 - 10 - 11 - ... - ...",
+    "options": {
+      "A": "8 - 9",
+      "B": "7 - 8",
+      "C": "9 - 10",
+      "D": "7 - 9",
+      "E": "9 - 8"
+    },
+    "answer": "B",
+    "explanation": "Pola berkelompok: (7, 8, 9), (7, 8, 9, 10), (7, 8, 9, 10, 11). Jadi selanjutnya adalah 7 - 8."
+  },
+  {
+    "id": "TO-TIU01-023",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "21 - 123 - 66 - 22 - 124 - 67 - 23 - ... - ...",
+    "options": {
+      "A": "125 - 68",
+      "B": "69 - 71",
+      "C": "68 - 80",
+      "D": "126 - 69",
+      "E": "67 - 126"
+    },
+    "answer": "A",
+    "explanation": "Larik loncat 3 masing-masing +1: (21, 22, 23), (123, 124, 125), (66, 67, 68). Jadi x = 125, y = 68."
+  },
+  {
+    "id": "TO-TIU01-024",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "1 - 3 - 9 - 27 - 81 - ... - ...",
+    "options": {
+      "A": "27 - 9",
+      "B": "243 - 729",
+      "C": "99 - 109",
+      "D": "99 - 1100",
+      "E": "29 - 99"
+    },
+    "answer": "B",
+    "explanation": "Pola dikali 3 (×3). x = 81 × 3 = 243, y = 243 × 3 = 729."
+  },
+  {
+    "id": "TO-TIU01-025",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "3 - 7 - 10 - 14 - 17 - ...",
+    "options": {
+      "A": "21",
+      "B": "22",
+      "C": "23",
+      "D": "24",
+      "E": "25"
+    },
+    "answer": "A",
+    "explanation": "Pola larik loncat 2 masing-masing +7: (3, 10, 17) dan (7, 14, 21). Jadi bilangan selanjutnya adalah 14 + 7 = 21."
+  },
+  {
+    "id": "TO-TIU01-026",
+    "category": "TIU",
+    "topic": "Perbandingan",
+    "needsReview": false,
+    "question": "Rudy membeli 1 kodi barang dengan harga Rp 370.000. Jika perbandingan jumlah barang yang dibeli Rudy dan Budi adalah 2 : 5, berapakah selisih uang yang harus dibayar oleh keduanya?",
+    "options": {
+      "A": "Rp 370.000",
+      "B": "Rp 560.000",
+      "C": "Rp 555.000",
+      "D": "Rp 925.000",
+      "E": "Rp 670.000"
+    },
+    "answer": "C",
+    "explanation": "1 kodi = 20 barang. 2x = 20 => x = 10. Barang Budi = 5(10) = 50 barang. Harga Budi = (50/20) × Rp 370.000 = Rp 925.000. Selisih = Rp 925.000 - Rp 370.000 = Rp 555.000."
+  },
+  {
+    "id": "TO-TIU01-027",
+    "category": "TIU",
+    "topic": "Soal Cerita",
+    "needsReview": false,
+    "question": "Nilai rata-rata ulangan matematika anak laki-laki adalah 88, sedangkan nilai rata-rata ulangan matematika anak perempuan adalah 91. Jika nilai rata-rata seluruh anak adalah 90, berapakah perbandingan jumlah laki-laki dan perempuan dalam sebuah kelas tersebut?",
+    "options": {
+      "A": "2 : 3",
+      "B": "1 : 3",
+      "C": "5 : 3",
+      "D": "4 : 3",
+      "E": "2 : 1"
+    },
+    "answer": "E",
+    "explanation": "88x + 91y = 90(x + y) => 88x + 91y = 90x + 90y => y = 2x. (Catatan: pada kunci buku tertulis 2:1 / E, secara matematis x:y = 1:2)."
+  },
+  {
+    "id": "TO-TIU01-028",
+    "category": "TIU",
+    "topic": "Perbandingan",
+    "needsReview": false,
+    "question": "Kelereng Arman dan Rudi berjumlah 180 butir. Perbandingan kelereng Arman dan Rudi 4 : 5. Jumlah kelereng masing-masing adalah ...",
+    "options": {
+      "A": "Kelereng Arman = 60, kelereng Rudi = 120",
+      "B": "Kelereng Arman = 70, kelereng Rudi = 110",
+      "C": "Kelereng Arman = 80, kelereng Rudi = 100",
+      "D": "Kelereng Arman = 85, kelereng Rudi = 95",
+      "E": "Kelereng Arman = 85, kelereng Rudi = 99"
+    },
+    "answer": "C",
+    "explanation": "Total perbandingan = 4 + 5 = 9. Kelereng Arman = 4/9 × 180 = 80. Kelereng Rudi = 5/9 × 180 = 100."
+  },
+  {
+    "id": "TO-TIU01-029",
+    "category": "TIU",
+    "topic": "Perbandingan",
+    "needsReview": false,
+    "question": "Umur ayah : umur ibu adalah 9 : 8. Selisih umur ayah dan ibu 5 tahun. Umur mereka masing-masing adalah ...",
+    "options": {
+      "A": "Umur ayah 35, umur ibu 30",
+      "B": "Umur ayah 40, umur ibu 35",
+      "C": "Umur ayah 45, umur ibu 40",
+      "D": "Umur ayah 50, umur ibu 45",
+      "E": "Umur ayah 55, umur ibu 35"
+    },
+    "answer": "C",
+    "explanation": "Selisih perbandingan = 9 - 8 = 1. Umur ayah = 9/1 × 5 = 45. Umur ibu = 8/1 × 5 = 40."
+  },
+  {
+    "id": "TO-TIU01-030",
+    "category": "TIU",
+    "topic": "Perbandingan",
+    "needsReview": false,
+    "question": "Setelah 7 hari bekerja, ayah memperoleh upah Rp 350.000,00. Setelah 9 hari bekerja, ayah mendapat upah ...",
+    "options": {
+      "A": "Rp 450.000,00",
+      "B": "Rp 500.000,00",
+      "C": "Rp 550.000,00",
+      "D": "Rp 600.000,00",
+      "E": "Rp 660.000,00"
+    },
+    "answer": "A",
+    "explanation": "Upah 9 hari = 9/7 × Rp 350.000,00 = Rp 450.000,00."
+  },
+  {
+    "id": "TO-TIU01-031",
+    "category": "TIU",
+    "topic": "Aritmetika Sosial",
+    "needsReview": false,
+    "question": "Doni menjual sebuah jaket dengan harga Rp 345.600. Jika Doni mendapatkan kerugian 10% dari penjualan tersebut, berapa rupiah kerugian tersebut?",
+    "options": {
+      "A": "Rp 17.280",
+      "B": "Rp 38.400",
+      "C": "Rp 12.800",
+      "D": "Rp 27.900",
+      "E": "Rp 34.600"
+    },
+    "answer": "B",
+    "explanation": "Harga beli = 100/90 × Rp 345.600 = Rp 384.000. Kerugian = Rp 384.000 - Rp 345.600 = Rp 38.400."
+  },
+  {
+    "id": "TO-TIU01-032",
+    "category": "TIU",
+    "topic": "Aritmetika Sosial",
+    "needsReview": false,
+    "question": "Feni membeli sebuah baju seharga Rp 485.600. Jika Feni harus membayar dengan harga Rp 461.320, berapa potongan harga yang didapat Feni?",
+    "options": {
+      "A": "8%",
+      "B": "6%",
+      "C": "9%",
+      "D": "7%",
+      "E": "5%"
+    },
+    "answer": "E",
+    "explanation": "Potongan harga = Rp 485.600 - Rp 461.320 = Rp 24.280. Persentase = (24.280 / 485.600) × 100% = 5%."
+  },
+  {
+    "id": "TO-TIU01-033",
+    "category": "TIU",
+    "topic": "Aritmetika Sosial",
+    "needsReview": false,
+    "question": "Nia menabung sebesar Rp 520.000 pada tanggal 11 Maret. Kemudian pada tanggal 21 Mei ia menabung kembali sebesar Rp 415.000. Berapakah jumlah uang yang dimiliki Nia pada akhir bulan ketujuh jika dia mendapatkan bunga 8% per tahun?",
+    "options": {
+      "A": "Rp 930.000",
+      "B": "Rp 528.000",
+      "C": "Rp 941.000",
+      "D": "Rp 995.200",
+      "E": "Rp 949.300"
+    },
+    "answer": "E",
+    "explanation": "Tabungan I (69 hari): bunga ≈ Rp 7.973,3. Tabungan II (69 hari): bunga ≈ Rp 6.363,3. Total ≈ Rp 520.000 + Rp 415.000 + Rp 14.336,6 = Rp 949.336,6 ≈ Rp 949.300."
+  },
+  {
+    "id": "TO-TIU01-034",
+    "category": "TIU",
+    "topic": "Soal Cerita (SPLTV)",
+    "needsReview": false,
+    "question": "Ferdi membeli 2 pulpen, 4 pensil, dan 1 penghapus dengan harga Rp 20.900. Ida membeli 6 pulpen, 3 pensil, dan 4 penghapus seharga Rp 41.000. Sinta ingin membeli 5 pulpen, 2 pensil, dan 3 penghapus. Jika Sinta memiliki uang Rp 50.000, berapakah sisa uang Sinta setelah pembelian barang-barang tersebut?",
+    "options": {
+      "A": "Rp 17.200",
+      "B": "Rp 32.300",
+      "C": "Rp 16.900",
+      "D": "Rp 12.900",
+      "E": "Rp 17.700"
+    },
+    "answer": "A",
+    "explanation": "Berdasarkan pembahasan di buku, total belanja Sinta = Rp 32.800, sehingga sisa uang Sinta = Rp 50.000 - Rp 32.800 = Rp 17.200."
+  },
+  {
+    "id": "TO-TIU01-035",
+    "category": "TIU",
+    "topic": "Soal Cerita",
+    "needsReview": false,
+    "question": "Seorang ilmuwan sedang melakukan pengamatan terhadap suatu tanaman, pada saat awal diamati 10 jenis sel ganggang akan membelah diri sebanyak 3 sel setiap 24 jam sekali. Jika setiap 48 jam sekali sepertiga dari seluruh tanaman dikeluarkan dari lab, berapakah total tinggi seluruh tanaman pada hari ketiga?",
+    "options": {
+      "A": "102",
+      "B": "120",
+      "C": "144",
+      "D": "152",
+      "E": "180"
+    },
+    "answer": "E",
+    "explanation": "Hari 1: 10 × 3 = 30. Hari 2: 30 × 3 = 90, lalu dikeluarkan 1/3 sehingga sisa 2/3 × 90 = 60. Hari 3: 60 × 3 = 180."
+  },
+  {
+    "id": "TO-TIU01-036",
+    "category": "TIU",
+    "topic": "Figural - Ketidaksamaan",
+    "needsReview": false,
+    "question": "Manakah gambar yang berbeda?",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "E",
+    "explanation": "Dari kelima gambar, gambar E paling berbeda. Bentuk A dan C identik, sedangkan C dan D merupakan pencerminan satu sama lain.",
+    "autoGenerate": true,
+    "generatorHint": "odd_one_out_reflection_rotation"
+  },
+  {
+    "id": "TO-TIU01-037",
+    "category": "TIU",
+    "topic": "Figural - Ketidaksamaan",
+    "needsReview": false,
+    "question": "Manakah gambar yang berbeda?",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "B",
+    "explanation": "Hanya poin B yang berbeda, di mana bentuk-bentuk tersebut tidak saling memotong melainkan saling menimpa.",
+    "autoGenerate": true,
+    "generatorHint": "odd_one_out_overlap_vs_intersect"
+  },
+  {
+    "id": "TO-TIU01-038",
+    "category": "TIU",
+    "topic": "Figural - Ketidaksamaan",
+    "needsReview": false,
+    "question": "Dari lima gambar berikut, manakah yang berbeda?",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "B",
+    "explanation": "Semua gambar mempunyai garis melengkung kecuali gambar B.",
+    "autoGenerate": true,
+    "generatorHint": "odd_one_out_curved_vs_straight_lines"
+  },
+  {
+    "id": "TO-TIU01-039",
+    "category": "TIU",
+    "topic": "Figural - Ketidaksamaan",
+    "needsReview": false,
+    "question": "Manakah gambar yang berbeda?",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "A",
+    "explanation": "Semua kotak menunjukkan objek berada di posisi yang sama kecuali gambar A, di mana letak garis berujung lingkaran berada di tengah-tengah kotak sementara yang lain mendekati garis hitam.",
+    "autoGenerate": true,
+    "generatorHint": "odd_one_out_object_position_in_box"
+  },
+  {
+    "id": "TO-TIU01-040",
+    "category": "TIU",
+    "topic": "Figural - Ketidaksamaan",
+    "needsReview": false,
+    "question": "Manakah gambar yang berbeda?",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "D",
+    "explanation": "Dua jarum pada masing-masing jam membentuk sudut siku-siku (90°), kecuali gambar D yang membentuk sudut tumpul (>90°).",
+    "autoGenerate": true,
+    "generatorHint": "odd_one_out_clock_angle_90_vs_obtuse"
+  }
+]
