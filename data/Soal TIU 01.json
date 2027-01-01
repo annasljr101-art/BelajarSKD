@@ -176,69 +176,69 @@
     "explanation": "Opsi A salah karena sambutan seharusnya sebelum doa. Opsi B salah karena penghargaan sebaiknya setelah band agar undangan tidak keluar sebelum band selesai. Opsi C dan D salah karena doa dibacakan setelah ramah tamah. Jadi, tidak ada pilihan jawaban yang benar."
   },
   {
-  "id": "TO-TIU01-012",
-  "category": "TIU",
-  "topic": "Analitis",
-  "needsReview": false,
-  "question": "Sebuah arsiparis harus membacakan lima surat dinas secara berurutan dari posisi 1 sampai 5: Surat A, B, C, D, dan E. Diketahui: (1) Surat E dibacakan lebih awal daripada Surat C; (2) Surat D tidak boleh bersebelahan dengan Surat E; (3) Surat B harus berada di antara Surat D dan Surat A (tidak harus bersebelahan); (4) jika Surat C di posisi ke-2, maka Surat A di posisi ke-5. Jika Surat E di posisi 1 dan Surat C di posisi 2, susunan yang tepat adalah...",
-  "options": {
-    "A": "E - C - B - D - A",
-    "B": "E - C - D - B - A",
-    "C": "E - B - C - D - A",
-    "D": "E - D - C - B - A",
-    "E": "E - C - A - B - D"
+    "id": "TO-TIU01-012",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": false,
+    "question": "Sebuah arsiparis harus membacakan lima surat dinas secara berurutan dari posisi 1 sampai 5: Surat A, B, C, D, dan E. Diketahui: (1) Surat E dibacakan lebih awal daripada Surat C; (2) Surat D tidak boleh bersebelahan dengan Surat E; (3) Surat B harus berada di antara Surat D dan Surat A (tidak harus bersebelahan); (4) jika Surat C di posisi ke-2, maka Surat A di posisi ke-5. Jika Surat E di posisi 1 dan Surat C di posisi 2, susunan yang tepat adalah...",
+    "options": {
+      "A": "E - C - B - D - A",
+      "B": "E - C - D - B - A",
+      "C": "E - B - C - D - A",
+      "D": "E - D - C - B - A",
+      "E": "E - C - A - B - D"
+    },
+    "answer": "B",
+    "explanation": "E (1) dan C (2) memenuhi syarat (1) dan (4) karena A di posisi 5. D (3) tidak bersebelahan dengan E (syarat 2), dan B (4) berada di antara D dan A (syarat 3). Opsi A melanggar syarat (3); C dan D melanggar posisi C serta syarat (2) pada D; E melanggar syarat (3) dan (4)."
   },
-  "answer": "B",
-  "explanation": "E (1) dan C (2) memenuhi syarat (1) dan (4) karena A di posisi 5. D (3) tidak bersebelahan dengan E (syarat 2), dan B (4) berada di antara D dan A (syarat 3). Opsi A melanggar syarat (3); C dan D melanggar posisi C serta syarat (2) pada D; E melanggar syarat (3) dan (4)."
-}
   {
-  "id": "TO-TIU01-013",
-  "category": "TIU",
-  "topic": "Analitis",
-  "needsReview": false,
-  "question": "Lima pembaca(Farhan, Irvan, Meta, Mayang, dan Sonya)dibagi ke dalam kelompok diskusi beranggotakan tiga orang dengan aturan: (1) Meta dan Sonya tidak sekelompok jika Farhan absen; (2) Irvan hanya bersama Mayang dan menolak satu kelompok dengan Farhan; (3) jika Mayang mengoordinasi kelompok Nonfiksi, susunan inti wajib memuat Irvan dan Sonya. Apabila Mayang mengoordinasi Nonfiksi tanpa Farhan, kombinasi tiga anggota yang paling tepat adalah...",
-  "options": {
-    "A": "Farhan - Sonya - Mayang",
-    "B": "Farhan - Irvan - Sonya",
-    "C": "Mayang - Irvan - Sonya",
-    "D": "Irvan - Meta - Mayang",
-    "E": "Farhan - Meta - Irvan"
+    "id": "TO-TIU01-013",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": false,
+    "question": "Lima pembaca (Farhan, Irvan, Meta, Mayang, dan Sonya)dibagi ke dalam kelompok diskusi beranggotakan tiga orang dengan aturan: (1) Meta dan Sonya tidak sekelompok jika Farhan absen; (2) Irvan hanya bersama Mayang dan menolak satu kelompok dengan Farhan; (3) jika Mayang mengoordinasi kelompok Nonfiksi, susunan inti wajib memuat Irvan dan Sonya. Apabila Mayang mengoordinasi Nonfiksi tanpa Farhan, kombinasi tiga anggota yang paling tepat adalah...",
+    "options": {
+      "A": "Farhan - Sonya - Mayang",
+      "B": "Farhan - Irvan - Sonya",
+      "C": "Mayang - Irvan - Sonya",
+      "D": "Irvan - Meta - Mayang",
+      "E": "Farhan - Meta - Irvan"
+    },
+    "answer": "C",
+    "explanation": "Opsi C memuat Mayang, Irvan, dan Sonya sesuai syarat (2) dan (3) tanpa konflik Farhan-Irvan. Opsi A dan E melanggar pelibatan Farhan/konflik Irvan; Opsi B melanggar aturan (2); Opsi D tidak memenuhi syarat (3) karena menghilangkan Sonya."
   },
-  "answer": "C",
-  "explanation": "Opsi C memuat Mayang, Irvan, dan Sonya sesuai syarat (2) dan (3) tanpa konflik Farhan-Irvan. Opsi A dan E melanggar pelibatan Farhan/konflik Irvan; Opsi B melanggar aturan (2); Opsi D tidak memenuhi syarat (3) karena menghilangkan Sonya."
-}
   {
-  "id": "TO-TIU01-014",
-  "category": "TIU",
-  "topic": "Analitis",
-  "needsReview": false,
-  "question": "Heldy menyusun urutan sarapan dari lima makanan: apel, roti gandum, pisang, telur rebus, dan yogurt. Aturannya: (1) pisang mendahului roti gandum dan yogurt; (2) telur rebus setelah apel dan pisang; (3) apel tidak boleh pertama jika yogurt mendahului roti gandum; (4) jika yogurt tepat sebelum roti gandum, pisang wajib menjadi makanan pertama. Pada kondisi tersebut, makanan pertama yang disantap Heldy adalah...",
-  "options": {
-    "A": "Apel",
-    "B": "Roti gandum",
-    "C": "Telur rebus",
-    "D": "Pisang",
-    "E": "Yogurt"
+    "id": "TO-TIU01-014",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": false,
+    "question": "Heldy menyusun urutan sarapan dari lima makanan: apel, roti gandum, pisang, telur rebus, dan yogurt. Aturannya: (1) pisang mendahului roti gandum dan yogurt; (2) telur rebus setelah apel dan pisang; (3) apel tidak boleh pertama jika yogurt mendahului roti gandum; (4) jika yogurt tepat sebelum roti gandum, pisang wajib menjadi makanan pertama. Pada kondisi tersebut, makanan pertama yang disantap Heldy adalah...",
+    "options": {
+      "A": "Apel",
+      "B": "Roti gandum",
+      "C": "Telur rebus",
+      "D": "Pisang",
+      "E": "Yogurt"
+    },
+    "answer": "D",
+    "explanation": "Berdasarkan syarat (4) dan (1), pisang wajib menjadi makanan pertama ketika yogurt berada tepat sebelum roti gandum. Opsi A melanggar syarat (3)-(4); B dan C melanggar prasyarat urutan (1)-(2); E melanggar posisi pembuka pada syarat (1) dan (4)."
   },
-  "answer": "D",
-  "explanation": "Berdasarkan syarat (4) dan (1), pisang wajib menjadi makanan pertama ketika yogurt berada tepat sebelum roti gandum. Opsi A melanggar syarat (3)-(4); B dan C melanggar prasyarat urutan (1)-(2); E melanggar posisi pembuka pada syarat (1) dan (4)."
-}
   {
-  "id": "TO-TIU01-015",
-  "category": "TIU",
-  "topic": "Analitis",
-  "needsReview": false,
-  "question": "Tiga kandidat—Nunung, Nind, dan Andre—dinilai tanpa nilai kembar dengan aturan: (1) Nunung lebih tinggi dari Nind dan Nind lebih tinggi dari Andre; (2) pengurangan seragam tidak mengubah selisih relatif; (3) rapat sah hanya jika Andre tidak melampaui Nind. Pada rapat yang sah, kesimpulan peringkat yang paling tepat adalah...",
-  "options": {
-    "A": "Andre berada di puncak peringkat, diikuti Nind, lalu Nunung di posisi terbawah",
-    "B": "Nunung berada di peringkat pertama, Nind di tengah, dan Andre di posisi terakhir",
-    "C": "Nind berada di peringkat tertinggi, Nunung di tengah, dan Andre di posisi terendah",
-    "D": "Nunung dan Nind berbagi posisi teratas karena koreksi seragam meniadakan selisihnya",
-    "E": "Peringkat akhir tidak dapat disimpulkan selama nilai absolut masing-masing kandidat belum diumumkan"
+    "id": "TO-TIU01-015",
+    "category": "TIU",
+    "topic": "Analitis",
+    "needsReview": false,
+    "question": "Tiga kandidat—Nunung, Nind, dan Andre—dinilai tanpa nilai kembar dengan aturan: (1) Nunung lebih tinggi dari Nind dan Nind lebih tinggi dari Andre; (2) pengurangan seragam tidak mengubah selisih relatif; (3) rapat sah hanya jika Andre tidak melampaui Nind. Pada rapat yang sah, kesimpulan peringkat yang paling tepat adalah...",
+    "options": {
+      "A": "Andre berada di puncak peringkat, diikuti Nind, lalu Nunung di posisi terbawah",
+      "B": "Nunung berada di peringkat pertama, Nind di tengah, dan Andre di posisi terakhir",
+      "C": "Nind berada di peringkat tertinggi, Nunung di tengah, dan Andre di posisi terendah",
+      "D": "Nunung dan Nind berbagi posisi teratas karena koreksi seragam meniadakan selisihnya",
+      "E": "Peringkat akhir tidak dapat disimpulkan selama nilai absolut masing-masing kandidat belum diumumkan"
+    },
+    "answer": "B",
+    "explanation": "Berdasarkan transitivitas Nunung > Nind > Andre dan invariansi terhadap koreksi seragam, opsi B paling tepat. Opsi A membalikkan urutan; C melanggar Nunung > Nind; D dan E keliru secara logika komparatif."
   },
-  "answer": "B",
-  "explanation": "Berdasarkan transitivitas Nunung > Nind > Andre dan invariansi terhadap koreksi seragam, opsi B paling tepat. Opsi A membalikkan urutan; C melanggar Nunung > Nind; D dan E keliru secara logika komparatif."
-}
   {
     "id": "TO-TIU01-016",
     "category": "TIU",
