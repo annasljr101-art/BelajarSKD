@@ -6,11 +6,11 @@
     "needsReview": true,
     "question": "Pakaian berhubungan dengan ..., sebagaimana ... berhubungan dengan botak.",
     "options": {
-      "A": "[Perlu verifikasi scan]",
-      "B": "[Perlu verifikasi scan]",
-      "C": "mode - wig/rambut kepala",
-      "D": "[Perlu verifikasi scan]",
-      "E": "[Perlu verifikasi scan]"
+      "A": "Pakaian - Mode",
+      "B": "Sepatu - Sol",
+      "C": "Wig - Rambut kepala",
+      "D": "Topi - Kepala",
+      "E": "Kacamata - Lensa"
     },
     "answer": "C",
     "explanation": "Pakaian berkembang karena mode sebagaimana wig/rambut kepala dikembangkan untuk menutupi botak."
@@ -22,10 +22,10 @@
     "needsReview": true,
     "question": "Tiang gawang berhubungan dengan ..., sebagaimana ... berhubungan dengan panggung.",
     "options": {
-      "A": "[Perlu verifikasi scan]",
-      "B": "[Perlu verifikasi scan]",
-      "C": "[Perlu verifikasi scan]",
-      "D": "[Perlu verifikasi scan]",
+      "A": "Stadion - Penonton",
+      "B": "Kelas - Papan tulis",
+      "C": "Bioskop - Layar",
+      "D": "Panggung - Tirai",
       "E": "lapangan bola - dekorasi"
     },
     "answer": "E",
