@@ -308,6 +308,16 @@
     .status-pass { color: var(--ok); font-weight: 700; }
     .status-fail { color: var(--bad); font-weight: 700; }
     .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+
+    .mixed-frac {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18em;
+      vertical-align: middle;
+    }
+    math {
+      font-size: 0.95em;
+    }
   </style>
 </head>
 <body>
@@ -514,6 +524,34 @@
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toMathMLFractions(text) {
+      if (typeof text !== "string") return "";
+      let out = text.replace(
+        /(?<!\S)(\d+)\s+(\d+)\s*\/\s*(\d+)(?!\S)/g,
+        (_, whole, num, den) =>
+          `<span class="mixed-frac">${whole}<math aria-label="${whole} ${num} per ${den}"><mfrac><mn>${num}</mn><mn>${den}</mn></mfrac></math></span>`
+      );
+      out = out.replace(
+        /(?<![\w./-])(\d+)\s*\/\s*(\d+)(?![\w./-])/g,
+        (_, num, den) =>
+          `<math aria-label="${num} per ${den}"><mfrac><mn>${num}</mn><mn>${den}</mn></mfrac></math>`
+      );
+      return out;
+    }
+
+    function formatMathText(text) {
+      return toMathMLFractions(escapeHtml(text));
     }
 
     function makeNumericOptions(correctVal, stepPool = [2, 3, 4, 5, 6, 8, 10]) {
@@ -981,9 +1019,9 @@
             <strong>Kantong ${idx}. [${q.category} — ${q.topic}]</strong><br/>
             <span class="badge meta">ID: <strong>${q.id || "-"}</strong></span>
             <span class="badge meta">Bank: <strong>${bankLabel}</strong></span><br/>
-            ${q.question}<br/>
+            ${formatMathText(q.question)}<br/>
             <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
-            <span>${q.explanation || ""}</span>
+            <span>${formatMathText(q.explanation || "")}</span>
           `;
         };
       });
@@ -1076,7 +1114,7 @@
       const pkg = CMS_PACKAGES.find((p) => p.slug === state.packageId);
       $("qBank").textContent = q.bankSource || (pkg ? pkg.title : (q.isGenerated ? "Generator Otomatis" : "data/*.json"));
       $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
-      $("qText").textContent = q.question;
+      $("qText").innerHTML = formatMathText(q.question);
 
       const drawer = $("qPassageDrawer");
       if (q.passage) { $("qPassageContent").textContent = q.passage; drawer.open = false; drawer.classList.remove("hidden"); }
@@ -1101,13 +1139,13 @@
         if (isChecked) {
           if (q.category === "TKP") {
             const pts = Number(q.scores?.[key] ?? 0);
-            btn.textContent = `${key}. ${text}  [Skor: ${pts}]`;
+            btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}  [Skor: ${pts}]`;
             if (pts === 5) btn.classList.add("correct");
           } else {
             if (isFigural) {
               btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
             } else {
-              btn.textContent = `${key}. ${text}`;
+              btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}`;
             }
             if (key === q.answer) btn.classList.add("correct");
             else if (selectedKey === key) btn.classList.add("wrong");
@@ -1116,7 +1154,7 @@
           if (isFigural) {
             btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
           } else {
-            btn.textContent = `${key}. ${text}`;
+            btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}`;
           }
         }
         btn.onclick = () => { state.answers[q.id] = key; renderQuestion(); renderNav(); };
@@ -1127,7 +1165,7 @@
       const exp = $("practiceExplanation");
       if (isChecked) {
         exp.classList.remove("hidden");
-        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${q.explanation || ""}` : `<strong>Kunci: ${q.answer}</strong><br/>${q.explanation || ""}`;
+        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${formatMathText(q.explanation || "")}` : `<strong>Kunci: ${q.answer}</strong><br/>${formatMathText(q.explanation || "")}`;
       } else exp.classList.add("hidden");
     }
 
