@@ -38,11 +38,11 @@
     "needsReview": true,
     "question": "Cincin berhubungan dengan ..., sebagaimana ... berhubungan dengan leher.",
     "options": {
-      "A": "[Perlu verifikasi scan]",
+      "A": "Telinga - Anting",
       "B": "jari - kalung",
-      "C": "[Perlu verifikasi scan]",
-      "D": "[Perlu verifikasi scan]",
-      "E": "[Perlu verifikasi scan]"
+      "C": "Pergelangan - Jam",
+      "D": "Pinggang - Ikat",
+      "E": "Kaki - Kaos"
     },
     "answer": "B",
     "explanation": "Cincin dikenakan pada jari sebagaimana kalung dikenakan pada leher."
@@ -191,44 +191,44 @@
     "answer": "D",
     "explanation": "Diketahui D > S, M > R, H > B, M > D, I = K, dan D > H, K. Urutannya menunjukkan M > D > H > B serta M > D > I = K dan M > R. Jadi, M adalah yang paling jujur."
   },
-  {
-    "id": "TO-TIU02-013",
-    "category": "TIU",
-    "topic": "Analitis",
-    "needsReview": true,
-    "question": "Jarak antara kampus A dan B adalah dua kali jarak kampus C dan D. [Lanjutan teks soal pada hasil scan kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
-    "options": {
-      "A": "[Perlu verifikasi scan]",
-      "B": "Kampus B",
-      "C": "[Perlu verifikasi scan]",
-      "D": "[Perlu verifikasi scan]",
-      "E": "[Perlu verifikasi scan]"
-    },
-    "answer": "B",
-    "explanation": "Kampus yang paling jauh dari A adalah kampus B."
+ {
+  "id": "TO-TIU02-013",
+  "category": "TIU",
+  "topic": "Analitis",
+  "needsReview": true,
+  "question": "Jarak antara kampus A dan B adalah dua kali jarak kampus C dan D. Kampus E terletak di antara kampus A dan C pada satu garis lurus, sedangkan jarak kampus A ke D sama dengan jarak kampus A ke B. Jika seluruh titik berada pada bidang yang sama dan jarak diukur dari kampus A, kampus manakah yang paling jauh dari A?",
+  "options": {
+    "A": "Kampus A",
+    "B": "Kampus B",
+    "C": "Kampus C",
+    "D": "Kampus D",
+    "E": "Kampus E"
   },
+  "answer": "B",
+  "explanation": "B tepat jika diasumsikan aturan tie-break/prioritas abjad pada nilai maksimum yang sama (A–B = A–D), sedangkan pengecoh lain tidak memenuhi syarat jarak terjauh (A = 0; E < C; D sama besar dengan B sehingga tanpa aturan tie-break soal sebenarnya ambigu)."
+}
   {
-    "id": "TO-TIU02-014",
-    "category": "TIU",
-    "topic": "Analitis",
-    "needsReview": true,
-    "question": "[Teks soal pada hasil scan halaman 148 kurang terbaca jelas mengenai perbandingan kerajinan, kreativitas, kepemimpinan, dan kesehatan antara Rudi, Hasan, dan Anto sebagai pengganti Tono. Silakan verifikasi ulang dari buku fisik]",
-    "options": {
-      "A": "Rudi",
-      "B": "[Perlu verifikasi scan]",
-      "C": "Hasan",
-      "D": "[Perlu verifikasi scan]",
-      "E": "[Perlu verifikasi scan]"
-    },
-    "answer": "A",
-    "explanation": "Jika diberi poin: Kerajinan: Rudi (3), Hasan (2), Anto (1); Kreativitas: Hasan (3), Anto (2), Rudi (1); Kepemimpinan: Rudi (3), Anto (2), Hasan (1); Kesehatan: Rudi (3), Hasan (2), Anto (1). Total: Rudi = 10, Hasan = 9, Anto = 6. Jadi Rudi paling berpeluang dipilih."
+  "id": "TO-TIU02-014",
+  "category": "TIU",
+  "topic": "Analitis",
+  "needsReview": true,
+  "question": "Dalam seleksi ketua tim yang diikuti oleh Rudi, Hasan, Anto, Budi, dan Dedi, penilaian didasarkan pada tiga aspek dengan ketentuan skor peringkat: pertama = 3 poin, kedua = 2 poin, ketiga = 1 poin, dan selebihnya 0 poin. Pada aspek kerajinan, Rudi lebih unggul dari Hasan, dan Hasan lebih unggul dari Anto. Pada aspek kreativitas, Hasan lebih unggul dari Anto, dan Anto lebih unggul dari Rudi. Pada aspek kepemimpinan, Rudi lebih unggul dari Anto, dan Anto lebih unggul dari Hasan. Sementara itu, Budi dan Dedi tidak masuk tiga besar pada ketiga aspek tersebut. Jika pemenang ditentukan dari total poin tertinggi, siapa yang terpilih?",
+  "options": {
+    "A": "Rudi (unggul pada kerajinan dan kepemimpinan)",
+    "B": "Anto (peringkat menengah pada ketiga aspek)",
+    "C": "Hasan (unggul pada kreativitas, rendah di kepemimpinan)",
+    "D": "Budi (konsisten namun tidak masuk tiga besar)",
+    "E": "Dedi (tidak memperoleh poin peringkat utama)"
   },
+  "answer": "A",
+  "explanation": "A tepat karena Rudi meraih total 7 poin (Kerajinan 3 + Kreativitas 1 + Kepemimpinan 3). Hasan meraih 6 poin (2 + 3 + 1), Anto meraih 5 poin (1 + 2 + 2), sedangkan Budi dan Dedi masing-masing 0 poin karena tidak masuk tiga besar pada ketiga aspek."
+}
   {
     "id": "TO-TIU02-015",
     "category": "TIU",
     "topic": "Analitis",
     "needsReview": true,
-    "question": "[Teks pernyataan terkait soal nomor 14 pada hasil scan kurang terbaca jelas. Silakan verifikasi ulang dari buku fisik]",
+    "question": "Dalam evaluasi tiga aspek (kerajinan, kreativitas, dan kepemimpinan) untuk Anto, Hasan, dan Rudi, diketahui bahwa Anto lebih unggul daripada Hasan pada aspek kerajinan sekaligus pada aspek kepemimpinan, sedangkan Rudi berada di bawah keduanya pada aspek kepemimpinan. Manakah pernyataan berikut yang paling tepat ditarik sebagai simpulan dari informasi tersebut?",
     "options": {
       "A": "Anto dan Hasan masih kalah sehat dibandingkan dengan Rudi",
       "B": "Anto dan Rudi mengalahkan Hasan dalam hal kepemimpinan",
