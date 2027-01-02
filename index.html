@@ -497,6 +497,36 @@
 
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
     const STORAGE_PACK_CACHE_KEY = "belajar_skd_pack_cache_v1";
+    const STORAGE_FIGURAL_LEVEL_KEY = "belajar_skd_figural_level_v1";
+    const FIGURAL_MAX_LEVEL = 4;
+
+    function loadFiguralProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_FIGURAL_LEVEL_KEY) || "{}");
+        return {
+          correctCount: Number(raw.correctCount) || 0,
+          level: Math.min(FIGURAL_MAX_LEVEL, Math.max(1, Number(raw.level) || 1))
+        };
+      } catch (_) {
+        return { correctCount: 0, level: 1 };
+      }
+    }
+
+    function saveFiguralProgress(prog) {
+      try {
+        localStorage.setItem(STORAGE_FIGURAL_LEVEL_KEY, JSON.stringify(prog));
+      } catch (_) {}
+    }
+
+    function recordFiguralResult(isCorrect) {
+      const prog = loadFiguralProgress();
+      if (isCorrect) {
+        prog.correctCount += 1;
+        prog.level = Math.min(FIGURAL_MAX_LEVEL, 1 + Math.floor(prog.correctCount / 5));
+        saveFiguralProgress(prog);
+      }
+      return prog;
+    }
     const letters = ["A", "B", "C", "D", "E"];
     const $ = (id) => document.getElementById(id);
 
@@ -629,42 +659,54 @@
       return Boolean(q.autoGenerate || q.auto_generate || q.isFigural || q.is_figural || topic.includes("figural") || hint.includes("odd_one_out"));
     }
 
-    function figuralTileSvg(kind, variant) {
+    function figuralTileSvg(kind, variant, level = 1) {
       const stroke = "#e2e8f0";
       const accent = "#38bdf8";
-      const warn = "#f59e0b";
+      const warn = level === 1 ? "#f59e0b" : accent; // Di level >= 2 warna diseragamkan
+      const isOdd = variant === "odd";
+
+      const extraDot = (cx, cy, r = 4) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${stroke}"/>`;
+      const extraLine = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="2"/>`;
+
       if (kind === "curved") {
-        if (variant === "odd") {
-          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><polygon points="50,20 82,76 18,76" fill="none" stroke="${warn}" stroke-width="3"/><line x1="24" y1="54" x2="76" y2="54" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+        if (isOdd) {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><polygon points="50,20 82,76 18,76" fill="none" stroke="${warn}" stroke-width="3"/>${level >= 3 ? extraDot(50, 62, 5) : ""}<line x1="24" y1="54" x2="76" y2="54" stroke="${stroke}" stroke-width="2.5"/>${level >= 4 ? extraLine(50, 20, 50, 76) : ""}</svg>`;
         }
-        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="${accent}" stroke-width="3"/><path d="M24 50 Q50 18 76 50" fill="none" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="${accent}" stroke-width="3"/><path d="M24 50 Q50 18 76 50" fill="none" stroke="${stroke}" stroke-width="2.5"/>${level >= 3 ? extraDot(50, 62, 5) : ""}${level >= 4 ? extraLine(50, 24, 50, 76) : ""}</svg>`;
       }
+
       if (kind === "overlap") {
-        if (variant === "odd") {
-          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="20" width="46" height="46" fill="#1e3a8a" stroke="${stroke}" stroke-width="2.5"/><circle cx="62" cy="62" r="22" fill="#0f766e" stroke="${warn}" stroke-width="2.5"/></svg>`;
+        if (isOdd) {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="20" width="46" height="46" fill="#1e3a8a" stroke="${stroke}" stroke-width="2.5"/><circle cx="62" cy="62" r="22" fill="#0f766e" stroke="${warn}" stroke-width="2.5"/>${level >= 3 ? extraDot(41, 43, 4) : ""}</svg>`;
         }
-        return `<svg viewBox="0 0 100 100" aria-hidden="true"><line x1="20" y1="24" x2="80" y2="76" stroke="${accent}" stroke-width="3.5"/><line x1="80" y1="24" x2="20" y2="76" stroke="${stroke}" stroke-width="3.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="${stroke}" stroke-width="2.5"/></svg>`;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><line x1="20" y1="24" x2="80" y2="76" stroke="${accent}" stroke-width="3.5"/><line x1="80" y1="24" x2="20" y2="76" stroke="${stroke}" stroke-width="3.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="${stroke}" stroke-width="2.5"/>${level >= 3 ? extraDot(50, 22, 4) : ""}</svg>`;
       }
+
       if (kind === "clock") {
-        const deg = variant === "odd" ? 135 : 90;
+        const deg = isOdd ? 135 : 90;
         const rad = (deg - 90) * Math.PI / 180;
         const x2 = (50 + 30 * Math.cos(rad)).toFixed(1);
         const y2 = (50 + 30 * Math.sin(rad)).toFixed(1);
-        return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="50" y1="50" x2="50" y2="18" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${variant === "odd" ? warn : stroke}" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="${stroke}"/></svg>`;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="50" y1="50" x2="50" y2="18" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${isOdd ? warn : stroke}" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="${stroke}"/>${level >= 3 ? extraDot(50, 80, 3) : ""}</svg>`;
       }
+
       if (kind === "position") {
-        const cx = variant === "odd" ? 50 : 74;
-        const cy = variant === "odd" ? 50 : 26;
-        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="12" y1="88" x2="88" y2="12" stroke="${stroke}" stroke-width="2" stroke-dasharray="4 3"/><line x1="25" y1="75" x2="${cx}" y2="${cy}" stroke="${accent}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="7" fill="${variant === "odd" ? warn : stroke}"/></svg>`;
+        const cx = isOdd ? 50 : 74;
+        const cy = isOdd ? 50 : 26;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="12" y1="88" x2="88" y2="12" stroke="${stroke}" stroke-width="2" stroke-dasharray="4 3"/><line x1="25" y1="75" x2="${cx}" y2="${cy}" stroke="${accent}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="7" fill="${isOdd ? warn : stroke}"/>${level >= 4 ? extraDot(25, 25, 4) : ""}</svg>`;
       }
-      const rot = variant === "odd" ? 90 : 0;
-      const flip = variant === "odd" ? " scale(-1,1) translate(-100,0)" : "";
-      return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${rot} 50 50)${flip}"><polygon points="50,16 82,78 50,62 18,78" fill="none" stroke="${variant === "odd" ? warn : accent}" stroke-width="3"/><circle cx="50" cy="48" r="6" fill="${stroke}"/></g></svg>`;
+
+      const rot = level >= 2 ? [0, 90, 180, 270][randInt(0, 3)] : (isOdd ? 90 : 0);
+      const flip = isOdd ? " scale(-1,1) translate(-100,0)" : "";
+      const dotX = level >= 3 ? (isOdd ? 38 : 62) : 50;
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${rot} 50 50)${flip}"><polygon points="50,16 82,78 50,62 18,78" fill="none" stroke="${isOdd ? warn : accent}" stroke-width="3"/><circle cx="${dotX}" cy="48" r="6" fill="${stroke}"/>${level >= 4 ? extraLine(50, 16, 50, 62) : ""}</g></svg>`;
     }
 
     function ensureFiguralGenerated(q) {
       if (!isFiguralQuestion(q)) return q;
       if (q._figuralGenerated && q.optionSvgs) return q;
+      const prog = loadFiguralProgress();
+      const level = prog.level;
       const hint = String(q.generatorHint || q.generator_hint || "").toLowerCase();
       const kind = hint.includes("curved") ? "curved"
         : hint.includes("overlap") ? "overlap"
@@ -676,20 +718,23 @@
       const nextOptions = {};
       letters.forEach((k) => {
         const isOdd = k === oddKey;
-        optionSvgs[k] = figuralTileSvg(kind, isOdd ? "odd" : "same");
-        nextOptions[k] = `Gambar ${k}`; 
+        optionSvgs[k] = figuralTileSvg(kind, isOdd ? "odd" : "same", level);
+        nextOptions[k] = `Gambar ${k}`;
       });
       const hintText = kind === "curved" ? "Hanya satu gambar yang seluruhnya bersisi lurus (tanpa lengkungan)."
         : kind === "overlap" ? "Hanya satu gambar yang tidak saling berpotongan (terpisah/menimpa)."
         : kind === "clock" ? "Jarum jam membentuk sudut berbeda dari empat gambar lainnya."
         : kind === "position" ? "Posisi titik/ujung garis berada di tengah, berbeda dari yang lain."
-        : "Orientasi/pencerminan objek berbeda dari empat gambar lainnya.";
-      q.question = "[Figural Otomatis] Manakah gambar yang berbeda dari kelima pilihan di bawah ini?";
+        : level === 1
+          ? "Orientasi/warna objek berbeda dari empat gambar lainnya."
+          : "Warna diseragamkan; satu gambar merupakan hasil pencerminan atau memiliki posisi titik/elemen internal berbeda.";
+      q.question = `[Figural Otomatis · Level ${level}] Manakah gambar yang berbeda dari kelima pilihan di bawah ini?`;
       q.options = nextOptions;
       q.optionSvgs = optionSvgs;
       q.answer = oddKey;
-      q.explanation = `(Figural digenerate otomatis) Kunci: ${oddKey}. ${hintText}`;
+      q.explanation = `(Figural otomatis Level ${level}) Kunci: ${oddKey}. ${hintText}`;
       q.isGenerated = true;
+      q._figuralLevel = level;
       q._figuralGenerated = true;
       return q;
     }
@@ -1197,7 +1242,16 @@
         let gained = 0;
         if (!userAns) emptyCount++;
         else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
-        else if (q.category === "TIU") { gained = userAns === q.answer ? 5 : 0; tiu += gained; gained === 5 ? correctCount++ : wrongCount++; }
+        else if (q.category === "TIU") {
+          gained = userAns === q.answer ? 5 : 0;
+          tiu += gained;
+          if (gained === 5) {
+            correctCount++;
+            if (isFiguralQuestion(q) && !state.checkedPractice[q.id]) {
+              recordFiguralResult(true);
+            }
+          } else wrongCount++;
+        }
         else { gained = Number(q.scores?.[userAns] ?? 0); tkp += gained; }
         reviewItems.push({ idx: idx + 1, q, userAns, gained });
       });
@@ -1254,7 +1308,16 @@
     };
     $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuestion(); renderNav(); } };
     $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex += 1; renderQuestion(); renderNav(); } };
-    $("checkBtn").onclick = () => { const q = state.sessionQuestions[state.currentIndex]; if (q) { state.checkedPractice[q.id] = true; renderQuestion(); } };
+    $("checkBtn").onclick = () => {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (q) {
+        state.checkedPractice[q.id] = true;
+        if (isFiguralQuestion(q) && state.answers[q.id] === q.answer) {
+          recordFiguralResult(true);
+        }
+        renderQuestion();
+      }
+    };
     $("finishBtn").onclick = openFinishGuard;
     $("cancelFinishBtn").onclick = closeFinishGuard;
     $("confirmFinishBtn").onclick = finishSession;
