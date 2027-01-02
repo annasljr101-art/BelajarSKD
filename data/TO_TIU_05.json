@@ -1,0 +1,615 @@
+{
+  "title": "TO TIU 05",
+  "soal": [
+    {
+      "id": "TO5-TIU-001",
+      "category": "TIU",
+      "topic": "Verbal — Analogi",
+      "question": "Renang berhubungan dengan ..., sebagaimana ... berhubungan dengan jari.",
+      "options": {
+        "A": "kolam - lengan",
+        "B": "air - tangan",
+        "C": "perenang - pemijat",
+        "D": "gaya katak - ibu jari",
+        "E": "olahraga - telunjuk"
+      },
+      "answer": "E",
+      "explanation": "Renang adalah salah satu jenis olahraga sebagaimana telunjuk adalah salah satu jenis jari."
+    },
+    {
+      "id": "TO5-TIU-002",
+      "category": "TIU",
+      "topic": "Verbal — Analogi",
+      "question": "Karyawan berhubungan dengan ..., sebagaimana ... berhubungan dengan turun minum (istirahat).",
+      "options": {
+        "A": "karyawati - pemain",
+        "B": "cuti - sepak bola",
+        "C": "pensiun - haus",
+        "D": "perusahaan - minuman",
+        "E": "manajer - melepas lelah"
+      },
+      "answer": "B",
+      "explanation": "Karyawan istirahat dengan mengambil cuti sebagaimana sepak bola istirahat adalah turun minum (istirahat)."
+    },
+    {
+      "id": "TO5-TIU-003",
+      "category": "TIU",
+      "topic": "Verbal — Analogi",
+      "question": "Rumah sakit berhubungan dengan ..., sebagaimana ... berhubungan dengan kereta api.",
+      "options": {
+        "A": "ambulans - rel",
+        "B": "pasien - masinis",
+        "C": "pasien - stasiun",
+        "D": "dokter - gerbong",
+        "E": "perawat - lokomotif"
+      },
+      "answer": "C",
+      "explanation": "Di rumah sakit ada pasien sebagaimana di stasiun ada kereta api."
+    },
+    {
+      "id": "TO5-TIU-004",
+      "category": "TIU",
+      "topic": "Verbal — Analogi",
+      "question": "Hangat berhubungan dengan ..., sebagaimana ... berhubungan dengan sedang.",
+      "options": {
+        "A": "api - besar",
+        "B": "dingin - sangat kecil",
+        "C": "panas - kecil",
+        "D": "matahari - sangat besar",
+        "E": "panas - ringan"
+      },
+      "answer": "E",
+      "explanation": "Hangat adalah suhu di bawah panas sebagaimana ringan di bawah sedang."
+    },
+    {
+      "id": "TO5-TIU-005",
+      "category": "TIU",
+      "topic": "Verbal — Analogi",
+      "question": "Kapal berhubungan dengan ..., sebagaimana ... berhubungan dengan jeda.",
+      "options": {
+        "A": "air - berhenti sementara",
+        "B": "ikan - kata",
+        "C": "bersandar - perbincangan",
+        "D": "nelayan - bahasa",
+        "E": "pencari ikan - pewawancara"
+      },
+      "answer": "C",
+      "explanation": "Kapal berhenti sebentar adalah bersandar sebagaimana perbincangan berhenti sebentar adalah jeda."
+    },
+    {
+      "id": "TO5-TIU-006",
+      "category": "TIU",
+      "topic": "Verbal — Silogisme",
+      "question": "Jika Tini suka alpukat, maka Diwi suka tomat. Mereka adalah saudara dan Diwi tidak suka tomat namun dia suka alpukat. Jadi...",
+      "options": {
+        "A": "Diwi dan Tini suka alpukat.",
+        "B": "Tini tidak suka alpukat.",
+        "C": "Diwi dan Tini sama-sama tidak suka alpukat.",
+        "D": "Diwi suka yang Tini juga suka.",
+        "E": "Tini suka tomat."
+      },
+      "answer": "B",
+      "explanation": "Berdasarkan hukum silogisme (modus tollens) maka kesimpulannya adalah Tini tidak suka alpukat."
+    },
+    {
+      "id": "TO5-TIU-007",
+      "category": "TIU",
+      "topic": "Verbal — Silogisme",
+      "question": "Semua bunga di taman Keputren berwarna putih. Semua putri suka bunga. Vinny Dwi membawa bunga biru. Jadi...",
+      "options": {
+        "A": "Putri suka bunga biru",
+        "B": "Taman Keputren ada bunga birunya",
+        "C": "Putri tidak suka bunga putih",
+        "D": "Vinny Dwi tidak suka bunga",
+        "E": "Bunga yang dibawa Vinny Dwi bukan dari Keputren"
+      },
+      "answer": "E",
+      "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah bunga yang dibawa Vinny Dwi bukan dari Keputren."
+    },
+    {
+      "id": "TO5-TIU-008",
+      "category": "TIU",
+      "topic": "Verbal — Silogisme",
+      "question": "Jika Tini rajin belajar, maka dia akan memperoleh indeks prestasi yang baik. Kenyataannya Tini tidak rajin belajar. Jadi...",
+      "options": {
+        "A": "Tidak dapat disimpulkan.",
+        "B": "Tini adalah anak yang pintar.",
+        "C": "Semua kesimpulan benar.",
+        "D": "Tini tidak memperoleh indeks prestasi yang baik.",
+        "E": "Tini memperoleh indeks prestasi yang baik."
+      },
+      "answer": "A",
+      "explanation": "Berdasarkan pilihan jawaban yang tersedia (negasi anteseden) maka kesimpulannya adalah tidak dapat disimpulkan."
+    },
+    {
+      "id": "TO5-TIU-009",
+      "category": "TIU",
+      "topic": "Verbal — Silogisme",
+      "question": "Setiap mahasiswi berprestasi pasti terkenal di kampusnya. Setiap mahasiswi yang aktif dalam pembelajaran pasti berprestasi. Sebagian mahasiswi MIPA terkenal di kampusnya. Jadi...",
+      "options": {
+        "A": "Sebagian mahasiswi berprestasi namun tidak terkenal di kampusnya.",
+        "B": "Ada mahasiswi aktif dalam pembelajaran tapi tidak terkenal di kampusnya.",
+        "C": "Seluruh mahasiswi MIPA berprestasi dan terkenal di kampusnya.",
+        "D": "Mahasiswi MIPA yang aktif dalam pembelajaran pasti terkenal di kampusnya.",
+        "E": "Sebagian mahasiswi MIPA yang aktif dalam pembelajaran tidak terkenal di kampusnya."
+      },
+      "answer": "D",
+      "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah mahasiswi MIPA yang aktif dalam pembelajaran pasti terkenal di kampusnya."
+    },
+    {
+      "id": "TO5-TIU-010",
+      "category": "TIU",
+      "topic": "Verbal — Silogisme",
+      "question": "Semua HP ada fasilitas SMS. Sebagian HP ada fasilitas internet. Jadi...",
+      "options": {
+        "A": "Semua yang ada fasilitas internet selalu ada fasilitas SMS.",
+        "B": "Sebagian HP ada fasilitas internet namun tidak ada fasilitas SMS.",
+        "C": "Semua yang ada fasilitas SMS selalu ada fasilitas internet.",
+        "D": "Sebagian HP ada fasilitas SMS dan internet.",
+        "E": "Semua HP ada fasilitas SMS dan internet."
+      },
+      "answer": "D",
+      "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah sebagian HP ada fasilitas SMS dan internet."
+    },
+    {
+      "id": "TO5-TIU-011",
+      "category": "TIU",
+      "topic": "Verbal — Analitis",
+      "question": "Andi menyelesaikan soal SKD lebih cepat daripada Ani. Intan menyelesaikan soal SKD lebih cepat daripada Ina. Windi menyelesaikan soal SKD lebih lambat daripada Ani. Tidak ada peserta ujian SKD CAT CPNS yang menyelesaikan soal secara bersamaan. Jika Ina menyelesaikan soal SKD tidak lebih lambat daripada Ani, maka...",
+      "options": {
+        "A": "Windi menyelesaikan soal SKD tidak lebih lambat daripada Ina",
+        "B": "Ina menyelesaikan soal SKD lebih cepat daripada Andi",
+        "C": "Andi menyelesaikan soal SKD lebih cepat daripada Ina",
+        "D": "Ina menyelesaikan soal SKD lebih cepat daripada Windi",
+        "E": "Windi menyelesaikan soal SKD berbarengan dengan Andi"
+      },
+      "answer": "D",
+      "explanation": "Ina tidak lebih lambat dari Ani berarti Ina lebih cepat daripada Ani. Karena Ani lebih cepat dari Windi, maka Ina menyelesaikan soal SKD lebih cepat daripada Windi."
+    },
+    {
+      "id": "TO5-TIU-012",
+      "category": "TIU",
+      "topic": "Verbal — Analitis",
+      "question": "P adalah seorang anak yang lahir dari pasangan X dan Y. Q adalah anak yang lahir dari pasangan X dan Z. Hubungan antara P dengan Q adalah...",
+      "options": {
+        "A": "Saudara sepupu",
+        "B": "Saudara ipar",
+        "C": "Saudara misan",
+        "D": "Saudara tiri",
+        "E": "Saudara kandung"
+      },
+      "answer": "D",
+      "explanation": "Hubungan antara P dan Q adalah saudara tiri (seayah berbeda ibu)."
+    },
+    {
+      "id": "TO5-TIU-013",
+      "category": "TIU",
+      "topic": "Verbal — Analitis",
+      "question": "Setelah selesai melakukan ujian CAT SKD CPNS, masing-masing peserta memperoleh nilai sebagai berikut. Nilai Ani lebih tinggi dari nilai Banu, tetapi lebih rendah dari nilai Nila. Nilai Nila lebih baik dari nilai Fatur, tetapi lebih rendah dari nilai Sigit. Nilai Fatur lebih tinggi dari nilai Ani. Urutan nilai dari nilai tertinggi adalah...",
+      "options": {
+        "A": "Sigit - Nila - Fatur - Banu - Ani",
+        "B": "Nila - Sigit - Fatur - Ani - Banu",
+        "C": "Sigit - Fatur - Nila - Ani - Banu",
+        "D": "Nila - Ani - Fatur - Banu - Sigit",
+        "E": "Sigit - Nila - Fatur - Ani - Banu"
+      },
+      "answer": "E",
+      "explanation": "Urutan dari tertinggi ke terendah adalah: Sigit > Nila > Fatur > Ani > Banu."
+    },
+    {
+      "id": "TO5-TIU-014",
+      "category": "TIU",
+      "topic": "Verbal — Analitis",
+      "question": "Enam peserta duduk berurutan pada saat ujian wawancara SKB CPNS 2020. Tini tidak bersebelahan dengan Salim atau Tia. Nila duduk di dekat Tia. Tini duduk di dekat Zuhri dan Zuhri duduk di sebelah Nila. Salim tidak ingin didahului Hady dan Hady bersebelahan dengan Tini. Tia duduk di urutan terakhir. Peserta yang duduk di urutan kedua adalah...",
+      "options": {
+        "A": "Zuhri",
+        "B": "Tini",
+        "C": "Salim",
+        "D": "Hady",
+        "E": "Zuhri"
+      },
+      "answer": "D",
+      "explanation": "Urutan duduk dari pertama ke terakhir adalah: Salim, Hady, Tini, Zuhri, Nila, Tia. Jadi peserta yang duduk di urutan kedua adalah Hady."
+    },
+    {
+      "id": "TO5-TIU-015",
+      "category": "TIU",
+      "topic": "Verbal — Analitis",
+      "question": "Pada sebuah meja bundar terdapat 7 kursi dan diduduki oleh 6 orang. A duduk di depan B, C duduk 3 kursi di sebelah kanan B, di sebelah kanan dan kiri B diisi oleh E dan F. Kursi mana yang kosong?",
+      "options": {
+        "A": "Kursi diantara F dan E",
+        "B": "Kursi diantara C dan A",
+        "C": "Kursi diantara B dan A",
+        "D": "Kursi diantara E dan C",
+        "E": "Kursi diantara A dan E"
+      },
+      "answer": "D",
+      "explanation": "Dari susunan melingkar F - A - B - C - E, kursi yang kosong adalah kursi diantara C dan E (atau sebaliknya)."
+    },
+    {
+      "id": "TO5-TIU-016",
+      "category": "TIU",
+      "topic": "Numerik — Berhitung",
+      "question": "Diketahui 16x - 7 = 12x - 5, maka nilai x adalah...",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "1/2"
+      },
+      "answer": "E",
+      "explanation": "16x - 7 = 12x - 5 -> 16x - 12x = -5 + 7 -> 4x = 2 -> x = 1/2."
+    },
+    {
+      "id": "TO5-TIU-017",
+      "category": "TIU",
+      "topic": "Numerik — Berhitung",
+      "question": "Jika 6 = 4x - 8, nilai dari 4x adalah...",
+      "options": {
+        "A": "1",
+        "B": "12",
+        "C": "14",
+        "D": "21",
+        "E": "27"
+      },
+      "answer": "C",
+      "explanation": "6 = 4x - 8 -> 6 + 8 = 4x -> 14 = 4x."
+    },
+    {
+      "id": "TO5-TIU-018",
+      "category": "TIU",
+      "topic": "Numerik — Berhitung",
+      "question": "Jika x^3 - 8 = 19 maka 3x^3 adalah...",
+      "options": {
+        "A": "51",
+        "B": "72",
+        "C": "81",
+        "D": "97",
+        "E": "201"
+      },
+      "answer": "C",
+      "explanation": "x^3 - 8 = 19 -> x^3 = 27 -> 3x^3 = 3 × 27 = 81."
+    },
+    {
+      "id": "TO5-TIU-019",
+      "category": "TIU",
+      "topic": "Numerik — Berhitung",
+      "question": "Diketahui persamaan 8a + 6b = 9, jika b = -1, maka nilai 8a adalah...",
+      "options": {
+        "A": "14",
+        "B": "15",
+        "C": "16",
+        "D": "17",
+        "E": "18"
+      },
+      "answer": "B",
+      "explanation": "8a + 6(-1) = 9 -> 8a - 6 = 9 -> 8a = 15."
+    },
+    {
+      "id": "TO5-TIU-020",
+      "category": "TIU",
+      "topic": "Numerik — Berhitung",
+      "question": "Nilai dari 6x - 1 jika diketahui -2x = 4x - 8 adalah...",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "7",
+        "E": "9"
+      },
+      "answer": "D",
+      "explanation": "-2x = 4x - 8 -> 8 = 6x -> 6x - 1 = 8 - 1 = 7."
+    },
+    {
+      "id": "TO5-TIU-021",
+      "category": "TIU",
+      "topic": "Numerik — Deret",
+      "question": "Suatu seri huruf sebagai berikut: A, C, E, B, D, F, D, ...",
+      "options": {
+        "A": "F",
+        "B": "A",
+        "C": "D",
+        "D": "G",
+        "E": "H"
+      },
+      "answer": "A",
+      "explanation": "Ubah menjadi angka: 1, 3, 5, 2, 4, 6, 4, ... Pola (1, 3, 5), (2, 4, 6), (4, 6, 8) ditambah 2. Maka huruf berikutnya adalah F = 6."
+    },
+    {
+      "id": "TO5-TIU-022",
+      "category": "TIU",
+      "topic": "Numerik — Deret",
+      "question": "Suatu seri angka sebagai berikut: 1, 3, 7, 13, 21, ... angka selanjutnya adalah...",
+      "options": {
+        "A": "25",
+        "B": "28",
+        "C": "31",
+        "D": "35",
+        "E": "45"
+      },
+      "answer": "C",
+      "explanation": "Pola penjumlahan +2, +4, +6, +8, +10. Jadi 21 + 10 = 31."
+    },
+    {
+      "id": "TO5-TIU-023",
+      "category": "TIU",
+      "topic": "Numerik — Deret",
+      "question": "Suatu seri angka sebagai berikut: 5, 7, 11, 19, 35, ... angka selanjutnya adalah...",
+      "options": {
+        "A": "67, 131",
+        "B": "45, 120",
+        "C": "42, 110",
+        "D": "40, 100",
+        "E": "38, 95"
+      },
+      "answer": "A",
+      "explanation": "Pola penjumlahan +2, +4, +8, +16, +32, +64. Jadi 35 + 32 = 67 dan 67 + 64 = 131."
+    },
+    {
+      "id": "TO5-TIU-024",
+      "category": "TIU",
+      "topic": "Numerik — Deret",
+      "question": "Suatu seri angka sebagai berikut: 72, 69, 65, 60, ... angka selanjutnya adalah...",
+      "options": {
+        "A": "74, 54",
+        "B": "54, 47",
+        "C": "47, 29",
+        "D": "22, 12",
+        "E": "18, 12"
+      },
+      "answer": "B",
+      "explanation": "Pola pengurangan -3, -4, -5, -6, -7. Jadi 60 - 6 = 54 dan 54 - 7 = 47."
+    },
+    {
+      "id": "TO5-TIU-025",
+      "category": "TIU",
+      "topic": "Numerik — Deret",
+      "question": "Suatu seri angka sebagai berikut: 2, 4, 7, 11, 16, ... angka selanjutnya adalah...",
+      "options": {
+        "A": "17, 18",
+        "B": "20, 22",
+        "C": "22, 29",
+        "D": "24, 32",
+        "E": "29, 35"
+      },
+      "answer": "C",
+      "explanation": "Pola penjumlahan +2, +3, +4, +5, +6, +7. Jadi 16 + 6 = 22 dan 22 + 7 = 29."
+    },
+    {
+      "id": "TO5-TIU-026",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Dua buah kubus dimana kubus pertama memiliki panjang sisi x. Kubus kedua memiliki panjang sisi 4 kali lebih panjang dari kubus pertama. Perbandingan luas permukaan kubus pertama dan kedua adalah...",
+      "options": {
+        "A": "1:3",
+        "B": "1:4",
+        "C": "2:3",
+        "D": "3:16",
+        "E": "1:16"
+      },
+      "answer": "E",
+      "explanation": "s1 = x, s2 = 4x. Perbandingan luas permukaan = s1^2 / s2^2 = x^2 / (4x)^2 = x^2 / 16x^2 = 1/16."
+    },
+    {
+      "id": "TO5-TIU-027",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Perbandingan umur Abas : Ibnu : Firnas adalah 1 : 3 : 4. Jika jumlah umur ketiganya adalah 40 tahun, umur Ibnu adalah ... tahun.",
+      "options": {
+        "A": "12",
+        "B": "13",
+        "C": "14",
+        "D": "15",
+        "E": "16"
+      },
+      "answer": "D",
+      "explanation": "Umur Ibnu = 3 / (1+3+4) × 40 = 3/8 × 40 = 15 tahun."
+    },
+    {
+      "id": "TO5-TIU-028",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Kelereng Uli dibanding Abi adalah 4 : 3. Sedangkan perbandingan kelereng Abi dibanding Mei adalah 2 : 1. Jika jumlah kelereng Mei ada 6, maka kelereng Uli ada sebanyak...",
+      "options": {
+        "A": "7",
+        "B": "10",
+        "C": "12",
+        "D": "14",
+        "E": "16"
+      },
+      "answer": "E",
+      "explanation": "Uli : Abi : Mei = (4×2) : (2×3) : (3×1) = 8 : 6 : 3. Kelereng Uli = 8/3 × 6 = 16."
+    },
+    {
+      "id": "TO5-TIU-029",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Dalam sebuah kotak terdapat 35 butir kelereng yaitu 20 butir kelereng merah, 10 butir kelereng biru, dan 5 kelereng hijau. Perbandingan kelereng hijau dibanding kelereng merah adalah...",
+      "options": {
+        "A": "2:3",
+        "B": "1:4",
+        "C": "2:5",
+        "D": "4:1",
+        "E": "2:5"
+      },
+      "answer": "B",
+      "explanation": "Kelereng hijau : kelereng merah = 5 : 20 = 1 : 4."
+    },
+    {
+      "id": "TO5-TIU-030",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Jarak rumah Mala ke sekolah adalah 12 km. Sedangkan jarak pada peta adalah 2 cm. Maka skala yang digunakan adalah...",
+      "options": {
+        "A": "1 : 600",
+        "B": "1 : 6.000",
+        "C": "1 : 60.000",
+        "D": "1 : 600.000",
+        "E": "1 : 6.000.000"
+      },
+      "answer": "D",
+      "explanation": "Skala = 2 cm / 12 km = 2 cm / 1.200.000 cm = 1 : 600.000."
+    },
+    {
+      "id": "TO5-TIU-031",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Lisa dan Mirna memiliki pekerjaan sebagai asisten rumah tangga. Waktu yang dibutuhkan oleh Lisa dalam mencuci piring adalah 30 menit, sedangkan waktu yang dibutuhkan Mirna adalah 60 menit. Jika Lisa dan Mirna bekerja bersama-sama dalam mencuci piring tersebut, maka waktu yang dibutuhkan adalah...",
+      "options": {
+        "A": "15 menit",
+        "B": "30 menit",
+        "C": "45 menit",
+        "D": "60 menit",
+        "E": "20 menit"
+      },
+      "answer": "E",
+      "explanation": "1/t = 1/30 + 1/60 = 3/60 -> t = 60/3 = 20 menit."
+    },
+    {
+      "id": "TO5-TIU-032",
+      "category": "TIU",
+      "topic": "Numerik — Perbandingan Kuantitatif",
+      "question": "Jarak kota A dan B adalah 120 km. Jika x = lama waktu tempuh dari A ke B dengan kecepatan 75 km/jam dan y = lama waktu tempuh dari A ke B dengan kecepatan 30 m/s, maka...",
+      "options": {
+        "A": "x < y",
+        "B": "x = y",
+        "C": "x > y",
+        "D": "2x > y",
+        "E": "hubungan x dan y tidak dapat ditemukan"
+      },
+      "answer": "C",
+      "explanation": "x = 120/75 = 1,6 jam. 30 m/s = 108 km/jam -> y = 120/108 = 1,1 jam. Maka x > y."
+    },
+    {
+      "id": "TO5-TIU-033",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Jika sebuah benda bergerak dengan kecepatan 8 kaki/detik, berapakah jarak yang ditempuhnya selama setengah jam? (1 kaki = 0,3048 meter)",
+      "options": {
+        "A": "4,39 kilometer",
+        "B": "8,78 kilometer",
+        "C": "43,9 meter",
+        "D": "438,9 centimeter",
+        "E": "1440 meter"
+      },
+      "answer": "A",
+      "explanation": "waktu = 30 menit = 1800 detik. jarak = 8 × 1800 = 14.400 kaki = 4.389 meter = 4,39 kilometer."
+    },
+    {
+      "id": "TO5-TIU-034",
+      "category": "TIU",
+      "topic": "Numerik — Perbandingan Kuantitatif",
+      "question": "Bani bersepeda dari kota X ke kota Y dengan kecepatan 40 km/jam kemudian kembali lagi ke kota X dengan kecepatan 20 km/jam. Jika x adalah kecepatan rata-rata bersepeda Bani dan y = 26 2/3 km/jam, maka...",
+      "options": {
+        "A": "x > y",
+        "B": "x < y",
+        "C": "x = y",
+        "D": "x ≠ y",
+        "E": "hubungan antar x dan y tidak dapat ditentukan"
+      },
+      "answer": "C",
+      "explanation": "x = 2(v1 × v2) / (v1 + v2) = 2(40 × 20) / (40 + 20) = 1600/60 = 80/3 = 26 2/3. Maka x = y."
+    },
+    {
+      "id": "TO5-TIU-035",
+      "category": "TIU",
+      "topic": "Numerik — Soal Cerita",
+      "question": "Indah menempuh perjalanan menggunakan mobil dengan kecepatan 80 km/jam dalam waktu 45 menit. Siska berangkat melakukan perjalanan yang sama dua jam setelah keberangkatan Indah dengan kecepatan 96 km/jam. Jika Indah berangkat pukul 06.00 WIB, pada pukul berapa Siska sampai di kota tujuan?",
+      "options": {
+        "A": "08.30",
+        "B": "08.30 lewat 30 detik",
+        "C": "08.37 lewat 30 detik",
+        "D": "09.45 lewat 45 detik",
+        "E": "08.57"
+      },
+      "answer": "C",
+      "explanation": "Perbandingan berbalik nilai: 80/96 = x/45 -> x = 37,5 menit = 37 menit 30 detik. Siska berangkat pukul 08.00, jadi sampai pukul 08.37 lewat 30 detik."
+    },
+    {
+      "id": "TO5-TIU-036",
+      "category": "TIU",
+      "topic": "Figural — Analogi",
+      "autoGenerate": true,
+      "generatorHint": "odd_one_out",
+      "question": "Soal Figural (Analogi)",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E"
+      },
+      "answer": "D",
+      "explanation": "Gambar ketiga di baris kedua memiliki kesamaan dengan gambar ketiga di baris pertama (bintang putih kecil di kanan atas bintang hitam besar), yaitu gambar D."
+    },
+    {
+      "id": "TO5-TIU-037",
+      "category": "TIU",
+      "topic": "Figural — Ketidaksamaan",
+      "autoGenerate": true,
+      "generatorHint": "odd_one_out",
+      "question": "Soal Figural (Ketidaksamaan)",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E"
+      },
+      "answer": "C",
+      "explanation": "Kecuali titik-titiknya, bagian gambar yang tersisa berotasi 180 derajat dan berpindah ke sisi perbatasan kotak yang berlawanan."
+    },
+    {
+      "id": "TO5-TIU-038",
+      "category": "TIU",
+      "topic": "Figural — Serial",
+      "autoGenerate": true,
+      "generatorHint": "odd_one_out",
+      "question": "Soal Figural (Serial)",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E"
+      },
+      "answer": "C",
+      "explanation": "Gambar dikelilingi sebuah gambar baru dengan jumlah sisi yang bertambah satu, sehingga ujung bagian atas kedua gambar bersinggungan."
+    },
+    {
+      "id": "TO5-TIU-039",
+      "category": "TIU",
+      "topic": "Figural — Serial",
+      "autoGenerate": true,
+      "generatorHint": "odd_one_out",
+      "question": "Soal Figural (Serial)",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E"
+      },
+      "answer": "E",
+      "explanation": "Semua elemen dibalik secara lateral, sementara elemen paling atas dan paling bawah bertukar posisi."
+    },
+    {
+      "id": "TO5-TIU-040",
+      "category": "TIU",
+      "topic": "Figural — Serial",
+      "autoGenerate": true,
+      "generatorHint": "odd_one_out",
+      "question": "Soal Figural (Serial)",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D",
+        "E": "E"
+      },
+      "answer": "B",
+      "explanation": "Elemen-elemen di posisi kiri dan kanan berotasi 90 derajat searah jarum jam, sementara elemen atas dan bawah berotasi 90 derajat berlawanan arah jarum jam."
+    }
+  ]
+}
