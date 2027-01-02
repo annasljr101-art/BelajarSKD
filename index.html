@@ -161,6 +161,7 @@
       font-size: 0.95rem;
     }
 
+    /* Kantong nomor pembahasan */
     .pocket-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
@@ -173,14 +174,25 @@
       text-align: center;
       border-radius: 8px;
     }
-    .pocket-btn.wrong { background: #450a0a; border-color: var(--bad); color: #fecaca; }
-    .pocket-btn.ok { background: #052e16; border-color: var(--ok); color: #bbf7d0; }
+    .pocket-btn.wrong {
+      background: #450a0a;
+      border-color: var(--bad);
+      color: #fecaca;
+    }
+    .pocket-btn.ok {
+      background: #052e16;
+      border-color: var(--ok);
+      color: #bbf7d0;
+    }
     .pocket-btn.tkp-1 { background: #450a0a; border-color: #ef4444; color: #fecaca; }
     .pocket-btn.tkp-2 { background: #431407; border-color: #f97316; color: #fed7aa; }
     .pocket-btn.tkp-3 { background: #422006; border-color: #eab308; color: #fef08a; }
     .pocket-btn.tkp-4 { background: #14532d; border-color: #4ade80; color: #bbf7d0; }
     .pocket-btn.tkp-5 { background: #052e16; border-color: #22c55e; color: #dcfce7; }
-    .pocket-btn.active { outline: 3px solid var(--accent); outline-offset: 1px; }
+    .pocket-btn.active {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+    }
 
     .pocket-legend {
       display: flex;
@@ -191,6 +203,7 @@
       color: var(--muted);
     }
 
+    /* Banner lulus passing grade & selebrasi Einstein */
     .banner-pass {
       position: relative;
       overflow: hidden;
@@ -506,18 +519,80 @@
     const REPO_OWNER = "annasljr101-art";
     const REPO_NAME = "BelajarSKD";
     const REPO_BRANCH = "main";
+
     const BASE_QUESTIONS = [];
-    let CMS_PACKAGES = [];
+
+    let CMS_PACKAGES = []; // [{ slug, title, file_json, questions }]
     let CMS_QUESTIONS = [];
+
     const STORAGE_HISTORY_KEY = "belajar_skd_history_v5";
     const STORAGE_PACK_CACHE_KEY = "belajar_skd_pack_cache_v1";
     const STORAGE_FIGURAL_LEVEL_KEY = "belajar_skd_figural_level_v1";
     const FIGURAL_MAX_LEVEL = 4;
+
+    function loadFiguralProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_FIGURAL_LEVEL_KEY) || "{}");
+        return {
+          correctCount: Number(raw.correctCount) || 0,
+          level: Math.min(FIGURAL_MAX_LEVEL, Math.max(1, Number(raw.level) || 1))
+        };
+      } catch (_) {
+        return { correctCount: 0, level: 1 };
+      }
+    }
+
+    function saveFiguralProgress(prog) {
+      try {
+        localStorage.setItem(STORAGE_FIGURAL_LEVEL_KEY, JSON.stringify(prog));
+      } catch (_) {}
+    }
+
+    function recordFiguralResult(isCorrect) {
+      const prog = loadFiguralProgress();
+      if (isCorrect) {
+        prog.correctCount += 1;
+        prog.level = Math.min(FIGURAL_MAX_LEVEL, 1 + Math.floor(prog.correctCount / 5));
+        saveFiguralProgress(prog);
+      }
+      return prog;
+    }
     const letters = ["A", "B", "C", "D", "E"];
     const $ = (id) => document.getElementById(id);
 
+    let state = {
+      sessionQuestions: [],
+      answers: {},
+      checkedPractice: {},
+      currentIndex: 0,
+      mode: "exam",
+      category: "ALL",
+      packageId: "__ALL__",
+      track: "umum",
+      secondsLeft: 6000,
+      sessionStartedAt: 0,
+      timerId: null,
+      cooldownId: null,
+      fontSize: 16
+    };
+
+    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+    function shufflePure(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function escapeHtml(str) {
-      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function toMathMLFractions(text) {
@@ -544,6 +619,161 @@
       return toMathMLFractions(escapeHtml(text));
     }
 
+    function makeNumericOptions(correctVal, stepPool = [2, 3, 4, 5, 6, 8, 10]) {
+      const set = new Set([correctVal]);
+      let guard = 0;
+      while (set.size < 5 && guard < 100) {
+        guard++;
+        const delta = stepPool[randInt(0, stepPool.length - 1)] * (Math.random() < 0.5 ? -1 : 1);
+        if (correctVal + delta > 0) set.add(correctVal + delta);
+      }
+      const vals = shufflePure(Array.from(set));
+      const options = {};
+      let answer = "A";
+      vals.forEach((v, i) => {
+        const k = letters[i];
+        options[k] = String(v);
+        if (v === correctVal) answer = k;
+      });
+      return { options, answer };
+    }
+
+    function generateDynamicTiuQuestions(count) {
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const kind = i % 3;
+        if (kind === 0) {
+          const pct = [10, 15, 20, 25, 30, 40][randInt(0, 5)];
+          const base = randInt(4, 18) * 20;
+          const mult = randInt(2, 6);
+          const extra = randInt(10, 40);
+          const ans = (pct / 100) * base + mult * extra;
+          const { options, answer } = makeNumericOptions(ans, [5, 10, 12, 15, 20]);
+          out.push({
+            id: `GEN-HIT-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Berhitung", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
+            question: `Hasil dari (${pct}% × ${base}) + (${mult} × ${extra}) adalah...`,
+            options, answer, explanation: `(${pct}% × ${base}) + (${mult} × ${extra}) = ${ans}.`
+          });
+        } else if (kind === 1) {
+          const start = randInt(2, 15), d0 = randInt(2, 6), inc = randInt(1, 4);
+          const seq = [start];
+          let d = d0;
+          for (let k = 0; k < 4; k++) { seq.push(seq[seq.length - 1] + d); d += inc; }
+          const ans = seq[seq.length - 1] + d;
+          const { options, answer } = makeNumericOptions(ans, [1, 2, 3, 4, 5, 6]);
+          out.push({
+            id: `GEN-DER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Deret", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
+            question: `Suku berikutnya dari deret ${seq.join(", ")}, ... adalah...`,
+            options, answer, explanation: `Selisih naik +${inc} tiap langkah; berikutnya +${d} → ${ans}.`
+          });
+        } else {
+          const px = [10, 20, 25, 40, 50][randInt(0, 4)];
+          const bx = randInt(2, 10) * 40;
+          const x = (px / 100) * bx;
+          const y = Math.max(10, x + [-20, -10, 0, 10, 20][randInt(0, 4)]);
+          const by = y * 2;
+          const answer = x > y ? "A" : x < y ? "B" : "C";
+          out.push({
+            id: `GEN-PER-${i}-${Date.now()}`, category: "TIU", topic: "Numerik — Kuantitatif", isGenerated: true,
+            bankSource: "Generator Otomatis (TIU)",
+            question: `Jika x = ${px}% dari ${bx} dan y = 1/2 dari ${by}, maka...`,
+            options: { A: "x > y", B: "x < y", C: "x = y", D: "x = 2y", E: "Tidak dapat ditentukan" },
+            answer, explanation: `x = ${x} dan y = ${y}.`
+          });
+        }
+      }
+      return out;
+    }
+
+    function isFiguralQuestion(q) {
+      if (!q || typeof q !== "object") return false;
+      const topic = String(q.topic || "").toLowerCase();
+      const hint = String(q.generatorHint || q.generator_hint || "").toLowerCase();
+      return Boolean(q.autoGenerate || q.auto_generate || q.isFigural || q.is_figural || topic.includes("figural") || hint.includes("odd_one_out"));
+    }
+
+    function figuralTileSvg(kind, variant, level = 1) {
+      const stroke = "#e2e8f0";
+      const accent = "#38bdf8";
+      const warn = level === 1 ? "#f59e0b" : accent;
+      const isOdd = variant === "odd";
+
+      const extraDot = (cx, cy, r = 4) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${stroke}"/>`;
+      const extraLine = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${stroke}" stroke-width="2"/>`;
+
+      if (kind === "curved") {
+        if (isOdd) {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><polygon points="50,20 82,76 18,76" fill="none" stroke="${warn}" stroke-width="3"/>${level >= 3 ? extraDot(50, 62, 5) : ""}<line x1="24" y1="54" x2="76" y2="54" stroke="${stroke}" stroke-width="2.5"/>${level >= 4 ? extraLine(50, 20, 50, 76) : ""}</svg>`;
+        }
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="8" width="84" height="84" rx="8" fill="none" stroke="${stroke}" stroke-width="2.5"/><circle cx="50" cy="50" r="26" fill="none" stroke="${accent}" stroke-width="3"/><path d="M24 50 Q50 18 76 50" fill="none" stroke="${stroke}" stroke-width="2.5"/>${level >= 3 ? extraDot(50, 62, 5) : ""}${level >= 4 ? extraLine(50, 24, 50, 76) : ""}</svg>`;
+      }
+
+      if (kind === "overlap") {
+        if (isOdd) {
+          return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="20" width="46" height="46" fill="#1e3a8a" stroke="${stroke}" stroke-width="2.5"/><circle cx="62" cy="62" r="22" fill="#0f766e" stroke="${warn}" stroke-width="2.5"/>${level >= 3 ? extraDot(41, 43, 4) : ""}</svg>`;
+        }
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><line x1="20" y1="24" x2="80" y2="76" stroke="${accent}" stroke-width="3.5"/><line x1="80" y1="24" x2="20" y2="76" stroke="${stroke}" stroke-width="3.5"/><circle cx="50" cy="50" r="10" fill="none" stroke="${stroke}" stroke-width="2.5"/>${level >= 3 ? extraDot(50, 22, 4) : ""}</svg>`;
+      }
+
+      if (kind === "clock") {
+        const deg = isOdd ? 135 : 90;
+        const rad = (deg - 90) * Math.PI / 180;
+        const x2 = (50 + 30 * Math.cos(rad)).toFixed(1);
+        const y2 = (50 + 30 * Math.sin(rad)).toFixed(1);
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="50" y1="50" x2="50" y2="18" stroke="${accent}" stroke-width="3.5" stroke-linecap="round"/><line x1="50" y1="50" x2="${x2}" y2="${y2}" stroke="${isOdd ? warn : stroke}" stroke-width="3.5" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="${stroke}"/>${level >= 3 ? extraDot(50, 80, 3) : ""}</svg>`;
+      }
+
+      if (kind === "position") {
+        const cx = isOdd ? 50 : 74;
+        const cy = isOdd ? 50 : 26;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="12" width="76" height="76" fill="none" stroke="${stroke}" stroke-width="2.5"/><line x1="12" y1="88" x2="88" y2="12" stroke="${stroke}" stroke-width="2" stroke-dasharray="4 3"/><line x1="25" y1="75" x2="${cx}" y2="${cy}" stroke="${accent}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="7" fill="${isOdd ? warn : stroke}"/>${level >= 4 ? extraDot(25, 25, 4) : ""}</svg>`;
+      }
+
+      const rot = level >= 2 ? [0, 90, 180, 270][randInt(0, 3)] : (isOdd ? 90 : 0);
+      const flip = isOdd ? " scale(-1,1) translate(-100,0)" : "";
+      const dotX = level >= 3 ? (isOdd ? 38 : 62) : 50;
+      return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(${rot} 50 50)${flip}"><polygon points="50,16 82,78 50,62 18,78" fill="none" stroke="${isOdd ? warn : accent}" stroke-width="3"/><circle cx="${dotX}" cy="48" r="6" fill="${stroke}"/>${level >= 4 ? extraLine(50, 16, 50, 62) : ""}</g></svg>`;
+    }
+
+    function ensureFiguralGenerated(q) {
+      if (!isFiguralQuestion(q)) return q;
+      if (q._figuralGenerated && q.optionSvgs) return q;
+      const prog = loadFiguralProgress();
+      const level = prog.level;
+      const hint = String(q.generatorHint || q.generator_hint || "").toLowerCase();
+      const kind = hint.includes("curved") ? "curved"
+        : hint.includes("overlap") ? "overlap"
+        : hint.includes("clock") ? "clock"
+        : hint.includes("position") ? "position"
+        : "reflection";
+      const oddKey = letters[randInt(0, 4)];
+      const optionSvgs = {};
+      const nextOptions = {};
+      letters.forEach((k) => {
+        const isOdd = k === oddKey;
+        optionSvgs[k] = figuralTileSvg(kind, isOdd ? "odd" : "same", level);
+        nextOptions[k] = `Gambar ${k}`;
+      });
+      const hintText = kind === "curved" ? "Hanya satu gambar yang seluruhnya bersisi lurus (tanpa lengkungan)."
+        : kind === "overlap" ? "Hanya satu gambar yang tidak saling berpotongan (terpisah/menimpa)."
+        : kind === "clock" ? "Jarum jam membentuk sudut berbeda dari empat gambar lainnya."
+        : kind === "position" ? "Posisi titik/ujung garis berada di tengah, berbeda dari yang lain."
+        : level === 1
+          ? "Orientasi/warna objek berbeda dari empat gambar lainnya."
+          : "Warna diseragamkan; satu gambar merupakan hasil pencerminan atau memiliki posisi titik/elemen internal berbeda.";
+      q.question = `[Figural Otomatis · Level ${level}] Manakah gambar yang berbeda dari kelima pilihan di bawah ini?`;
+      q.options = nextOptions;
+      q.optionSvgs = optionSvgs;
+      q.answer = oddKey;
+      q.explanation = `(Figural otomatis Level ${level}) Kunci: ${oddKey}. ${hintText}`;
+      q.isGenerated = true;
+      q._figuralLevel = level;
+      q._figuralGenerated = true;
+      return q;
+    }
+
     function detectVisualType(text = "") {
       if (/\btabel\b/i.test(text)) return "tabel";
       if (/\bdiagram\b/i.test(text)) return "diagram";
@@ -551,58 +781,797 @@
       return null;
     }
 
-    function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
-
     function generateTableQuestion(baseId) {
       const startVal = randInt(3, 5);
+      const count = 6;
       const rows = [];
       let totalFreq = 0;
-      for (let i = 0; i < 6; i++) {
+
+      for (let i = 0; i < count; i++) {
         const val = startVal + i;
         const freq = randInt(2, 9);
         rows.push([val, freq]);
         totalFreq += freq;
       }
-      if (totalFreq % 2 === 0) { rows[0][1] += 1; totalFreq += 1; }
+      if (totalFreq % 2 === 0) {
+        rows[0][1] += 1;
+        totalFreq += 1;
+      }
+
       const medianPos = (totalFreq + 1) / 2;
-      let cumulative = 0, medianVal = rows[0][0];
-      for (const [val, freq] of rows) { cumulative += freq; if (cumulative >= medianPos) { medianVal = val; break; } }
-      const tableHtml = `<table><thead><tr><th>Nilai</th>${rows.map(r => `<td>${r[0]}</td>`).join("")}</tr></thead><tbody><tr><th>Frekuensi</th>${rows.map(r => `<td>${r[1]}</td>`).join("")}</tr></tbody></table>`;
+      let cumulative = 0;
+      let medianVal = rows[0][0];
+      for (const [val, freq] of rows) {
+        cumulative += freq;
+        if (cumulative >= medianPos) {
+          medianVal = val;
+          break;
+        }
+      }
+
+      const tableHtml = `
+        <table>
+          <thead>
+            <tr>
+              <th>Nilai</th>
+              ${rows.map((r) => `<td>${r[0]}</td>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Frekuensi</th>
+              ${rows.map((r) => `<td>${r[1]}</td>`).join("")}
+            </tr>
+          </tbody>
+        </table>
+      `;
+
       const opts = [medianVal - 1, medianVal - 0.5, medianVal, medianVal + 0.5, medianVal + 1];
       const options = {};
       let answer = "C";
-      opts.forEach((v, idx) => { options[letters[idx]] = String(v).replace(".", ","); if (v === medianVal) answer = letters[idx]; });
-      return { id: baseId || `GEN-TBL-${Date.now()}`, category: "TIU", topic: "Statistika (Auto-Tabel)", isGenerated: true, bankSource: "Generator Otomatis (Tabel)", question: "Perhatikan tabel berikut. Median dari data di atas adalah...", svg: tableHtml, options, answer, explanation: `Total frekuensi = ${totalFreq}, median di data ke-${medianPos} = ${medianVal}.` };
+      opts.forEach((v, idx) => {
+        options[letters[idx]] = String(v).replace(".", ",");
+        if (v === medianVal) answer = letters[idx];
+      });
+
+      return {
+        id: baseId || `GEN-TBL-${Date.now()}`,
+        category: "TIU",
+        topic: "Statistika (Auto-Tabel)",
+        isGenerated: true,
+        bankSource: "Generator Otomatis (Tabel)",
+        question: "Perhatikan tabel berikut. Median dari data di atas adalah...",
+        svg: tableHtml,
+        options,
+        answer,
+        explanation: `Total frekuensi (Σf) = ${totalFreq}. Letak median = (${totalFreq} + 1) / 2 = data ke-${medianPos}, yang berada pada nilai ${medianVal}.`
+      };
     }
 
     function generateDiagramQuestion(baseId) {
-      const unit = randInt(2, 6), voli = 6 * unit * 3, futsal = 9 * unit * 3;
-      const svgHtml = `<svg viewBox="0 0 260 220" width="260" height="220" style="display:block;margin:0 auto;background:#fff;border-radius:6px;"><g transform="translate(20,0)"><path d="M110,110 L110,10 A100,100 0 0,1 196.6,60 Z" fill="#60a5fa" stroke="#0f172a"/><path d="M110,110 L196.6,60 A100,100 0 0,1 180.7,180.7 Z" fill="#34d399" stroke="#0f172a"/><path d="M110,110 L180.7,180.7 A100,100 0 0,1 39.3,180.7 Z" fill="#fbbf24" stroke="#0f172a"/><path d="M110,110 L39.3,180.7 A100,100 0 0,1 110,10 Z" fill="#f87171" stroke="#0f172a"/></g></svg>`;
+      const a = 60, c = 75, b = 90, d = 135;
+      const unit = randInt(2, 6);
+      const voli = 6 * unit * 3;
+      const futsal = 9 * unit * 3;
+
+      const svgHtml = `
+        <svg viewBox="0 0 260 220" width="260" height="220" style="display:block;margin:0 auto;background:#fff;border-radius:6px;" aria-label="Diagram lingkaran olahraga">
+          <g transform="translate(20, 0)">
+            <path d="M110,110 L110,10 A100,100 0 0,1 196.6,60 Z" fill="#60a5fa" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M110,110 L196.6,60 A100,100 0 0,1 180.7,180.7 Z" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M110,110 L180.7,180.7 A100,100 0 0,1 39.3,180.7 Z" fill="#fbbf24" stroke="#0f172a" stroke-width="1.5"/>
+            <path d="M110,110 L39.3,180.7 A100,100 0 0,1 110,10 Z" fill="#f87171" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="130" y="55" font-size="11" font-weight="600" fill="#0f172a">Renang ${a}°</text>
+            <text x="138" y="132" font-size="11" font-weight="600" fill="#0f172a">Senam ${c}°</text>
+            <text x="86" y="178" font-size="11" font-weight="600" fill="#0f172a">Voli ${b}°</text>
+            <text x="32" y="95" font-size="11" font-weight="600" fill="#0f172a">Futsal ${d}°</text>
+          </g>
+        </svg>
+      `;
+
       const opts = [futsal - 9, futsal - 6, futsal, futsal + 6, futsal + 9];
       const options = {};
       let answer = "C";
-      opts.forEach((v, idx) => { options[letters[idx]] = `${v} orang`; if (v === futsal) answer = letters[idx]; });
-      return { id: baseId || `GEN-DGM-${Date.now()}`, category: "TIU", topic: "Statistika (Auto-Diagram)", isGenerated: true, bankSource: "Generator Otomatis (Diagram)", question: `Perhatikan diagram lingkaran berikut. Jika Voli 90° = ${voli} orang, maka Futsal 135° = ...`, svg: svgHtml, options, answer, explanation: `(135 / 90) × ${voli} = ${futsal} orang.` };
+      opts.forEach((v, idx) => {
+        options[letters[idx]] = `${v} orang`;
+        if (v === futsal) answer = letters[idx];
+      });
+
+      return {
+        id: baseId || `GEN-DGM-${Date.now()}`,
+        category: "TIU",
+        topic: "Statistika (Auto-Diagram)",
+        isGenerated: true,
+        bankSource: "Generator Otomatis (Diagram)",
+        question: `Perhatikan diagram lingkaran kegemaran siswa berikut. Jika banyak siswa yang gemar voli adalah ${voli} orang, maka banyak siswa yang gemar futsal adalah...`,
+        svg: svgHtml,
+        options,
+        answer,
+        explanation: `Sudut Futsal = 360° - ${a}° - ${c}° - ${b}° = ${d}°. Jumlah siswa gemar futsal = (${d}° / ${b}°) × ${voli} = ${futsal} orang.`
+      };
     }
 
     function generateCurveQuestion(baseId) {
       const days = ["Sen", "Sel", "Rab", "Kam", "Jum"];
       const vals = days.map(() => randInt(2, 9) * 10);
-      let maxDiff = -1, bestIdx = 0, bestPair = "";
-      for (let i = 0; i < vals.length - 1; i++) { const diff = vals[i + 1] - vals[i]; if (diff > maxDiff) { maxDiff = diff; bestIdx = i; bestPair = `${days[i]} ke ${days[i + 1]}`; } }
-      const pts = vals.map((v, i) => ({ x: 40 + (i / 4) * 280, y: 20 + 140 - (v / 100) * 140, v, d: days[i] }));
-      const svgHtml = `<svg viewBox="0 0 340 190" width="340" height="190" style="display:block;margin:0 auto;background:#fff;border-radius:6px;"><line x1="40" y1="20" x2="40" y2="160" stroke="#334155"/><line x1="40" y1="160" x2="320" y2="160" stroke="#334155"/><polyline fill="none" stroke="#0284c7" stroke-width="3" points="${pts.map(p => `${p.x},${p.y}`).join(" ")}"/></svg>`;
-      return { id: baseId || `GEN-KRV-${Date.now()}`, category: "TIU", topic: "Analisis Data (Auto-Kurva)", isGenerated: true, bankSource: "Generator Otomatis (Kurva)", question: "Perhatikan kurva penjualan berikut. Kenaikan tertinggi terjadi pada periode...", svg: svgHtml, options: { A: "Sen ke Sel", B: "Sel ke Rab", C: "Rab ke Kam", D: "Kam ke Jum", E: "Tidak ada kenaikan" }, answer: maxDiff <= 0 ? "E" : letters[bestIdx], explanation: maxDiff <= 0 ? "Tidak ada kenaikan." : `Kenaikan tertinggi ${maxDiff} pada ${bestPair}.` };
+      let maxDiff = -1;
+      let bestPair = "";
+      let bestIdx = 0;
+
+      for (let i = 0; i < vals.length - 1; i++) {
+        const diff = vals[i + 1] - vals[i];
+        if (diff > maxDiff) {
+          maxDiff = diff;
+          bestPair = `${days[i]} ke ${days[i + 1]}`;
+          bestIdx = i;
+        }
+      }
+
+      const maxVal = 100;
+      const w = 340, h = 190, padL = 40, padB = 30, padT = 20, padR = 20;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const pts = vals.map((v, i) => ({
+        x: padL + (i / (days.length - 1)) * plotW,
+        y: padT + plotH - (v / maxVal) * plotH,
+        v,
+        d: days[i]
+      }));
+      const polyline = pts.map((p) => `${p.x},${p.y}`).join(" ");
+
+      const svgHtml = `
+        <svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:block;margin:0 auto;background:#fff;border-radius:6px;" aria-label="Kurva penjualan harian">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"/>
+          <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="#334155" stroke-width="1.5"/>
+          <polyline fill="none" stroke="#0284c7" stroke-width="3" points="${polyline}"/>
+          ${pts.map((p) => `
+            <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#0f172a"/>
+            <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">${p.v}</text>
+            <text x="${p.x}" y="${padT + plotH + 18}" text-anchor="middle" font-size="11" fill="#334155">${p.d}</text>
+          `).join("")}
+        </svg>
+      `;
+
+      const options = {
+        A: `${days[0]} ke ${days[1]}`,
+        B: `${days[1]} ke ${days[2]}`,
+        C: `${days[2]} ke ${days[3]}`,
+        D: `${days[3]} ke ${days[4]}`,
+        E: "Tidak ada kenaikan"
+      };
+      const answer = maxDiff <= 0 ? "E" : letters[bestIdx];
+
+      return {
+        id: baseId || `GEN-KRV-${Date.now()}`,
+        category: "TIU",
+        topic: "Analisis Data (Auto-Kurva)",
+        isGenerated: true,
+        bankSource: "Generator Otomatis (Kurva)",
+        question: "Perhatikan kurva penjualan barang berikut. Kenaikan tertinggi terjadi pada periode...",
+        svg: svgHtml,
+        options,
+        answer,
+        explanation: maxDiff <= 0
+          ? "Tidak ada kenaikan dari hari ke hari pada kurva tersebut."
+          : `Kenaikan tertinggi adalah sebesar ${maxDiff} unit pada periode ${bestPair}.`
+      };
     }
 
     function ensureVisualGenerated(q) {
       if (!q || typeof q !== "object" || q.svg) return q;
-      const t = detectVisualType(q.question || "");
-      if (t === "tabel") return generateTableQuestion(q.id);
-      if (t === "diagram") return generateDiagramQuestion(q.id);
-      if (t === "kurva") return generateCurveQuestion(q.id);
+      const vType = detectVisualType(q.question || "");
+      if (vType === "tabel") return generateTableQuestion(q.id);
+      if (vType === "diagram") return generateDiagramQuestion(q.id);
+      if (vType === "kurva") return generateCurveQuestion(q.id);
       return q;
     }
+
+    function normalizeQuestionList(raw, sourceSlug = "data", sourceTitle = "") {
+      const list = Array.isArray(raw?.soal)
+        ? raw.soal
+        : Array.isArray(raw?.questions)
+          ? raw.questions
+          : Array.isArray(raw)
+            ? raw
+            : [];
+      const bankLabel = sourceTitle || sourceSlug;
+      return list
+        .filter((q) => q && q.category && q.question && q.options)
+        .map((q, idx) => ({
+          ...q,
+          id: q.id || `${sourceSlug}-${idx}`,
+          topic: q.topic || "Umum",
+          bankSource: q.bankSource || bankLabel,
+          needsReview: Boolean(q.needsReview)
+        }));
+    }
+
+    function resolveAssetUrl(pathStr) {
+      if (!pathStr || typeof pathStr !== "string") return "";
+      const cleaned = pathStr.replace(/^\/+/, "");
+      const baseHref = window.location.href.endsWith("/")
+        ? window.location.href
+        : window.location.href.replace(/\/[^/]*$/, "/");
+      return new URL(cleaned, baseHref).href;
+    }
+
+    function getUniqueBank(packageId = $("packageSelect")?.value || "__ALL__") {
+      const map = new Map();
+      if (packageId === "__ALL__") {
+        for (const q of BASE_QUESTIONS) if (q && q.id) map.set(q.id, q);
+        for (const q of CMS_QUESTIONS) if (q && q.id) map.set(q.id, q);
+        return Array.from(map.values());
+      }
+      const pkg = CMS_PACKAGES.find((p) => p.slug === packageId);
+      for (const q of pkg?.questions || []) if (q && q.id) map.set(q.id, q);
+      return Array.from(map.values());
+    }
+
+    function renderPackageSelect() {
+      const sel = $("packageSelect");
+      const current = sel.value;
+      sel.innerHTML = `<option value="__ALL__">Semua Paket di data/</option>`;
+      for (const pkg of CMS_PACKAGES) {
+        const opt = document.createElement("option");
+        opt.value = pkg.slug;
+        opt.textContent = `${pkg.title} (${pkg.questions.length} soal)`;
+        sel.appendChild(opt);
+      }
+      if ([...sel.options].some((o) => o.value === current)) {
+        sel.value = current;
+      }
+    }
+
+    function rebuildMergedQuestions() {
+      const mergedMap = new Map();
+      for (const q of BASE_QUESTIONS) if (q?.id) mergedMap.set(q.id, q);
+      for (const pkg of CMS_PACKAGES) {
+        for (const q of pkg.questions || []) {
+          if (q?.id) {
+            mergedMap.set(q.id, { ...q, bankSource: q.bankSource || pkg.title || pkg.slug });
+          }
+        }
+      }
+      CMS_QUESTIONS = Array.from(mergedMap.values());
+    }
+
+    async function fetchLegacySoalJson() {
+      try {
+        const res = await fetch(`./data/soal.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return normalizeQuestionList(data, "legacy-soal", "Paket data/soal.json");
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function applyCachedPackages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PACK_CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !parsed.length) return false;
+        CMS_PACKAGES = parsed;
+        rebuildMergedQuestions();
+        renderPackageSelect();
+        renderBankInfo();
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function loadCmsQuestions() {
+      try {
+        const apiUrl = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data?ref=${REPO_BRANCH}`;
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+
+        const items = await res.json();
+        if (!Array.isArray(items)) throw new Error("Format direktori tidak valid");
+
+        const entryFiles = items.filter(
+          (item) =>
+            item &&
+            item.type === "file" &&
+            item.name.endsWith(".json") &&
+            item.name !== "manifest.json"
+        );
+
+        const loadedPackages = await Promise.all(
+          entryFiles.map(async (file) => {
+            const slug = file.name.replace(/\.json$/i, "");
+            try {
+              const rawUrl = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/data/${encodeURIComponent(file.name)}`;
+              const metaRes = await fetch(`${rawUrl}?v=${Date.now()}`, { cache: "no-store" });
+              if (!metaRes.ok) return null;
+              const meta = await metaRes.json();
+              const title = (meta && !Array.isArray(meta) && meta.title) || file.name;
+
+              let questions = [];
+              const fileJsonPath = meta && !Array.isArray(meta) ? meta.file_json : "";
+              if (typeof fileJsonPath === "string" && fileJsonPath.trim()) {
+                const assetUrl = resolveAssetUrl(fileJsonPath.trim());
+                const qRes = await fetch(`${assetUrl}?v=${Date.now()}`, { cache: "no-store" });
+                if (qRes.ok) {
+                  const qData = await qRes.json();
+                  questions = normalizeQuestionList(qData, slug, title);
+                }
+              }
+
+              if (!questions.length) {
+                questions = normalizeQuestionList(meta, slug, title);
+              }
+
+              return {
+                slug,
+                title,
+                file_json: fileJsonPath || "",
+                questions
+              };
+            } catch (_) {
+              return null;
+            }
+          })
+        );
+
+        CMS_PACKAGES = loadedPackages.filter(Boolean);
+        if (CMS_PACKAGES.length) {
+          try {
+            localStorage.setItem(STORAGE_PACK_CACHE_KEY, JSON.stringify(CMS_PACKAGES));
+          } catch (_) {}
+        }
+
+        rebuildMergedQuestions();
+        renderPackageSelect();
+        renderBankInfo();
+      } catch (_) {
+        if (applyCachedPackages()) return;
+        const legacyQuestions = await fetchLegacySoalJson();
+        CMS_QUESTIONS = legacyQuestions;
+        if (legacyQuestions.length) {
+          CMS_PACKAGES = [{
+            slug: "soal",
+            title: "Paket data/soal.json",
+            file_json: "/data/soal.json",
+            questions: legacyQuestions
+          }];
+        }
+        renderPackageSelect();
+        renderBankInfo();
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function renderBankInfo() {
+      const pkgId = $("packageSelect")?.value || "__ALL__";
+      const bank = getUniqueBank(pkgId);
+      const twk = bank.filter((q) => q.category === "TWK").length;
+      const tiu = bank.filter((q) => q.category === "TIU").length;
+      const tkp = bank.filter((q) => q.category === "TKP").length;
+      const pkgNote = CMS_PACKAGES.length ? ` · ${CMS_PACKAGES.length} file data/` : " · upload *.json ke data/";
+      $("bankInfo").textContent = `Bank aktif: ${bank.length} soal (${twk} TWK, ${tiu} TIU, ${tkp} TKP)${pkgNote}`;
+    }
+
+    function renderHistory() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      if (!list.length) { $("historyList").textContent = "Belum ada riwayat."; return; }
+      $("historyList").innerHTML = list.slice(0, 6).map((item) =>
+        item.category === "ALL"
+          ? `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode} (ALL) · Total: <strong>${item.total}</strong></div>`
+          : `<div style="padding:0.35rem 0;border-bottom:1px solid var(--border);"><strong>${item.date}</strong> · ${item.mode} (${item.category}) · Skor: <strong>${item.catScore}/${item.catMax}</strong></div>`
+      ).join("");
+    }
+
+    function stopTimer() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } }
+    function clearCooldown() { if (state.cooldownId) { clearInterval(state.cooldownId); state.cooldownId = null; } }
+
+    function closeFinishGuard() {
+      clearCooldown();
+      $("confirmFinishModal").classList.add("hidden");
+      document.body.classList.remove("modal-open");
+    }
+
+    function openFinishGuard() {
+      clearCooldown();
+      const total = state.sessionQuestions.length;
+      const answered = state.sessionQuestions.filter((q) => Boolean(state.answers[q.id])).length;
+      const unanswered = total - answered;
+      const elapsedSec = Math.floor((Date.now() - state.sessionStartedAt) / 1000);
+      const labelMode = state.mode === "exam" ? "ujian" : "latihan";
+
+      $("confirmFinishBody").textContent = elapsedSec < 5
+        ? `Sesi ${labelMode} baru berjalan ${elapsedSec} detik (${unanswered} soal kosong). Yakin akhiri?`
+        : unanswered > 0
+          ? `Masih ada ${unanswered} dari ${total} soal belum dijawab. Yakin mengakhiri ${labelMode}?`
+          : `Semua ${total} soal terjawab. Yakin mengakhiri ${labelMode}?`;
+
+      const unlockAt = Date.now() + 1500;
+      const confirmBtn = $("confirmFinishBtn");
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Tunggu 2d...";
+      $("confirmFinishModal").classList.remove("hidden");
+      document.body.classList.add("modal-open");
+      $("cancelFinishBtn").focus();
+
+      state.cooldownId = setInterval(() => {
+        const sisa = Math.ceil((unlockAt - Date.now()) / 1000);
+        if (sisa <= 0) { clearCooldown(); confirmBtn.disabled = false; confirmBtn.textContent = "Ya, Selesaikan"; }
+        else confirmBtn.textContent = `Tunggu ${sisa}d...`;
+      }, 200);
+    }
+
+    function computeLevel(passed, pct, isSingleTopic) {
+      if (isSingleTopic) {
+        if (pct >= 95) return { level: 4, name: "Level 4 — Einstein Mode", next: "Sudah di puncak" };
+        if (pct >= 80) return { level: 3, name: "Level 3 — Tajam", next: "Level 4 (≥95%)" };
+        if (pct >= 65) return { level: 2, name: "Level 2 — Lolos Ambang", next: "Level 3 (≥80%)" };
+        return { level: 1, name: "Level 1 — Pemanasan", next: "Level 2 (≥65%)" };
+      }
+      if (!passed) return { level: 1, name: "Level 1 — Pemetaan", next: "Lolos Passing Grade (Level 2)" };
+      if (pct >= 90) return { level: 4, name: "Level 4 — Einstein Mode", next: "Sudah di puncak" };
+      if (pct >= 80) return { level: 3, name: "Level 3 — Konsisten", next: "Level 4 (≥90%)" };
+      return { level: 2, name: "Level 2 — Lulus Passing Grade", next: "Level 3 (≥80%)" };
+    }
+
+    function getPocketClass(item) {
+      const { q, userAns, gained } = item;
+      if (!userAns) return "";
+      if (q.category === "TKP") {
+        const clamped = Math.max(1, Math.min(5, Math.round(Number(gained) || 1)));
+        return `tkp-${clamped}`;
+      }
+      return gained > 0 ? "ok" : "wrong";
+    }
+
+    function renderReviewPockets(reviewItems, passed, pct, isSingleTopic) {
+      const lvl = computeLevel(passed, pct, isSingleTopic);
+      const isMaxLevel = lvl.level === 4;
+      const hasTkp = reviewItems.some((item) => item.q.category === "TKP");
+
+      const bannerHtml = passed ? `
+        <div class="banner-pass">
+          ${isMaxLevel ? `
+            <span class="spark" style="top:14%;left:18%;background:#38bdf8;"></span>
+            <span class="spark" style="top:22%;right:16%;background:#f59e0b;animation-delay:.3s;"></span>
+            <span class="spark" style="bottom:18%;left:45%;background:#22c55e;animation-delay:.6s;"></span>
+          ` : ""}
+          <div class="big-title">KERJA BAGUS</div>
+          <div><strong>${lvl.name}</strong> · Level berikutnya: <strong>${lvl.next}</strong></div>
+          ${isMaxLevel ? `
+            <div class="einstein-stage">
+              <svg width="84" height="84" viewBox="0 0 100 100" aria-label="Ilustrasi Einstein menjulurkan lidah">
+                <circle cx="50" cy="54" r="28" fill="#fde68a" stroke="#0f172a" stroke-width="3"/>
+                <path d="M22 44 C12 24, 36 12, 50 24 C64 12, 88 24, 78 44" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>
+                <circle cx="40" cy="50" r="3.5" fill="#0f172a"/><circle cx="60" cy="50" r="3.5" fill="#0f172a"/>
+                <path d="M38 63 Q50 70 62 63" fill="none" stroke="#0f172a" stroke-width="3"/>
+                <path d="M46 65 Q50 84 56 65 Z" fill="#fb7185" stroke="#0f172a" stroke-width="2"/>
+              </svg>
+              <span style="font-size:1.5rem;" aria-hidden="true">🎺🎆🎇</span>
+            </div>
+          ` : ""}
+        </div>
+      ` : `<div class="explanation-box"><strong>${lvl.name}</strong> · Target berikutnya: <strong>${lvl.next}</strong></div>`;
+
+      const legendText = hasTkp
+        ? "TKP: 1 merah · 2 oranye · 3 kuning · 4 hijau muda · 5 hijau · TWK/TIU: benar hijau, salah merah"
+        : "TWK/TIU: benar hijau, salah merah, kosong netral";
+
+      const pocketsHtml = reviewItems.map((item) => {
+        const cls = getPocketClass(item);
+        return `<button type="button" class="pocket-btn ${cls}" data-pocket="${item.idx}">${item.idx}</button>`;
+      }).join("");
+
+      const container = $("reviewContainer");
+      container.classList.remove("hidden");
+      container.innerHTML = `
+        ${bannerHtml}
+        <div class="muted">Kantong pembahasan — klik nomor untuk membuka detail:</div>
+        <div class="pocket-legend">${legendText}</div>
+        <div id="pocketGrid" class="pocket-grid">${pocketsHtml}</div>
+        <div id="pocketDetail" class="explanation-box">Klik nomor kantong di atas untuk membuka pembahasan.</div>
+      `;
+
+      const detailEl = $("pocketDetail");
+      $("pocketGrid").querySelectorAll(".pocket-btn").forEach((btn) => {
+        btn.onclick = () => {
+          $("pocketGrid").querySelectorAll(".pocket-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const item = reviewItems[Number(btn.dataset.pocket) - 1];
+          if (!item) return;
+          const { idx, q, userAns, gained } = item;
+          const bankLabel = q.bankSource || (q.isGenerated ? "Generator Otomatis" : "data/*.json");
+          detailEl.innerHTML = `
+            <strong>Kantong ${idx}. [${q.category} — ${q.topic}]</strong><br/>
+            <span class="badge meta">ID: <strong>${q.id || "-"}</strong></span>
+            <span class="badge meta">Bank: <strong>${bankLabel}</strong></span><br/>
+            ${formatMathText(q.question)}<br/>
+            <span class="muted">Jawaban: <strong>${userAns || "Kosong"}</strong> · Poin: <strong>${gained}</strong>${q.category !== "TKP" ? ` · Kunci: <strong>${q.answer}</strong>` : ""}</span><br/>
+            <span>${formatMathText(q.explanation || "")}</span>
+          `;
+        };
+      });
+    }
+
+    function startSession() {
+      const mode = $("modeSelect").value;
+      const category = $("categorySelect").value;
+      const packageId = $("packageSelect").value;
+      const track = $("trackSelect").value;
+      const durationMin = Number($("durationSelect").value);
+      const doShuffleOptions = $("shuffleOptionsCheck").checked;
+      const genCount = Number($("genTiuCount").value);
+
+      const SKD_SESSION_LIMITS = { TWK: 30, TIU: 35, TKP: 45 };
+      let pool = getUniqueBank(packageId);
+      if ((category === "ALL" || category === "TIU") && genCount > 0) {
+        pool = [...pool, ...generateDynamicTiuQuestions(genCount)];
+      }
+
+      if (!pool.length) {
+        alert("Belum ada soal yang terbaca. Upload file *.json valid ke folder data/ terlebih dahulu.");
+        return;
+      }
+
+      let sessionPool = [];
+      if (category === "ALL") {
+        const twkPool = shufflePure(pool.filter((q) => q.category === "TWK")).slice(0, SKD_SESSION_LIMITS.TWK);
+        const tiuPool = shufflePure(pool.filter((q) => q.category === "TIU")).slice(0, SKD_SESSION_LIMITS.TIU);
+        const tkpPool = shufflePure(pool.filter((q) => q.category === "TKP")).slice(0, SKD_SESSION_LIMITS.TKP);
+        sessionPool = [...twkPool, ...tiuPool, ...tkpPool];
+      } else {
+        const limit = SKD_SESSION_LIMITS[category] || pool.length;
+        sessionPool = shufflePure(pool.filter((q) => q.category === category)).slice(0, limit);
+      }
+
+      const selected = sessionPool.map((q) => {
+        if (isFiguralQuestion(q)) {
+          return ensureFiguralGenerated({ ...q, options: { ...(q.options || {}) } });
+        }
+        q = ensureVisualGenerated(q);
+        if (!doShuffleOptions || q.category === "TKP") return { ...q };
+        const oldKeys = shufflePure(Object.keys(q.options));
+        const nextOptions = {};
+        let nextAnswer = q.answer;
+        oldKeys.forEach((oldKey, idx) => {
+          const newKey = letters[idx];
+          nextOptions[newKey] = q.options[oldKey];
+          if (oldKey === q.answer) nextAnswer = newKey;
+        });
+        return { ...q, options: nextOptions, answer: nextAnswer };
+      });
+
+      state = {
+        ...state, sessionQuestions: selected, answers: {}, checkedPractice: {},
+        currentIndex: 0, mode, category, packageId, track, secondsLeft: durationMin * 60, sessionStartedAt: Date.now()
+      };
+
+      stopTimer();
+      closeFinishGuard();
+
+      if (mode === "exam") {
+        $("timerDisplay").classList.remove("hidden");
+        $("timerDisplay").textContent = formatTime(state.secondsLeft);
+        state.timerId = setInterval(() => {
+          state.secondsLeft -= 1;
+          $("timerDisplay").textContent = formatTime(Math.max(0, state.secondsLeft));
+          if (state.secondsLeft <= 0) finishSession();
+        }, 1000);
+      } else {
+        $("timerDisplay").classList.add("hidden");
+      }
+
+      $("homeView").classList.add("hidden");
+      $("resultView").classList.add("hidden");
+      $("examView").classList.remove("hidden");
+      $("backHomeBtn").classList.remove("hidden");
+      renderQuestion();
+      renderNav();
+    }
+
+    function renderQuestion() {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (!q) return;
+
+      $("qCategory").textContent = q.category;
+      $("qTopic").textContent = q.topic;
+      $("qGen").classList.toggle("hidden", !q.isGenerated);
+      $("qReview").classList.toggle("hidden", !q.needsReview);
+      $("qId").textContent = q.id || "-";
+      const pkg = CMS_PACKAGES.find((p) => p.slug === state.packageId);
+      $("qBank").textContent = q.bankSource || (pkg ? pkg.title : (q.isGenerated ? "Generator Otomatis" : "data/*.json"));
+      $("qCounter").textContent = `Soal ${state.currentIndex + 1} / ${state.sessionQuestions.length}`;
+      $("qText").innerHTML = formatMathText(q.question);
+
+      const drawer = $("qPassageDrawer");
+      if (q.passage) { $("qPassageContent").textContent = q.passage; drawer.open = false; drawer.classList.remove("hidden"); }
+      else { $("qPassageContent").textContent = ""; drawer.open = false; drawer.classList.add("hidden"); }
+
+      if (q.svg) { $("qSvg").innerHTML = q.svg; $("qSvg").classList.remove("hidden"); }
+      else { $("qSvg").innerHTML = ""; $("qSvg").classList.add("hidden"); }
+
+      const selectedKey = state.answers[q.id];
+      const isChecked = state.mode === "practice" && state.checkedPractice[q.id];
+      if (isFiguralQuestion(q)) ensureFiguralGenerated(q);
+      const container = $("optionsContainer");
+      container.innerHTML = "";
+      const isFigural = Boolean(isFiguralQuestion(q) && q.optionSvgs);
+      container.classList.toggle("figural-options-grid", isFigural);
+      container.classList.toggle("options", !isFigural);
+
+      Object.entries(q.options).forEach(([key, text]) => {
+        const btn = document.createElement("button");
+        btn.className = isFigural ? "figural-option-btn" : "option-btn";
+        if (selectedKey === key) btn.classList.add("selected");
+        if (isChecked) {
+          if (q.category === "TKP") {
+            const pts = Number(q.scores?.[key] ?? 0);
+            btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}  [Skor: ${pts}]`;
+            if (pts === 5) btn.classList.add("correct");
+          } else {
+            if (isFigural) {
+              btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
+            } else {
+              btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}`;
+            }
+            if (key === q.answer) btn.classList.add("correct");
+            else if (selectedKey === key) btn.classList.add("wrong");
+          }
+        } else {
+          if (isFigural) {
+            btn.innerHTML = `<strong>${key}</strong>${q.optionSvgs[key] || ""}`;
+          } else {
+            btn.innerHTML = `${escapeHtml(key)}. ${formatMathText(text)}`;
+          }
+        }
+        btn.onclick = () => { state.answers[q.id] = key; renderQuestion(); renderNav(); };
+        container.appendChild(btn);
+      });
+
+      $("checkBtn").classList.toggle("hidden", state.mode !== "practice");
+      const exp = $("practiceExplanation");
+      if (isChecked) {
+        exp.classList.remove("hidden");
+        exp.innerHTML = q.category === "TKP" ? `<strong>Pembahasan:</strong> ${formatMathText(q.explanation || "")}` : `<strong>Kunci: ${q.answer}</strong><br/>${formatMathText(q.explanation || "")}`;
+      } else exp.classList.add("hidden");
+    }
+
+    function renderNav() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+      state.sessionQuestions.forEach((q, idx) => {
+        if (isFiguralQuestion(q)) ensureFiguralGenerated(q);
+        const btn = document.createElement("button");
+        btn.className = "nav-num";
+        btn.textContent = idx + 1;
+        if (state.answers[q.id]) { btn.classList.add("answered"); answeredCount += 1; }
+        if (idx === state.currentIndex) btn.classList.add("current");
+        btn.onclick = () => { state.currentIndex = idx; renderQuestion(); renderNav(); };
+        grid.appendChild(btn);
+      });
+      $("answeredCount").textContent = `${answeredCount}/${state.sessionQuestions.length}`;
+    }
+
+    function finishSession() {
+      stopTimer();
+      closeFinishGuard();
+      let twk = 0, tiu = 0, tkp = 0, correctCount = 0, wrongCount = 0, emptyCount = 0;
+      const reviewItems = [];
+
+      state.sessionQuestions.forEach((q, idx) => {
+        const userAns = state.answers[q.id] || null;
+        let gained = 0;
+        if (!userAns) emptyCount++;
+        else if (q.category === "TWK") { gained = userAns === q.answer ? 5 : 0; twk += gained; gained === 5 ? correctCount++ : wrongCount++; }
+        else if (q.category === "TIU") {
+          gained = userAns === q.answer ? 5 : 0;
+          tiu += gained;
+          if (gained === 5) {
+            correctCount++;
+            if (isFiguralQuestion(q) && !state.checkedPractice[q.id]) {
+              recordFiguralResult(true);
+            }
+          } else wrongCount++;
+        }
+        else { gained = Number(q.scores?.[userAns] ?? 0); tkp += gained; }
+        reviewItems.push({ idx: idx + 1, q, userAns, gained });
+      });
+
+      const total = twk + tiu + tkp;
+      const maxSingle = state.sessionQuestions.length * 5;
+      const isSingleTopic = state.category !== "ALL";
+      const catScore = state.category === "TWK" ? twk : state.category === "TIU" ? tiu : tkp;
+      const pct = maxSingle > 0 ? Math.round((catScore / maxSingle) * 100) : 0;
+      const totalPct = maxSingle > 0 ? Math.round((total / maxSingle) * 100) : 0;
+
+      const history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
+      history.unshift({ date: new Date().toLocaleString("id-ID"), mode: state.mode, category: state.category, twk, tiu, tkp, total, catScore, catMax: maxSingle });
+      localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history.slice(0, 20)));
+
+      $("examView").classList.add("hidden");
+      $("timerDisplay").classList.add("hidden");
+      $("resultView").classList.remove("hidden");
+
+      let passed = false;
+      if (isSingleTopic) {
+        passed = pct >= 65;
+        $("passStatus").innerHTML = `<p><strong>Evaluasi Fokus: ${state.category}</strong></p><p class="muted">Skor kategori ${state.category} saja.</p>`;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Skor ${state.category}</div><div class="value">${catScore} / ${maxSingle}</div></div>
+          <div class="stat"><div class="label">Persentase</div><div class="value">${pct}%</div></div>
+          <div class="stat"><div class="label">Terjawab</div><div class="value">${state.sessionQuestions.length - emptyCount} / ${state.sessionQuestions.length}</div></div>
+          <div class="stat"><div class="label">${state.category === "TKP" ? "Kosong" : "Benar / Salah"}</div><div class="value">${state.category === "TKP" ? emptyCount : `${correctCount} / ${wrongCount}`}</div></div>
+        `;
+      } else {
+        passed = state.track === "umum" ? (twk >= 65 && tiu >= 80 && tkp >= 166)
+          : state.track === "cumlaude" ? (total >= 311 && tiu >= 85) : (total >= 286 && tiu >= 60);
+        $("passStatus").innerHTML = `<p class="${passed ? "status-pass" : "status-fail"}">${passed ? "Memenuhi Ambang Batas" : "Belum Memenuhi Ambang Batas (atau jumlah soal kurang dari paket penuh)"}</p>`;
+        $("scoreSummary").innerHTML = `
+          <div class="stat"><div class="label">Total Skor</div><div class="value">${total}</div></div>
+          <div class="stat"><div class="label">TWK</div><div class="value">${twk}</div></div>
+          <div class="stat"><div class="label">TIU</div><div class="value">${tiu}</div></div>
+          <div class="stat"><div class="label">TKP</div><div class="value">${tkp}</div></div>
+        `;
+      }
+
+      renderReviewPockets(reviewItems, passed, isSingleTopic ? pct : totalPct, isSingleTopic);
+      renderHistory();
+    }
+
+    $("packageSelect").onchange = renderBankInfo;
+    $("startBtn").onclick = startSession;
+    $("retryBtn").onclick = startSession;
+    $("backHomeBtn").onclick = () => {
+      stopTimer(); closeFinishGuard();
+      $("examView").classList.add("hidden"); $("resultView").classList.add("hidden");
+      $("timerDisplay").classList.add("hidden"); $("backHomeBtn").classList.add("hidden");
+      $("homeView").classList.remove("hidden"); renderHistory();
+    };
+    $("prevBtn").onclick = () => { if (state.currentIndex > 0) { state.currentIndex -= 1; renderQuestion(); renderNav(); } };
+    $("nextBtn").onclick = () => { if (state.currentIndex < state.sessionQuestions.length - 1) { state.currentIndex += 1; renderQuestion(); renderNav(); } };
+    $("checkBtn").onclick = () => {
+      const q = state.sessionQuestions[state.currentIndex];
+      if (q) {
+        state.checkedPractice[q.id] = true;
+        if (isFiguralQuestion(q) && state.answers[q.id] === q.answer) {
+          recordFiguralResult(true);
+        }
+        renderQuestion();
+      }
+    };
+    $("finishBtn").onclick = openFinishGuard;
+    $("cancelFinishBtn").onclick = closeFinishGuard;
+    $("confirmFinishBtn").onclick = finishSession;
+    $("confirmFinishModal").addEventListener("click", (e) => { if (e.target === $("confirmFinishModal")) closeFinishGuard(); });
+    $("reviewToggleBtn").onclick = () => $("reviewContainer").classList.toggle("hidden");
+    $("clearHistoryBtn").onclick = () => { localStorage.removeItem(STORAGE_HISTORY_KEY); renderHistory(); };
+    $("fontDown").onclick = () => { state.fontSize = Math.max(13, state.fontSize - 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
+    $("fontUp").onclick = () => { state.fontSize = Math.min(24, state.fontSize + 1); document.documentElement.style.setProperty("--font-size", `${state.fontSize}px`); };
+
+    document.addEventListener("keydown", (e) => {
+      if (!$("confirmFinishModal").classList.contains("hidden")) { if (e.key === "Escape") closeFinishGuard(); return; }
+      if ($("examView").classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") $("prevBtn").click();
+      if (e.key === "ArrowRight") $("nextBtn").click();
+      const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      const chosen = letters.includes(e.key.toUpperCase()) ? e.key.toUpperCase() : mapNum[e.key];
+      if (chosen) {
+        const q = state.sessionQuestions[state.currentIndex];
+        if (q && q.options[chosen]) { state.answers[q.id] = chosen; renderQuestion(); renderNav(); }
+      }
+    });
+
+    renderPackageSelect();
+    renderBankInfo();
+    renderHistory();
+    loadCmsQuestions();
   </script>
 </body>
 </html>
