@@ -1,0 +1,642 @@
+[
+  {
+    "id": "TO4-TIU-001",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Gemetar berhubungan dengan ..., sebagaimana ... berhubungan dengan lucu.",
+    "options": {
+      "A": "lapar - geli",
+      "B": "sakit - lelucon",
+      "C": "gugup - parodi",
+      "D": "takut - tertawa",
+      "E": "bahaya - pelawak"
+    },
+    "answer": "D",
+    "explanation": "Gemetar akan dialami seseorang jika sedang merasa takut sebagaimana tertawa akan dialami seseorang jika merasa lucu."
+  },
+  {
+    "id": "TO4-TIU-002",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Merdeka berhubungan dengan ..., sebagaimana ... berhubungan dengan penjara.",
+    "options": {
+      "A": "pahlawan - narapidana",
+      "B": "proklamasi - sidang",
+      "C": "penjajahan - kebebasan",
+      "D": "bebas - jeruji besi",
+      "E": "berontak - hukuman"
+    },
+    "answer": "D",
+    "explanation": "Merdeka dinamakan bebas sebagaimana jeruji besi dinamakan penjara."
+  },
+  {
+    "id": "TO4-TIU-003",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Redup berhubungan dengan ..., sebagaimana ... berhubungan dengan teriak.",
+    "options": {
+      "A": "cahaya - jauh",
+      "B": "terang - bisik",
+      "C": "gelap - terkejut",
+      "D": "seram - suara",
+      "E": "lampu - memanggil"
+    },
+    "answer": "B",
+    "explanation": "Redup lawannya terang sebagaimana bisik lawannya teriak."
+  },
+  {
+    "id": "TO4-TIU-004",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Senja berhubungan dengan ..., sebagaimana ... berhubungan dengan berlari.",
+    "options": {
+      "A": "malam - berjalan",
+      "B": "petang - kejar",
+      "C": "waktu - cepat",
+      "D": "siang - kaki",
+      "E": "bulan - berlari"
+    },
+    "answer": "B",
+    "explanation": "Senja menunjukkan petang sebagaimana kejar menunjukkan berlari."
+  },
+  {
+    "id": "TO4-TIU-005",
+    "category": "TIU",
+    "topic": "Analogi",
+    "needsReview": false,
+    "question": "Matematika berhubungan dengan ..., sebagaimana ... berhubungan dengan mobil.",
+    "options": {
+      "A": "matriks - transportasi",
+      "B": "rumus - jalan",
+      "C": "pelajaran - sedan",
+      "D": "angka - kendaraan",
+      "E": "hitungan - mesin"
+    },
+    "answer": "C",
+    "explanation": "Matematika adalah jenis pelajaran sebagaimana sedan adalah jenis mobil."
+  },
+  {
+    "id": "TO4-TIU-006",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": false,
+    "question": "Keluarga Sanarhadi mempunyai 5 orang anak. Zani Hadi lahir sebelum Wana Hadi. Wana Hadi lahir sesudah Yan Hadi, tetapi sebelum Alex Hadi. Yan Hadi lahir sesudah Zani Hadi. Vira Hadi lahir sesudah Alex Hadi. Jadi...",
+    "options": {
+      "A": "Wana Hadi lebih tua daripada Yan Hadi.",
+      "B": "Yan Hadi lebih muda daripada Alex Hadi.",
+      "C": "Vira Hadi paling tua.",
+      "D": "Zani Hadi paling tua.",
+      "E": "Yan Hadi paling tua."
+    },
+    "answer": "D",
+    "explanation": "Urutan kelahiran dari yang tertua ke termuda: Zani Hadi, Yan Hadi, Wana Hadi, Alex Hadi, Vira Hadi. Catatan di kunci menyebut Zani Hadi lahir sebelum Wana Hadi dan Wana Hadi lahir sesudah Yan Hadi, dan dari pernyataan 'Yan Hadi lahir sesudah Zani Hadi', maka Zani Hadi paling tua."
+  },
+  {
+    "id": "TO4-TIU-007",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Semua pria di rumah Dimas memakai celana. Tono seorang anak yang rajin. Tono adalah adik laki-laki Dimas yang masih sekolah SMA. Jadi...",
+    "options": {
+      "A": "Tono hanya bercelana saat sekolah SMA",
+      "B": "Dimas sudah lulus SMA",
+      "C": "Tono selalu memakai celana",
+      "D": "Tono memakai celana ketika di rumah Dimas",
+      "E": "Semua adik Dimas rajin"
+    },
+    "answer": "D",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah Tono memakai celana ketika di rumah Dimas."
+  },
+  {
+    "id": "TO4-TIU-008",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Semua pohon di kebun Pak Hari berdaun hijau. Semua anak Pak Hari suka menanam pohon. Susi membawa tangkai pohon berdaun kuning. Jadi...",
+    "options": {
+      "A": "Anak Pak Hari suka pohon kuning.",
+      "B": "Kebun Pak Hari ternyata juga ada pohon berdaun kuning.",
+      "C": "Susi bukan anak Pak Hari.",
+      "D": "Susi tidak suka pohon hijau.",
+      "E": "Tangkai pohon yang dibawa Susi bukan dari kebun Pak Hari."
+    },
+    "answer": "E",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah tangkai pohon yang dibawa Susi bukan dari kebun Pak Hari."
+  },
+  {
+    "id": "TO4-TIU-009",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Jika Tumingsih memakai baju hitam, maka ia memakai celana coklat. Jika Tumingsih memakai celana coklat, maka Indah memakai celana hitam. Indah memakai celana pink. Jadi...",
+    "options": {
+      "A": "Indah tidak memakai baju coklat",
+      "B": "Tumingsih memakai celana hitam",
+      "C": "Indah tidak mempunyai celana coklat",
+      "D": "Indah memakai baju coklat",
+      "E": "Tumingsih tidak memakai baju hitam"
+    },
+    "answer": "E",
+    "explanation": "Berdasarkan hukum silogisme (modus tollens) maka kesimpulannya adalah Tumingsih tidak memakai baju hitam."
+  },
+  {
+    "id": "TO4-TIU-010",
+    "category": "TIU",
+    "topic": "Silogisme",
+    "needsReview": false,
+    "question": "Tanaman yang bijinya berkeping dua memiliki akar tunggang. Semua tumbuhan palem memiliki akar serabut. Tanaman Z adalah tanaman yang bijinya berkeping dua. Jadi...",
+    "options": {
+      "A": "Tanaman Z bukan tumbuhan palem.",
+      "B": "Tumbuhan palem yang memiliki akar tunggang hanyalah tanaman Z.",
+      "C": "Tanaman Z memiliki akar serabut.",
+      "D": "Tanaman Z adalah tumbuhan palem yang memiliki akar tunggang.",
+      "E": "Tanaman Z adalah jenis tumbuhan palem."
+    },
+    "answer": "A",
+    "explanation": "Berdasarkan hukum silogisme maka kesimpulannya adalah Tanaman Z bukan tumbuhan palem."
+  },
+  {
+    "id": "TO4-TIU-011",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": false,
+    "question": "Curah hujan pada bulan tertentu di enam kota di Indonesia menurut Badan Meteorologi, Klimatologi, dan Geofisika bervariasi. Medan memiliki curah hujan lebih rendah daripada Jakarta. Curah hujan di Ambon lebih rendah daripada curah hujan di Medan, tetapi curah hujan di Ambon lebih tinggi daripada curah hujan Denpasar. Curah hujan di Surabaya lebih tinggi daripada curah hujan di Jakarta. Curah hujan di Denpasar tidak berada di bawah curah hujan di Pontianak. Kota dengan curah hujan pada urutan ketiga tertinggi adalah....",
+    "options": {
+      "A": "Ambon",
+      "B": "Medan",
+      "C": "Surabaya",
+      "D": "Jakarta",
+      "E": "Denpasar"
+    },
+    "answer": "B",
+    "explanation": "Urutan curah hujan dari tertinggi ke terendah: Surabaya > Jakarta > Medan > Ambon > Denpasar > Pontianak. Jadi, kota dengan curah hujan urutan ketiga tertinggi adalah Medan."
+  },
+  {
+    "id": "TO4-TIU-012",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": false,
+    "question": "Suatu keluarga mempunyai 4 orang anak yang semuanya sudah berkeluarga. A berkeluarga sesudah C. B berkeluarga sebelum D dan bersamaan dengan A. Anak yang terakhir berkeluarga adalah...",
+    "options": {
+      "A": "B",
+      "B": "D",
+      "C": "C",
+      "D": "A dan B",
+      "E": "E"
+    },
+    "answer": "B",
+    "explanation": "Urutan anak yang berkeluarga: C, A/B, D. Jadi, anak yang terakhir berkeluarga adalah D."
+  },
+  {
+    "id": "TO4-TIU-013",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": true,
+    "question": "Tinggi badan Reza lebih tinggi daripada tinggi Rian dan Ruhmi. Tinggi badan Rian lebih tinggi dari Ruhmi. Tinggi badan Rusdi lebih tinggi dari Rian dan Reza. Kesimpulan yang tepat adalah...",
+    "options": {
+      "A": "Reza lebih tinggi dari Rusdi.",
+      "B": "Total tinggi Rusdi dan Ruhmi sama dengan total tinggi badan Reza dan Rian.",
+      "C": "Tinggi Rusdi merupakan total dari tinggi badan Reza, Rian, dan Ruhmi.",
+      "D": "Ruhmi mempunyai tinggi badan paling rendah.",
+      "E": "Rusdi memiliki tinggi badan tertinggi."
+    },
+    "answer": "E",
+    "explanation": "Urutan tinggi badan dari tertinggi ke terendah: Rusdi > Reza > Rian > Ruhmi. (Catatan: baik D maupun E bernilai benar secara logika, namun kunci jawaban di buku adalah E)."
+  },
+  {
+    "id": "TO4-TIU-014",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": false,
+    "question": "Tinggi badan Reza lebih tinggi daripada tinggi Rian dan Ruhmi. Tinggi badan Rian lebih tinggi dari Ruhmi. Tinggi badan Rusdi lebih tinggi dari Rian dan Reza. Rahmat lebih rendah dari Reza dan lebih tinggi dari Rian. Siapakah yang memiliki tinggi badan terpendek kedua...",
+    "options": {
+      "A": "Reza",
+      "B": "Rusdi",
+      "C": "Ruhmi",
+      "D": "Rian",
+      "E": "Rahmat"
+    },
+    "answer": "D",
+    "explanation": "Urutan tinggi badan dari tertinggi ke terendah: Rusdi > Reza > Rahmat > Rian > Ruhmi. Yang terpendek kedua adalah Rian."
+  },
+  {
+    "id": "TO4-TIU-015",
+    "category": "TIU",
+    "topic": "Penalaran Analitis",
+    "needsReview": false,
+    "question": "Dalam rangka seleksi calon anggota tim bola basket putri, akan dilakukan pengukuran tinggi badan. Ani lebih tinggi daripada Wati. Tinggi Clara sama dengan Fitri. Emili lebih tinggi daripada Dara. Hanya ada dua peserta yang tinggi badannya sama. Jika Clara lebih tinggi daripada Ani, maka...",
+    "options": {
+      "A": "Emili lebih tinggi daripada Wati",
+      "B": "Ani lebih tinggi daripada Fitri",
+      "C": "Fitri lebih tinggi daripada Wati",
+      "D": "Clara lebih tinggi daripada Dara",
+      "E": "Ani lebih tinggi daripada Clara"
+    },
+    "answer": "C",
+    "explanation": "Jika Clara lebih tinggi daripada Ani, maka Clara juga lebih tinggi daripada Wati. Karena tinggi Clara sama dengan Fitri, maka Fitri juga lebih tinggi daripada Wati."
+  },
+  {
+    "id": "TO4-TIU-016",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "3 1/3 : 1 1/3 - 1 1/2 = ...",
+    "options": {
+      "A": "3",
+      "B": "2",
+      "C": "1",
+      "D": "1/2",
+      "E": "2 1/2"
+    },
+    "answer": "C",
+    "explanation": "= (10/3) : (4/3) - (3/2) = (10/3) x (3/4) - (3/2) = 10/4 - 3/2 = (10 - 6)/4 = 4/4 = 1."
+  },
+  {
+    "id": "TO4-TIU-017",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "250 + 25 x 14 = ...",
+    "options": {
+      "A": "600",
+      "B": "650",
+      "C": "500",
+      "D": "550",
+      "E": "700"
+    },
+    "answer": "A",
+    "explanation": "= 250 + (25 x 14) = 250 + 350 = 600."
+  },
+  {
+    "id": "TO4-TIU-018",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "6 - 2 : (-2) + 8 = ...",
+    "options": {
+      "A": "14",
+      "B": "15",
+      "C": "16",
+      "D": "17",
+      "E": "18"
+    },
+    "answer": "B",
+    "explanation": "= 6 - (2 : (-2)) + 8 = 6 - (-1) + 8 = 6 + 1 + 8 = 15."
+  },
+  {
+    "id": "TO4-TIU-019",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "Urutan pecahan 0,25 ; 1 1/5 ; 30% ; 2/4 dari terbesar ke terkecil adalah...",
+    "options": {
+      "A": "1 1/5 ; 2/4 ; 30% ; 0,25",
+      "B": "1 1/5 ; 30% ; 2/4 ; 0,25",
+      "C": "1 1/5 ; 2/4 ; 0,25 ; 30%",
+      "D": "30% ; 1 1/5 ; 2/4 ; 0,25",
+      "E": "0,25 ; 1 1/5 ; 2/4 ; 30%"
+    },
+    "answer": "A",
+    "explanation": "0,25 = 25/100; 1 1/5 = 6/5 = 120/100; 30% = 30/100; 2/4 = 50/100. Urutan dari terbesar ke terkecil: 1 1/5 ; 2/4 ; 30% ; 0,25."
+  },
+  {
+    "id": "TO4-TIU-020",
+    "category": "TIU",
+    "topic": "Berhitung",
+    "needsReview": false,
+    "question": "25^2 + 15^2 = ...",
+    "options": {
+      "A": "725",
+      "B": "850",
+      "C": "525",
+      "D": "425",
+      "E": "345"
+    },
+    "answer": "B",
+    "explanation": "= 625 + 225 = 850."
+  },
+  {
+    "id": "TO4-TIU-021",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "121 - ... - ... - 233 - 241 - 245 - 247",
+    "options": {
+      "A": "123 dan 215",
+      "B": "185 dan 217",
+      "C": "185 dan 215",
+      "D": "177 dan 223",
+      "E": "215 dan 217"
+    },
+    "answer": "B",
+    "explanation": "Pola penjumlahan dengan angka yang selalu dibagi 2: +64, +32, +16, +8, +4, +2. Jadi 121 + 64 = 185, dan 185 + 32 = 217."
+  },
+  {
+    "id": "TO4-TIU-022",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "12 - 72 - 360 - 1440 - 4320 - ... - ...",
+    "options": {
+      "A": "2234 dan 2324",
+      "B": "1122 dan 1124",
+      "C": "4680 dan 4682",
+      "D": "8640 dan 8640",
+      "E": "4680 dan 8640"
+    },
+    "answer": "D",
+    "explanation": "Pola perkalian berturut-turut: x6, x5, x4, x3, x2, x1. Jadi 4320 x 2 = 8640, dan 8640 x 1 = 8640."
+  },
+  {
+    "id": "TO4-TIU-023",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "112 - 115 - 121 - ... - 211 - 571",
+    "options": {
+      "A": "139",
+      "B": "129",
+      "C": "119",
+      "D": "124",
+      "E": "128"
+    },
+    "answer": "A",
+    "explanation": "Pola penjumlahan: +3, +6, +18, +72, +360 (di mana penambahnya dikali 2, 3, 4, 5 secara berurutan). Jadi 121 + 18 = 139."
+  },
+  {
+    "id": "TO4-TIU-024",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "... - ... - 125 - 98 - 118 - 104 - 111 - 110",
+    "options": {
+      "A": "130 dan 90",
+      "B": "132 dan 92",
+      "C": "134 dan 94",
+      "D": "136 dan 96",
+      "E": "138 dan 94"
+    },
+    "answer": "B",
+    "explanation": "Terdapat 2 pola berselang-seling: (1) A, 125, 118, 111 (dikurangi 7) -> A - 7 = 125 -> A = 132. (2) B, 98, 104, 110 (ditambah 6) -> B + 6 = 98 -> B = 92."
+  },
+  {
+    "id": "TO4-TIU-025",
+    "category": "TIU",
+    "topic": "Deret Angka",
+    "needsReview": false,
+    "question": "48 - 53 - 96 - 103 - 192 - 153 - ... - ...",
+    "options": {
+      "A": "344 dan 133",
+      "B": "133 dan 344",
+      "C": "384 dan 203",
+      "D": "203 dan 384",
+      "E": "244 dan 384"
+    },
+    "answer": "C",
+    "explanation": "Terdapat 2 pola berselang-seling: (1) 48, 96, 192, A (dikali 2) -> A = 192 x 2 = 384. (2) 53, 103, 153, B (ditambah 50) -> B = 153 + 50 = 203."
+  },
+  {
+    "id": "TO4-TIU-026",
+    "category": "TIU",
+    "topic": "Perbandingan Kuantitatif",
+    "needsReview": false,
+    "question": "Jika x = berat total p kotak yang masing-masing beratnya q kg. Jika y = berat total q kotak yang masing-masing beratnya p kg, maka...",
+    "options": {
+      "A": "x > y",
+      "B": "x < y",
+      "C": "x = y",
+      "D": "2x = 2y",
+      "E": "x dan y tidak dapat ditentukan"
+    },
+    "answer": "C",
+    "explanation": "x = p x q = pq, y = q x p = qp. Karena sifat komutatif perkalian pq = qp, maka x = y."
+  },
+  {
+    "id": "TO4-TIU-027",
+    "category": "TIU",
+    "topic": "Geometri",
+    "needsReview": false,
+    "question": "Sebuah kubus yang panjang rusuknya 10 cm dibelah-belah menjadi 8 kubus kecil yang sama besarnya. Berapakah panjang rusuk ke 8 kubus kecil tersebut?",
+    "options": {
+      "A": "360",
+      "B": "400",
+      "C": "440",
+      "D": "480",
+      "E": "520"
+    },
+    "answer": "D",
+    "explanation": "Kubus besar (rusuk 10 cm) dibagi menjadi 8 kubus kecil sama besar sehingga rusuk kubus kecil = 5 cm. Jumlah rusuk tiap kubus = 12. Total panjang rusuk 8 kubus kecil = 8 x 12 x 5 = 480 cm."
+  },
+  {
+    "id": "TO4-TIU-028",
+    "category": "TIU",
+    "topic": "Geometri",
+    "needsReview": false,
+    "question": "Jika tinggi tabung p 2 kali tinggi tabung q, sedangkan jari-jari tabung p adalah 1/2 dari jari-jari tabung q, maka perbandingan isi tabung p terhadap isi tabung q adalah...",
+    "options": {
+      "A": "1:2",
+      "B": "2:1",
+      "C": "1:4",
+      "D": "4:1",
+      "E": "1:1"
+    },
+    "answer": "A",
+    "explanation": "Vp / Vq = (pi * (1/2 rq)^2 * 2 tq) / (pi * rq^2 * tq) = (1/4 * 2) / 1 = 1/2. Jadi perbandingannya adalah 1 : 2."
+  },
+  {
+    "id": "TO4-TIU-029",
+    "category": "TIU",
+    "topic": "Aritmatika / Aljabar",
+    "needsReview": false,
+    "question": "Sebuah pabrik merencanakan membuat sepatu dan sandal. Jika jumlah kedua barang tersebut adalah 1200 pasang dan jumlah sepatu 4 kali lipat dari jumlah sandal, berapa pasang sepatu yang akan dibuat?",
+    "options": {
+      "A": "1000",
+      "B": "960",
+      "C": "720",
+      "D": "480",
+      "E": "360"
+    },
+    "answer": "B",
+    "explanation": "Misal sepatu = U dan sandal = L. U = 4L dan U + L = 1200 -> 4L + L = 1200 -> 5L = 1200 -> L = 240. Maka U = 4 x 240 = 960 pasang."
+  },
+  {
+    "id": "TO4-TIU-030",
+    "category": "TIU",
+    "topic": "Perbandingan",
+    "needsReview": false,
+    "question": "Perbandingan boneka Alma dan Rien adalah 3 : 2. Selisih boneka kedua anak tersebut ada 13. Jumlah boneka Alma dan Rien ada...",
+    "options": {
+      "A": "90",
+      "B": "85",
+      "C": "75",
+      "D": "65",
+      "E": "22"
+    },
+    "answer": "D",
+    "explanation": "Jumlah boneka = ((3 + 2) / (3 - 2)) x 13 = (5 / 1) x 13 = 65."
+  },
+  {
+    "id": "TO4-TIU-031",
+    "category": "TIU",
+    "topic": "Permutasi & Kombinasi",
+    "needsReview": false,
+    "question": "Sembilan belas peserta lomba berenang memperebutkan juara I, juara II, dan juara III. Banyak posisi juara yang mungkin terjadi adalah...",
+    "options": {
+      "A": "5814",
+      "B": "5549",
+      "C": "5481",
+      "D": "4955",
+      "E": "5118"
+    },
+    "answer": "A",
+    "explanation": "19 x 18 x 17 = 5814."
+  },
+  {
+    "id": "TO4-TIU-032",
+    "category": "TIU",
+    "topic": "Permutasi & Kombinasi",
+    "needsReview": false,
+    "question": "Dalam sebuah pertemuan dihadiri oleh 90 peserta. Jika setiap peserta bersalaman dengan peserta lain, maka berapakah jumlah salaman yang terjadi?",
+    "options": {
+      "A": "7360",
+      "B": "8010",
+      "C": "3680",
+      "D": "3570",
+      "E": "4005"
+    },
+    "answer": "E",
+    "explanation": "Kombinasi salaman = (90 x 89) / 2 = 8010 / 2 = 4005 salaman."
+  },
+  {
+    "id": "TO4-TIU-033",
+    "category": "TIU",
+    "topic": "Statistika",
+    "needsReview": false,
+    "question": "Perhatikan tabel berikut (Nilai: 3, 4, 5, 6, 7, 8, 9, 10; Frekuensi: 2, 5, 5, 6, 6, 9, 5, 1). Median data di atas adalah...",
+    "options": {
+      "A": "8,5",
+      "B": "8",
+      "C": "7,5",
+      "D": "7",
+      "E": "6,5"
+    },
+    "answer": "D",
+    "explanation": "Total frekuensi = 2 + 5 + 5 + 6 + 6 + 9 + 5 + 1 = 39. Letak median = (39 + 1) / 2 = 20. Data ke-20 berada pada nilai 7."
+  },
+  {
+    "id": "TO4-TIU-034",
+    "category": "TIU",
+    "topic": "Statistika",
+    "needsReview": false,
+    "question": "Tim Futsal terdiri dari 5 siswa memiliki rata-rata berat badan 43 kg. Selisih berat badan terbesar dan terkecil 15 kg. Ada satu orang terberat dan lainnya sama beratnya. Berat badan siswa yang terbesar adalah...",
+    "options": {
+      "A": "58 kg",
+      "B": "55 kg",
+      "C": "53 kg",
+      "D": "50 kg",
+      "E": "46 kg"
+    },
+    "answer": "B",
+    "explanation": "43 = (4x + x + 15) / 5 -> 215 = 5x + 15 -> 5x = 200 -> x = 40. Berat badan terbesar = x + 15 = 40 + 15 = 55 kg."
+  },
+  {
+    "id": "TO4-TIU-035",
+    "category": "TIU",
+    "topic": "Statistika / Diagram Lingkaran",
+    "needsReview": false,
+    "question": "Diagram lingkaran kegemaran siswa SMA Merdeka: Renang 60 derajat, Senam 75 derajat, Voli 90 derajat (siku-siku), dan sisanya Futsal. Jika banyak siswa yang gemar voli adalah 54 orang, maka banyak siswa yang gemar futsal adalah...",
+    "options": {
+      "A": "78 orang",
+      "B": "81 orang",
+      "C": "83 orang",
+      "D": "84 orang",
+      "E": "86 orang"
+    },
+    "answer": "B",
+    "explanation": "Sudut Futsal = 360 - 90 - 60 - 75 = 135 derajat. Jumlah siswa gemar futsal = (135 / 90) x 54 = 81 orang."
+  },
+  {
+    "id": "TO4-TIU-036",
+    "category": "TIU",
+    "topic": "Figural",
+    "needsReview": true,
+    "question": "Analogi gambar 2x3 (lihat dokumen asli halaman 162).",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "C",
+    "explanation": "Gambar yang paling tepat untuk mengisi gambar ketiga di baris kedua adalah gambar yang memiliki kesamaan pola dengan gambar ketiga di baris pertama (dua lingkaran kecil dan besar tumpang tindih dengan garis putus-putus dan lingkaran kecil hitam putih di pojok kiri bawah), yaitu dua wajik kecil dan besar yang tumpang tindih dengan garis putus-putus dan wajik putih-hitam di pojok kiri bawah (C)."
+  },
+  {
+    "id": "TO4-TIU-037",
+    "category": "TIU",
+    "topic": "Figural",
+    "needsReview": true,
+    "question": "Analogi gambar 2x3 (lihat dokumen asli halaman 163).",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "E",
+    "explanation": "Gambar ketiga di baris kedua memiliki kesamaan dengan gambar ketiga di baris pertama (dua garis lurus tidak beraturan saling berpotongan dengan kotak bertanda + di sisi tengah bawah), yaitu garis lurus tidak beraturan saling berpotongan dengan lingkaran bertanda (+) di tengah bawah (E)."
+  },
+  {
+    "id": "TO4-TIU-038",
+    "category": "TIU",
+    "topic": "Figural",
+    "needsReview": true,
+    "question": "Analogi gambar 2x3 (lihat dokumen asli halaman 163).",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "C",
+    "explanation": "Gambar ketiga di baris kedua memiliki kesamaan dengan gambar ketiga di baris pertama (persegi besar di tengah dengan dua persegi hitam yang garis penghubungnya saling berpotongan di ujung kanan bawah dan persegi kecil di ujung kiri atas), yaitu lingkaran besar di tengah dengan dua lingkaran hitam yang garis penghubungnya saling berpotongan di ujung kanan bawah dan lingkaran kecil di ujung kiri atas (C)."
+  },
+  {
+    "id": "TO4-TIU-039",
+    "category": "TIU",
+    "topic": "Figural",
+    "needsReview": true,
+    "question": "Analogi gambar 2x3 (lihat dokumen asli halaman 163).",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "A",
+    "explanation": "Gambar kedua di baris pertama memiliki kesamaan dengan gambar kedua di baris kedua (lingkaran hitam lebih kecil di depan lingkaran lebih besar dengan tali penggantung diagonal ke ujung kanan bawah), yaitu wajik hitam lebih kecil di depan wajik lebih besar dengan tali penggantung diagonal ke ujung kanan bawah (A)."
+  },
+  {
+    "id": "TO4-TIU-040",
+    "category": "TIU",
+    "topic": "Figural",
+    "needsReview": true,
+    "question": "Matriks gambar 3x3 (lihat dokumen asli halaman 163).",
+    "options": {
+      "A": "Gambar A",
+      "B": "Gambar B",
+      "C": "Gambar C",
+      "D": "Gambar D",
+      "E": "Gambar E"
+    },
+    "answer": "A",
+    "explanation": "Terdapat tiga variasi pola gambar utama pada tiap baris dan kolom. Kotak yang kosong melengkapi pola dengan elemen yang belum muncul pada baris/kolom tersebut (A)."
+  }
+]
